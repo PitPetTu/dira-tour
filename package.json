@@ -1,0 +1,21 @@
+{
+  "name": "apartment-virtual-tour",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host --port 4173",
+    "plan": "node tools/plan-svg.mjs && node -e \"require('fs').copyFileSync('docs/floorplan.svg','public/floorplan.svg')\"",
+    "plan:pdf": "node tools/arch-plan.mjs && node tools/plan-pdf.mjs",
+    "measure": "node tools/measure-form.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.18.1",
+    "vite": "^7.0.0"
+  }
+}

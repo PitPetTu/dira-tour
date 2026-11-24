@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f2124">
+<title>מדידות בדירה – דירת המרפסת והפרגולה</title>
+<style>
+:root{--ink:#1f2124;--muted:#6b6f75;--acc:#b9853f;--ok:#2e7d32;--line:#e4e1da}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#f4f2ee;font-size:16px}
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:10px 14px 8px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+header h1{font-size:17px;margin:0 0 6px}
+.bar{height:6px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:12px;opacity:.85;margin-top:4px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 2px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-size:13px;background:rgba(255,255,255,.12);padding:5px 10px;border-radius:99px;white-space:nowrap}
+nav a.done{background:var(--ok)}
+main{max-width:720px;margin:0 auto;padding:12px}
+.card,section{background:#fff;border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.card h2,section h2{font-size:18px;margin:0 0 6px;display:flex;justify-content:space-between;align-items:center}
+.prog{font-size:12px;color:var(--muted);font-weight:500}.prog.full{color:var(--ok)}
+.intro{color:var(--muted);font-size:14px;margin:0 0 8px}
+ul.tips{margin:6px 0 0;padding-inline-start:18px;font-size:14px;line-height:1.5}
+.dg{width:100%;max-height:300px;display:block;margin:4px 0 10px;background:#fbfaf7;border-radius:10px}
+.dg .rh{fill:#f3e7d3}.dg .ro{fill:#f1f0ee}.dg .w{fill:#3a3a3a}.dg .win{fill:#6aa6d6}
+.dg .ar{stroke:#c0392b;stroke-width:.035}.dg .tag circle{fill:#c0392b}.dg .tag{cursor:pointer}.dg .tag text{fill:#fff;font-weight:bold;font-family:Arial;text-anchor:middle}
+.dg .tag.done circle{fill:var(--ok)}
+.it{border-top:1px solid var(--line);padding:10px 0}
+.it label{display:block;font-size:15px;line-height:1.35;margin-bottom:6px}
+.code{display:inline-block;min-width:34px;text-align:center;background:#c0392b;color:#fff;border-radius:6px;font-size:12px;padding:1px 5px;margin-inline-end:4px}
+.it.done .code{background:var(--ok)}
+.row{display:flex;align-items:center;gap:8px}
+input[type=number],select{width:120px;font-size:20px;padding:8px 10px;border:1.5px solid #cfcac0;border-radius:10px;background:#fff;direction:ltr;text-align:center}
+select{width:auto;font-size:16px;direction:rtl}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(185,133,63,.2)}
+.unit{color:var(--muted);font-size:14px}.est{margin-inline-start:auto;color:var(--muted);font-size:13px}
+.warn{margin-top:6px;font-size:13px;background:#fff4d6;color:#7a5a00;border-radius:8px;padding:5px 8px}
+.notes-l{display:block;font-size:14px;color:var(--muted);margin-top:10px}
+textarea{width:100%;font:inherit;font-size:15px;border:1.5px solid #cfcac0;border-radius:10px;padding:8px;margin-top:4px;resize:vertical}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.actions button,.actions label.btn{font:inherit;font-size:15px;font-weight:600;padding:12px;border-radius:12px;border:0;background:#ece8e1;color:var(--ink);cursor:pointer;text-align:center}
+.actions .primary{background:var(--ink);color:#fff;grid-column:1/3}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:9;display:none}
+@media print{header,nav,.actions,#toast,.no-print{display:none!important}body{background:#fff}section{box-shadow:none;break-inside:avoid;border:1px solid #ccc}input,select{border:0;font-size:14px;width:auto}.est{font-size:11px}}
+</style></head>
+<body>
+<header>
+  <h1>📏 מדידות בדירה</h1>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="meta"><span id="count"></span><span id="saved">נשמר במכשיר</span></div>
+  <nav id="nav"><a href="#sec-general" data-nav="general">כללי</a><a href="#sec-living" data-nav="living">סלון ופינת אוכל</a><a href="#sec-kitchen" data-nav="kitchen">מטבח</a><a href="#sec-balcony" data-nav="balcony">מרפסת סוכה</a><a href="#sec-hallway" data-nav="hallway">מסדרון</a><a href="#sec-bedroom" data-nav="bedroom">חדר שינה</a><a href="#sec-mamad" data-nav="mamad">ממ"ד / חדר אורחים</a><a href="#sec-bathroom" data-nav="bathroom">חדר רחצה</a><a href="#sec-wc" data-nav="wc">שירותי אורחים</a><a href="#sec-terrace" data-nav="terrace">מרפסת גג עם פרגולה</a><a href="#finish">סיום ושליחה</a></nav>
+</header>
+<main>
+  <div class="card no-print">
+    <h2>איך מודדים</h2>
+    <ul class="tips">
+      <li>כל המידות ב<b>סנטימטרים</b>. מספיק לדייק לחצי ס"מ.</li>
+      <li>מומלץ מד-מרחק לייזר. אורך קיר מודדים מקיר לקיר בגובה כ-1 מטר, <b>בלי</b> הפאנל (השיפולים).</li>
+      <li>חלון: רוחב וגובה של הפתח בקיר (בין הטיח, לא המסגרת), ו<b>גובה אדן</b> מהרצפה עד תחתית הפתח.</li>
+      <li>דלת: <b>פתח נטו</b> – המרחק בין שני צדי המשקוף כשהדלת פתוחה.</li>
+      <li>בכל חדר יש שרטוט: המספר האדום על החץ הוא הקוד של המידה ברשימה. כשממלאים – הוא נהיה ירוק.</li>
+      <li>ה"הערכה" היא המידה שבתכנית כרגע. אם המדידה שונה בהרבה – תופיע בקשה לבדוק שוב.</li>
+      <li>אפשר לדלג על מה שלא נגיש. הכל נשמר אוטומטית בטלפון – אפשר לסגור ולחזור.</li>
+      <li>כדאי לצלם כל חדר מכמה פינות ולשלוח את התמונות יחד עם הקובץ.</li>
+    </ul>
+  </div>
+  
+<section id="sec-general" data-sec="general">
+  <h2><span>כללי</span><small class="prog" data-prog="general"></small></h2>
+  <p class="intro">מדידות שחוזרות בכל הדירה.</p>
+  
+  <div class="items">
+  
+    <div class="it" data-code="G1">
+      <label for="f-G1"><b class="code">G1</b> גובה תקרה בסלון (רצפה עד תקרה)</label>
+      <div class="row">
+        <input id="f-G1" data-code="G1" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 260</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="G2">
+      <label for="f-G2"><b class="code">G2</b> גובה מתחת לתקרה המונמכת (מעל הטלוויזיה/המעבר)</label>
+      <div class="row">
+        <input id="f-G2" data-code="G2" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 236</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="G3">
+      <label for="f-G3"><b class="code">G3</b> עובי קיר חיצוני (למדוד בפתח החלון של חדר השינה)</label>
+      <div class="row">
+        <input id="f-G3" data-code="G3" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 25</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="G4">
+      <label for="f-G4"><b class="code">G4</b> עובי מחיצה פנימית (למדוד בפתח דלת חדר הרחצה)</label>
+      <div class="row">
+        <input id="f-G4" data-code="G4" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 12</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="G5">
+      <label for="f-G5"><b class="code">G5</b> עובי קיר הממ"ד (למדוד בפתח דלת הממ"ד)</label>
+      <div class="row">
+        <input id="f-G5" data-code="G5" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 30</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="G6">
+      <label for="f-G6"><b class="code">G6</b> לאיזה כיוון פונה הויטרינה של הסלון? (מצפן בטלפון)</label>
+      <div class="row">
+        <select id="f-G6" data-code="G6"><option value="">—</option><option>צפון</option><option>צפון-מזרח</option><option>מזרח</option><option>דרום-מזרח</option><option>דרום</option><option>דרום-מערב</option><option>מערב</option><option>צפון-מערב</option></select>
+        <span class="est"></span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="G7">
+      <label for="f-G7"><b class="code">G7</b> מספר הקומה</label>
+      <div class="row">
+        <input id="f-G7" data-code="G7" type="number" inputmode="decimal" step="1" min="0"><span class="unit"></span>
+        <span class="est">הערכה: 3</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+  </div>
+  <label class="notes-l" for="n-general">הערות / דברים שלא ברשימה</label>
+  <textarea id="n-general" data-note="general" rows="2" placeholder="לדוגמה: יש ארון חשמל בקיר, הדלת נפתחת לצד השני…"></textarea>
+</section>
+<section id="sec-living" data-sec="living">
+  <h2><span>סלון ופינת אוכל</span><small class="prog" data-prog="living"></small></h2>
+  <p class="intro">קירות: "קיר הויטרינה" (למרפסת), "קיר הכניסה" (עם קיר הטיח), "קיר הספה", "קיר הטלוויזיה".</p>
+  <svg viewBox="-0.9 -0.9 10.200000000000001 6.6" class="dg" preserveAspectRatio="xMidYMid meet"><rect x="0" y="0" width="8.4" height="4.8" class="rh"/><rect x="8.52" y="2.2" width="2.4800000000000004" height="3.3999999999999995" class="ro"/><rect x="-2.2" y="0" width="2.08" height="4.8" class="ro"/><rect x="4.8" y="4.92" width="1.1000000000000005" height="7.08" class="ro"/><rect x="1.2" y="4.92" width="3.4799999999999995" height="3.4800000000000004" class="ro"/><rect x="1.25" y="8.7" width="3.25" height="2.700000000000001" class="ro"/><rect x="6.02" y="4.92" width="2.380000000000001" height="2.38" class="ro"/><rect x="6.02" y="7.42" width="1.7800000000000002" height="1.9800000000000004" class="ro"/><rect x="1.2" y="12.25" width="7.2" height="4.25" class="ro"/><rect x="-2.45" y="-0.25" width="11.100000000000001" height="0.25" class="w"/><rect x="8.4" y="-0.25" width="0.25" height="0.4" class="w"/><rect x="8.4" y="1.05" width="0.25" height="1.1500000000000001" class="w"/><rect x="-0.12" y="4.8" width="4.92" height="0.12" class="w"/><rect x="5.9" y="4.8" width="2.5" height="0.12" class="w"/><rect x="-0.12" y="0" width="0.12" height="0.05" class="w"/><rect x="-0.12" y="4.75" width="0.12" height="0.04999999999999982" class="w"/><rect x="-0.09" y="0.05" width="0.06" height="4.7" class="win"/><rect x="-2.45" y="4.8" width="2.45" height="0.25" class="w"/><rect x="-2.45" y="-0.25" width="0.25" height="5.3" class="w"/><rect x="8.4" y="1.9500000000000002" width="2.8499999999999996" height="0.25" class="w"/><rect x="11" y="1.95" width="0.25" height="3.8999999999999995" class="w"/><rect x="8.4" y="5.6" width="0.9499999999999993" height="0.25" class="w"/><rect x="10.85" y="5.6" width="0.40000000000000036" height="0.25" class="w"/><rect x="9.35" y="5.694999999999999" width="1.5" height="0.06" class="win"/><rect x="8.4" y="4" width="0.12" height="3.42" class="w"/><rect x="4.680000000000001" y="4.92" width="0.12" height="0.23000000000000043" class="w"/><rect x="4.680000000000001" y="5.95" width="0.12" height="2.45" class="w"/><rect x="4.5" y="8.4" width="0.3" height="0.4499999999999993" class="w"/><rect x="4.5" y="9.65" width="0.3" height="2.049999999999999" class="w"/><rect x="4.680000000000001" y="11.7" width="0.12" height="0.3000000000000007" class="w"/><rect x="5.9" y="4.92" width="0.12" height="0.6299999999999999" class="w"/><rect x="5.9" y="6.35" width="0.12" height="1.25" class="w"/><rect x="5.9" y="8.3" width="0.12" height="3.6999999999999993" class="w"/><rect x="0.95" y="12" width="3.8999999999999995" height="0.25" class="w"/><rect x="5.85" y="12" width="2.8000000000000007" height="0.25" class="w"/><rect x="0.95" y="4.8" width="0.25" height="0.9500000000000002" class="w"/><rect x="0.95" y="7.55" width="0.25" height="0.8500000000000005" class="w"/><rect x="1.045" y="5.75" width="0.06" height="1.7999999999999998" class="win"/><rect x="0.95" y="8.4" width="3.8499999999999996" height="0.3" class="w"/><rect x="0.9500000000000001" y="8.4" width="0.3" height="1.1999999999999993" class="w"/><rect x="0.9500000000000001" y="10.5" width="0.3" height="1.1999999999999993" class="w"/><rect x="1.07" y="9.6" width="0.06" height="0.9000000000000004" class="win"/><rect x="0.95" y="11.4" width="3.8499999999999996" height="0.3" class="w"/><rect x="5.9" y="7.300000000000001" width="2.619999999999999" height="0.12" class="w"/><rect x="5.9" y="9.4" width="2.0199999999999996" height="0.12" class="w"/><rect x="7.800000000000001" y="7.3" width="0.12" height="2.2199999999999998" class="w"/><rect x="0.95" y="12" width="0.25" height="4.75" class="w"/><rect x="0.95" y="16.5" width="7.7" height="0.25" class="w"/><rect x="8.4" y="12" width="0.25" height="4.75" class="w"/><line x1="0" y1="2.4" x2="8.4" y2="2.4" class="ar" style="stroke-width:0.046"/><line x1="0" y1="2.22864" x2="0" y2="2.57136" class="ar" style="stroke-width:0.046"/><line x1="8.4" y1="2.22864" x2="8.4" y2="2.57136" class="ar" style="stroke-width:0.046"/><g class="tag" data-code="L1"><circle cx="4.2" cy="2.4" r="0.286"/><text x="4.2" y="2.503" style="font-size:0.271px">L1</text></g><line x1="3.1" y1="0" x2="3.1" y2="4.8" class="ar" style="stroke-width:0.046"/><line x1="2.92864" y1="0" x2="3.27136" y2="0" class="ar" style="stroke-width:0.046"/><line x1="2.92864" y1="4.8" x2="3.27136" y2="4.8" class="ar" style="stroke-width:0.046"/><g class="tag" data-code="L2"><circle cx="3.1" cy="2.4" r="0.286"/><text x="3.1" y="2.503" style="font-size:0.271px">L2</text></g><line x1="0.35" y1="0.05" x2="0.35" y2="4.75" class="ar" style="stroke-width:0.046"/><line x1="0.17863999999999997" y1="0.05" x2="0.52136" y2="0.05" class="ar" style="stroke-width:0.046"/><line x1="0.17863999999999997" y1="4.75" x2="0.52136" y2="4.75" class="ar" style="stroke-width:0.046"/><g class="tag" data-code="L3"><circle cx="0.35" cy="2.4" r="0.286"/><text x="0.35" y="2.503" style="font-size:0.271px">L3</text></g><line x1="0.9" y1="3.6" x2="0.9" y2="4.72" class="ar" style="stroke-width:0.046"/><line x1="0.72864" y1="3.6" x2="1.07136" y2="3.6" class="ar" style="stroke-width:0.046"/><line x1="0.72864" y1="4.72" x2="1.07136" y2="4.72" class="ar" style="stroke-width:0.046"/><g class="tag" data-code="L5"><circle cx="0.9" cy="4.16" r="0.286"/><text x="0.9" y="4.263" style="font-size:0.271px">L5</text></g><line x1="0" y1="4.62" x2="4.8" y2="4.62" class="ar" style="stroke-width:0.046"/><line x1="0" y1="4.44864" x2="0" y2="4.79136" class="ar" style="stroke-width:0.046"/><line x1="4.8" y1="4.44864" x2="4.8" y2="4.79136" class="ar" style="stroke-width:0.046"/><g class="tag" data-code="L6"><circle cx="2.4" cy="4.62" r="0.286"/><text x="2.4" y="4.723" style="font-size:0.271px">L6</text></g><line x1="4.8" y1="4.62" x2="5.9" y2="4.62" class="ar" style="stroke-width:0.046"/><line x1="4.8" y1="4.44864" x2="4.8" y2="4.79136" class="ar" style="stroke-width:0.046"/><line x1="5.9" y1="4.44864" x2="5.9" y2="4.79136" class="ar" style="stroke-width:0.046"/><g class="tag" data-code="L7"><circle cx="5.35" cy="4.62" r="0.286"/><text x="5.35" y="4.723" style="font-size:0.271px">L7</text></g><line x1="5.9" y1="4.62" x2="8.4" y2="4.62" class="ar" style="stroke-width:0.046"/><line x1="5.9" y1="4.44864" x2="5.9" y2="4.79136" class="ar" style="stroke-width:0.046"/><line x1="8.4" y1="4.44864" x2="8.4" y2="4.79136" class="ar" style="stroke-width:0.046"/><g class="tag" data-code="L8"><circle cx="7.15" cy="4.62" r="0.286"/><text x="7.15" y="4.723" style="font-size:0.271px">L8</text></g><line x1="7.95" y1="0" x2="7.95" y2="0.15" class="ar" style="stroke-width:0.046"/><line x1="7.77864" y1="0" x2="8.121360000000001" y2="0" class="ar" style="stroke-width:0.046"/><line x1="7.77864" y1="0.15" x2="8.121360000000001" y2="0.15" class="ar" style="stroke-width:0.046"/><g class="tag" data-code="L9"><circle cx="7.95" cy="0.075" r="0.286"/><text x="7.95" y="0.178" style="font-size:0.271px">L9</text></g><line x1="8.1" y1="0.15" x2="8.1" y2="1.05" class="ar" style="stroke-width:0.046"/><line x1="7.92864" y1="0.15" x2="8.27136" y2="0.15" class="ar" style="stroke-width:0.046"/><line x1="7.92864" y1="1.05" x2="8.27136" y2="1.05" class="ar" style="stroke-width:0.046"/><g class="tag" data-code="L10"><circle cx="8.1" cy="0.6" r="0.286"/><text x="8.1" y="0.703" style="font-size:0.271px">L10</text></g><line x1="8.1" y1="1.05" x2="8.1" y2="2.2" class="ar" style="stroke-width:0.046"/><line x1="7.92864" y1="1.05" x2="8.27136" y2="1.05" class="ar" style="stroke-width:0.046"/><line x1="7.92864" y1="2.2" x2="8.27136" y2="2.2" class="ar" style="stroke-width:0.046"/><g class="tag" data-code="L12"><circle cx="8.1" cy="1.625" r="0.286"/><text x="8.1" y="1.728" style="font-size:0.271px">L12</text></g><line x1="8.1" y1="2.2" x2="8.1" y2="4" class="ar" style="stroke-width:0.046"/><line x1="7.92864" y1="2.2" x2="8.27136" y2="2.2" class="ar" style="stroke-width:0.046"/><line x1="7.92864" y1="4" x2="8.27136" y2="4" class="ar" style="stroke-width:0.046"/><g class="tag" data-code="L13"><circle cx="8.1" cy="3.1" r="0.286"/><text x="8.1" y="3.203" style="font-size:0.271px">L13</text></g><line x1="3.55" y1="3.95" x2="3.55" y2="4.8" class="ar" style="stroke-width:0.046"/><line x1="3.37864" y1="3.95" x2="3.72136" y2="3.95" class="ar" style="stroke-width:0.046"/><line x1="3.37864" y1="4.8" x2="3.72136" y2="4.8" class="ar" style="stroke-width:0.046"/><g class="tag" data-code="L14"><circle cx="3.55" cy="4.375" r="0.286"/><text x="3.55" y="4.478" style="font-size:0.271px">L14</text></g></svg>
+  <div class="items">
+  
+    <div class="it" data-code="L1">
+      <label for="f-L1"><b class="code">L1</b> אורך הסלון: מהויטרינה עד קיר הכניסה</label>
+      <div class="row">
+        <input id="f-L1" data-code="L1" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 840</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="L2">
+      <label for="f-L2"><b class="code">L2</b> רוחב הסלון: מקיר הספה עד קיר הטלוויזיה</label>
+      <div class="row">
+        <input id="f-L2" data-code="L2" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 480</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="L3">
+      <label for="f-L3"><b class="code">L3</b> רוחב הויטרינה הכולל (מסגרת עד מסגרת)</label>
+      <div class="row">
+        <input id="f-L3" data-code="L3" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 470</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="L4">
+      <label for="f-L4"><b class="code">L4</b> גובה הויטרינה (רצפה עד המסגרת העליונה)</label>
+      <div class="row">
+        <input id="f-L4" data-code="L4" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 230</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="L5">
+      <label for="f-L5"><b class="code">L5</b> רוחב המעבר כשדלת ההזזה פתוחה לגמרי</label>
+      <div class="row">
+        <input id="f-L5" data-code="L5" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 112</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="L6">
+      <label for="f-L6"><b class="code">L6</b> לאורך קיר הטלוויזיה: מפינת הויטרינה עד תחילת המעבר למסדרון</label>
+      <div class="row">
+        <input id="f-L6" data-code="L6" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 480</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="L7">
+      <label for="f-L7"><b class="code">L7</b> רוחב המעבר למסדרון</label>
+      <div class="row">
+        <input id="f-L7" data-code="L7" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 110</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="L8">
+      <label for="f-L8"><b class="code">L8</b> לאורך קיר הטלוויזיה: מסוף המעבר עד פינת המטבח</label>
+      <div class="row">
+        <input id="f-L8" data-code="L8" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 250</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="L9">
+      <label for="f-L9"><b class="code">L9</b> מפינת קיר הספה עד משקוף דלת הכניסה</label>
+      <div class="row">
+        <input id="f-L9" data-code="L9" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 15</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="L10">
+      <label for="f-L10"><b class="code">L10</b> רוחב דלת הכניסה (פתח נטו בין המשקופים)</label>
+      <div class="row">
+        <input id="f-L10" data-code="L10" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 90</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="L11">
+      <label for="f-L11"><b class="code">L11</b> גובה דלת הכניסה</label>
+      <div class="row">
+        <input id="f-L11" data-code="L11" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 210</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="L12">
+      <label for="f-L12"><b class="code">L12</b> רוחב קיר הטיח הדקורטיבי (מהדלת עד הפתח למטבח)</label>
+      <div class="row">
+        <input id="f-L12" data-code="L12" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 115</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="L13">
+      <label for="f-L13"><b class="code">L13</b> רוחב הפתח למטבח</label>
+      <div class="row">
+        <input id="f-L13" data-code="L13" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 180</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="L14">
+      <label for="f-L14"><b class="code">L14</b> עומק התקרה המונמכת (מקיר הטלוויזיה)</label>
+      <div class="row">
+        <input id="f-L14" data-code="L14" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 85</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+  </div>
+  <label class="notes-l" for="n-living">הערות / דברים שלא ברשימה</label>
+  <textarea id="n-living" data-note="living" rows="2" placeholder="לדוגמה: יש ארון חשמל בקיר, הדלת נפתחת לצד השני…"></textarea>
+</section>
+<section id="sec-kitchen" data-sec="kitchen">
+  <h2><span>מטבח</span><small class="prog" data-prog="kitchen"></small></h2>
+  <p class="intro">קירות: "קיר הכיור" (המשטח הארוך), "קיר החלון", "קיר המקרר והתנור", "הקיר הצפוני" (מעל המשטח הפינתי).</p>
+  <svg viewBox="7.619999999999999 1.3000000000000003 4.28 5.199999999999999" class="dg" preserveAspectRatio="xMidYMid meet"><rect x="0" y="0" width="8.4" height="4.8" class="ro"/><rect x="8.52" y="2.2" width="2.4800000000000004" height="3.3999999999999995" class="rh"/><rect x="-2.2" y="0" width="2.08" height="4.8" class="ro"/><rect x="4.8" y="4.92" width="1.1000000000000005" height="7.08" class="ro"/><rect x="1.2" y="4.92" width="3.4799999999999995" height="3.4800000000000004" class="ro"/><rect x="1.25" y="8.7" width="3.25" height="2.700000000000001" class="ro"/><rect x="6.02" y="4.92" width="2.380000000000001" height="2.38" class="ro"/><rect x="6.02" y="7.42" width="1.7800000000000002" height="1.9800000000000004" class="ro"/><rect x="1.2" y="12.25" width="7.2" height="4.25" class="ro"/><rect x="-2.45" y="-0.25" width="11.100000000000001" height="0.25" class="w"/><rect x="8.4" y="-0.25" width="0.25" height="0.4" class="w"/><rect x="8.4" y="1.05" width="0.25" height="1.1500000000000001" class="w"/><rect x="-0.12" y="4.8" width="4.92" height="0.12" class="w"/><rect x="5.9" y="4.8" width="2.5" height="0.12" class="w"/><rect x="-0.12" y="0" width="0.12" height="0.05" class="w"/><rect x="-0.12" y="4.75" width="0.12" height="0.04999999999999982" class="w"/><rect x="-0.09" y="0.05" width="0.06" height="4.7" class="win"/><rect x="-2.45" y="4.8" width="2.45" height="0.25" class="w"/><rect x="-2.45" y="-0.25" width="0.25" height="5.3" class="w"/><rect x="8.4" y="1.9500000000000002" width="2.8499999999999996" height="0.25" class="w"/><rect x="11" y="1.95" width="0.25" height="3.8999999999999995" class="w"/><rect x="8.4" y="5.6" width="0.9499999999999993" height="0.25" class="w"/><rect x="10.85" y="5.6" width="0.40000000000000036" height="0.25" class="w"/><rect x="9.35" y="5.694999999999999" width="1.5" height="0.06" class="win"/><rect x="8.4" y="4" width="0.12" height="3.42" class="w"/><rect x="4.680000000000001" y="4.92" width="0.12" height="0.23000000000000043" class="w"/><rect x="4.680000000000001" y="5.95" width="0.12" height="2.45" class="w"/><rect x="4.5" y="8.4" width="0.3" height="0.4499999999999993" class="w"/><rect x="4.5" y="9.65" width="0.3" height="2.049999999999999" class="w"/><rect x="4.680000000000001" y="11.7" width="0.12" height="0.3000000000000007" class="w"/><rect x="5.9" y="4.92" width="0.12" height="0.6299999999999999" class="w"/><rect x="5.9" y="6.35" width="0.12" height="1.25" class="w"/><rect x="5.9" y="8.3" width="0.12" height="3.6999999999999993" class="w"/><rect x="0.95" y="12" width="3.8999999999999995" height="0.25" class="w"/><rect x="5.85" y="12" width="2.8000000000000007" height="0.25" class="w"/><rect x="0.95" y="4.8" width="0.25" height="0.9500000000000002" class="w"/><rect x="0.95" y="7.55" width="0.25" height="0.8500000000000005" class="w"/><rect x="1.045" y="5.75" width="0.06" height="1.7999999999999998" class="win"/><rect x="0.95" y="8.4" width="3.8499999999999996" height="0.3" class="w"/><rect x="0.9500000000000001" y="8.4" width="0.3" height="1.1999999999999993" class="w"/><rect x="0.9500000000000001" y="10.5" width="0.3" height="1.1999999999999993" class="w"/><rect x="1.07" y="9.6" width="0.06" height="0.9000000000000004" class="win"/><rect x="0.95" y="11.4" width="3.8499999999999996" height="0.3" class="w"/><rect x="5.9" y="7.300000000000001" width="2.619999999999999" height="0.12" class="w"/><rect x="5.9" y="9.4" width="2.0199999999999996" height="0.12" class="w"/><rect x="7.800000000000001" y="7.3" width="0.12" height="2.2199999999999998" class="w"/><rect x="0.95" y="12" width="0.25" height="4.75" class="w"/><rect x="0.95" y="16.5" width="7.7" height="0.25" class="w"/><rect x="8.4" y="12" width="0.25" height="4.75" class="w"/><line x1="9.55" y1="2.2" x2="9.55" y2="5.6" class="ar" style="stroke-width:0.019"/><line x1="9.478000000000002" y1="2.2" x2="9.622" y2="2.2" class="ar" style="stroke-width:0.019"/><line x1="9.478000000000002" y1="5.6" x2="9.622" y2="5.6" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="K1"><circle cx="9.55" cy="3.9" r="0.120"/><text x="9.55" y="3.943" style="font-size:0.114px">K1</text></g><line x1="8.52" y1="4.5" x2="11" y2="4.5" class="ar" style="stroke-width:0.019"/><line x1="8.52" y1="4.428" x2="8.52" y2="4.572" class="ar" style="stroke-width:0.019"/><line x1="11" y1="4.428" x2="11" y2="4.572" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="K2"><circle cx="9.76" cy="4.5" r="0.120"/><text x="9.76" y="4.543" style="font-size:0.114px">K2</text></g><line x1="10.7" y1="2.2" x2="10.7" y2="5.6" class="ar" style="stroke-width:0.019"/><line x1="10.628" y1="2.2" x2="10.771999999999998" y2="2.2" class="ar" style="stroke-width:0.019"/><line x1="10.628" y1="5.6" x2="10.771999999999998" y2="5.6" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="K3"><circle cx="10.7" cy="3.9" r="0.120"/><text x="10.7" y="3.943" style="font-size:0.114px">K3</text></g><line x1="9.33" y1="2.5" x2="10.4" y2="2.5" class="ar" style="stroke-width:0.019"/><line x1="9.33" y1="2.428" x2="9.33" y2="2.572" class="ar" style="stroke-width:0.019"/><line x1="10.4" y1="2.428" x2="10.4" y2="2.572" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="K6"><circle cx="9.865" cy="2.5" r="0.120"/><text x="9.865" y="2.543" style="font-size:0.114px">K6</text></g><line x1="10.55" y1="2.2" x2="10.55" y2="3.09" class="ar" style="stroke-width:0.019"/><line x1="10.478000000000002" y1="2.2" x2="10.622" y2="2.2" class="ar" style="stroke-width:0.019"/><line x1="10.478000000000002" y1="3.09" x2="10.622" y2="3.09" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="K7"><circle cx="10.55" cy="2.645" r="0.120"/><text x="10.55" y="2.688" style="font-size:0.114px">K7</text></g><line x1="10.9" y1="2.2" x2="10.9" y2="4.7" class="ar" style="stroke-width:0.019"/><line x1="10.828000000000001" y1="2.2" x2="10.972" y2="2.2" class="ar" style="stroke-width:0.019"/><line x1="10.828000000000001" y1="4.7" x2="10.972" y2="4.7" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="K10"><circle cx="10.9" cy="3.45" r="0.120"/><text x="10.9" y="3.493" style="font-size:0.114px">K10</text></g><line x1="9.35" y1="5.42" x2="10.85" y2="5.42" class="ar" style="stroke-width:0.019"/><line x1="9.35" y1="5.348" x2="9.35" y2="5.492" class="ar" style="stroke-width:0.019"/><line x1="10.85" y1="5.348" x2="10.85" y2="5.492" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="K12"><circle cx="10.1" cy="5.42" r="0.120"/><text x="10.1" y="5.463" style="font-size:0.114px">K12</text></g><line x1="10.85" y1="5.25" x2="11" y2="5.25" class="ar" style="stroke-width:0.019"/><line x1="10.85" y1="5.178" x2="10.85" y2="5.322" class="ar" style="stroke-width:0.019"/><line x1="11" y1="5.178" x2="11" y2="5.322" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="K15"><circle cx="10.925" cy="5.25" r="0.120"/><text x="10.925" y="5.293" style="font-size:0.114px">K15</text></g></svg>
+  <div class="items">
+  
+    <div class="it" data-code="K1">
+      <label for="f-K1"><b class="code">K1</b> אורך המטבח: מהקיר הצפוני עד קיר החלון</label>
+      <div class="row">
+        <input id="f-K1" data-code="K1" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 340</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="K2">
+      <label for="f-K2"><b class="code">K2</b> רוחב המטבח: מקיר המקרר עד קיר הכיור</label>
+      <div class="row">
+        <input id="f-K2" data-code="K2" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 248</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="K3">
+      <label for="f-K3"><b class="code">K3</b> אורך משטח העבודה הראשי (לאורך קיר הכיור)</label>
+      <div class="row">
+        <input id="f-K3" data-code="K3" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 340</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="K4">
+      <label for="f-K4"><b class="code">K4</b> עומק משטח העבודה (מהקיר עד שפת המשטח)</label>
+      <div class="row">
+        <input id="f-K4" data-code="K4" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 60</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="K5">
+      <label for="f-K5"><b class="code">K5</b> גובה משטח העבודה מהרצפה</label>
+      <div class="row">
+        <input id="f-K5" data-code="K5" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 91</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="K6">
+      <label for="f-K6"><b class="code">K6</b> אורך המשטח הפינתי (עד הפאנל השמנת)</label>
+      <div class="row">
+        <input id="f-K6" data-code="K6" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 107</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="K7">
+      <label for="f-K7"><b class="code">K7</b> מהקיר הצפוני עד מרכז הכיור</label>
+      <div class="row">
+        <input id="f-K7" data-code="K7" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 89</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="K8">
+      <label for="f-K8"><b class="code">K8</b> רוחב הכיור (פנימי)</label>
+      <div class="row">
+        <input id="f-K8" data-code="K8" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 54</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="K9">
+      <label for="f-K9"><b class="code">K9</b> עומק הכיור (פנימי)</label>
+      <div class="row">
+        <input id="f-K9" data-code="K9" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 42</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="K10">
+      <label for="f-K10"><b class="code">K10</b> מהקיר הצפוני עד מרכז הכיריים</label>
+      <div class="row">
+        <input id="f-K10" data-code="K10" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 250</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="K11">
+      <label for="f-K11"><b class="code">K11</b> רוחב הכיריים</label>
+      <div class="row">
+        <input id="f-K11" data-code="K11" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 60</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="K12">
+      <label for="f-K12"><b class="code">K12</b> רוחב חלון המטבח</label>
+      <div class="row">
+        <input id="f-K12" data-code="K12" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 150</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="K13">
+      <label for="f-K13"><b class="code">K13</b> גובה חלון המטבח</label>
+      <div class="row">
+        <input id="f-K13" data-code="K13" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 107</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="K14">
+      <label for="f-K14"><b class="code">K14</b> גובה אדן החלון מהרצפה</label>
+      <div class="row">
+        <input id="f-K14" data-code="K14" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 108</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="K15">
+      <label for="f-K15"><b class="code">K15</b> מקיר הכיור עד קצה החלון</label>
+      <div class="row">
+        <input id="f-K15" data-code="K15" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 15</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="K16">
+      <label for="f-K16"><b class="code">K16</b> רוחב עמודת התנור</label>
+      <div class="row">
+        <input id="f-K16" data-code="K16" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 60</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="K17">
+      <label for="f-K17"><b class="code">K17</b> רוחב המקרר (או הנישה שלו)</label>
+      <div class="row">
+        <input id="f-K17" data-code="K17" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 90</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="K18">
+      <label for="f-K18"><b class="code">K18</b> גובה תחתית הארונות העליונים מהרצפה</label>
+      <div class="row">
+        <input id="f-K18" data-code="K18" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 152</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="K19">
+      <label for="f-K19"><b class="code">K19</b> עומק הארונות העליונים</label>
+      <div class="row">
+        <input id="f-K19" data-code="K19" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 34</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+  </div>
+  <label class="notes-l" for="n-kitchen">הערות / דברים שלא ברשימה</label>
+  <textarea id="n-kitchen" data-note="kitchen" rows="2" placeholder="לדוגמה: יש ארון חשמל בקיר, הדלת נפתחת לצד השני…"></textarea>
+</section>
+<section id="sec-balcony" data-sec="balcony">
+  <h2><span>מרפסת סוכה</span><small class="prog" data-prog="balcony"></small></h2>
+  
+  <svg viewBox="-3.1 -0.9 3.88 6.6" class="dg" preserveAspectRatio="xMidYMid meet"><rect x="0" y="0" width="8.4" height="4.8" class="ro"/><rect x="8.52" y="2.2" width="2.4800000000000004" height="3.3999999999999995" class="ro"/><rect x="-2.2" y="0" width="2.08" height="4.8" class="rh"/><rect x="4.8" y="4.92" width="1.1000000000000005" height="7.08" class="ro"/><rect x="1.2" y="4.92" width="3.4799999999999995" height="3.4800000000000004" class="ro"/><rect x="1.25" y="8.7" width="3.25" height="2.700000000000001" class="ro"/><rect x="6.02" y="4.92" width="2.380000000000001" height="2.38" class="ro"/><rect x="6.02" y="7.42" width="1.7800000000000002" height="1.9800000000000004" class="ro"/><rect x="1.2" y="12.25" width="7.2" height="4.25" class="ro"/><rect x="-2.45" y="-0.25" width="11.100000000000001" height="0.25" class="w"/><rect x="8.4" y="-0.25" width="0.25" height="0.4" class="w"/><rect x="8.4" y="1.05" width="0.25" height="1.1500000000000001" class="w"/><rect x="-0.12" y="4.8" width="4.92" height="0.12" class="w"/><rect x="5.9" y="4.8" width="2.5" height="0.12" class="w"/><rect x="-0.12" y="0" width="0.12" height="0.05" class="w"/><rect x="-0.12" y="4.75" width="0.12" height="0.04999999999999982" class="w"/><rect x="-0.09" y="0.05" width="0.06" height="4.7" class="win"/><rect x="-2.45" y="4.8" width="2.45" height="0.25" class="w"/><rect x="-2.45" y="-0.25" width="0.25" height="5.3" class="w"/><rect x="8.4" y="1.9500000000000002" width="2.8499999999999996" height="0.25" class="w"/><rect x="11" y="1.95" width="0.25" height="3.8999999999999995" class="w"/><rect x="8.4" y="5.6" width="0.9499999999999993" height="0.25" class="w"/><rect x="10.85" y="5.6" width="0.40000000000000036" height="0.25" class="w"/><rect x="9.35" y="5.694999999999999" width="1.5" height="0.06" class="win"/><rect x="8.4" y="4" width="0.12" height="3.42" class="w"/><rect x="4.680000000000001" y="4.92" width="0.12" height="0.23000000000000043" class="w"/><rect x="4.680000000000001" y="5.95" width="0.12" height="2.45" class="w"/><rect x="4.5" y="8.4" width="0.3" height="0.4499999999999993" class="w"/><rect x="4.5" y="9.65" width="0.3" height="2.049999999999999" class="w"/><rect x="4.680000000000001" y="11.7" width="0.12" height="0.3000000000000007" class="w"/><rect x="5.9" y="4.92" width="0.12" height="0.6299999999999999" class="w"/><rect x="5.9" y="6.35" width="0.12" height="1.25" class="w"/><rect x="5.9" y="8.3" width="0.12" height="3.6999999999999993" class="w"/><rect x="0.95" y="12" width="3.8999999999999995" height="0.25" class="w"/><rect x="5.85" y="12" width="2.8000000000000007" height="0.25" class="w"/><rect x="0.95" y="4.8" width="0.25" height="0.9500000000000002" class="w"/><rect x="0.95" y="7.55" width="0.25" height="0.8500000000000005" class="w"/><rect x="1.045" y="5.75" width="0.06" height="1.7999999999999998" class="win"/><rect x="0.95" y="8.4" width="3.8499999999999996" height="0.3" class="w"/><rect x="0.9500000000000001" y="8.4" width="0.3" height="1.1999999999999993" class="w"/><rect x="0.9500000000000001" y="10.5" width="0.3" height="1.1999999999999993" class="w"/><rect x="1.07" y="9.6" width="0.06" height="0.9000000000000004" class="win"/><rect x="0.95" y="11.4" width="3.8499999999999996" height="0.3" class="w"/><rect x="5.9" y="7.300000000000001" width="2.619999999999999" height="0.12" class="w"/><rect x="5.9" y="9.4" width="2.0199999999999996" height="0.12" class="w"/><rect x="7.800000000000001" y="7.3" width="0.12" height="2.2199999999999998" class="w"/><rect x="0.95" y="12" width="0.25" height="4.75" class="w"/><rect x="0.95" y="16.5" width="7.7" height="0.25" class="w"/><rect x="8.4" y="12" width="0.25" height="4.75" class="w"/><line x1="-1.15" y1="0" x2="-1.15" y2="4.8" class="ar" style="stroke-width:0.019"/><line x1="-1.222" y1="0" x2="-1.0779999999999998" y2="0" class="ar" style="stroke-width:0.019"/><line x1="-1.222" y1="4.8" x2="-1.0779999999999998" y2="4.8" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="B1"><circle cx="-1.15" cy="2.4" r="0.120"/><text x="-1.15" y="2.443" style="font-size:0.114px">B1</text></g><line x1="-2.2" y1="2.4" x2="-0.12" y2="2.4" class="ar" style="stroke-width:0.019"/><line x1="-2.2" y1="2.328" x2="-2.2" y2="2.472" class="ar" style="stroke-width:0.019"/><line x1="-0.12" y1="2.328" x2="-0.12" y2="2.472" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="B2"><circle cx="-1.1600000000000001" cy="2.4" r="0.120"/><text x="-1.1600000000000001" y="2.443" style="font-size:0.114px">B2</text></g></svg>
+  <div class="items">
+  
+    <div class="it" data-code="B1">
+      <label for="f-B1"><b class="code">B1</b> אורך המרפסת (לאורך הויטרינה)</label>
+      <div class="row">
+        <input id="f-B1" data-code="B1" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 480</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="B2">
+      <label for="f-B2"><b class="code">B2</b> עומק המרפסת: מהויטרינה עד המעקה</label>
+      <div class="row">
+        <input id="f-B2" data-code="B2" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 208</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="B3">
+      <label for="f-B3"><b class="code">B3</b> גובה המעקה</label>
+      <div class="row">
+        <input id="f-B3" data-code="B3" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 100</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="B4">
+      <label for="f-B4"><b class="code">B4</b> גובה גג הבד בצד הקיר</label>
+      <div class="row">
+        <input id="f-B4" data-code="B4" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 255</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="B5">
+      <label for="f-B5"><b class="code">B5</b> גובה גג הבד בקצה (מעל המעקה)</label>
+      <div class="row">
+        <input id="f-B5" data-code="B5" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 155</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+  </div>
+  <label class="notes-l" for="n-balcony">הערות / דברים שלא ברשימה</label>
+  <textarea id="n-balcony" data-note="balcony" rows="2" placeholder="לדוגמה: יש ארון חשמל בקיר, הדלת נפתחת לצד השני…"></textarea>
+</section>
+<section id="sec-hallway" data-sec="hallway">
+  <h2><span>מסדרון</span><small class="prog" data-prog="hallway"></small></h2>
+  <p class="intro">כל המרחקים נמדדים מתחילת המסדרון (הקצה הקרוב לסלון), לאורך הקיר.</p>
+  <svg viewBox="3.9 4.02 2.9000000000000004 8.88" class="dg" preserveAspectRatio="xMidYMid meet"><rect x="0" y="0" width="8.4" height="4.8" class="ro"/><rect x="8.52" y="2.2" width="2.4800000000000004" height="3.3999999999999995" class="ro"/><rect x="-2.2" y="0" width="2.08" height="4.8" class="ro"/><rect x="4.8" y="4.92" width="1.1000000000000005" height="7.08" class="rh"/><rect x="1.2" y="4.92" width="3.4799999999999995" height="3.4800000000000004" class="ro"/><rect x="1.25" y="8.7" width="3.25" height="2.700000000000001" class="ro"/><rect x="6.02" y="4.92" width="2.380000000000001" height="2.38" class="ro"/><rect x="6.02" y="7.42" width="1.7800000000000002" height="1.9800000000000004" class="ro"/><rect x="1.2" y="12.25" width="7.2" height="4.25" class="ro"/><rect x="-2.45" y="-0.25" width="11.100000000000001" height="0.25" class="w"/><rect x="8.4" y="-0.25" width="0.25" height="0.4" class="w"/><rect x="8.4" y="1.05" width="0.25" height="1.1500000000000001" class="w"/><rect x="-0.12" y="4.8" width="4.92" height="0.12" class="w"/><rect x="5.9" y="4.8" width="2.5" height="0.12" class="w"/><rect x="-0.12" y="0" width="0.12" height="0.05" class="w"/><rect x="-0.12" y="4.75" width="0.12" height="0.04999999999999982" class="w"/><rect x="-0.09" y="0.05" width="0.06" height="4.7" class="win"/><rect x="-2.45" y="4.8" width="2.45" height="0.25" class="w"/><rect x="-2.45" y="-0.25" width="0.25" height="5.3" class="w"/><rect x="8.4" y="1.9500000000000002" width="2.8499999999999996" height="0.25" class="w"/><rect x="11" y="1.95" width="0.25" height="3.8999999999999995" class="w"/><rect x="8.4" y="5.6" width="0.9499999999999993" height="0.25" class="w"/><rect x="10.85" y="5.6" width="0.40000000000000036" height="0.25" class="w"/><rect x="9.35" y="5.694999999999999" width="1.5" height="0.06" class="win"/><rect x="8.4" y="4" width="0.12" height="3.42" class="w"/><rect x="4.680000000000001" y="4.92" width="0.12" height="0.23000000000000043" class="w"/><rect x="4.680000000000001" y="5.95" width="0.12" height="2.45" class="w"/><rect x="4.5" y="8.4" width="0.3" height="0.4499999999999993" class="w"/><rect x="4.5" y="9.65" width="0.3" height="2.049999999999999" class="w"/><rect x="4.680000000000001" y="11.7" width="0.12" height="0.3000000000000007" class="w"/><rect x="5.9" y="4.92" width="0.12" height="0.6299999999999999" class="w"/><rect x="5.9" y="6.35" width="0.12" height="1.25" class="w"/><rect x="5.9" y="8.3" width="0.12" height="3.6999999999999993" class="w"/><rect x="0.95" y="12" width="3.8999999999999995" height="0.25" class="w"/><rect x="5.85" y="12" width="2.8000000000000007" height="0.25" class="w"/><rect x="0.95" y="4.8" width="0.25" height="0.9500000000000002" class="w"/><rect x="0.95" y="7.55" width="0.25" height="0.8500000000000005" class="w"/><rect x="1.045" y="5.75" width="0.06" height="1.7999999999999998" class="win"/><rect x="0.95" y="8.4" width="3.8499999999999996" height="0.3" class="w"/><rect x="0.9500000000000001" y="8.4" width="0.3" height="1.1999999999999993" class="w"/><rect x="0.9500000000000001" y="10.5" width="0.3" height="1.1999999999999993" class="w"/><rect x="1.07" y="9.6" width="0.06" height="0.9000000000000004" class="win"/><rect x="0.95" y="11.4" width="3.8499999999999996" height="0.3" class="w"/><rect x="5.9" y="7.300000000000001" width="2.619999999999999" height="0.12" class="w"/><rect x="5.9" y="9.4" width="2.0199999999999996" height="0.12" class="w"/><rect x="7.800000000000001" y="7.3" width="0.12" height="2.2199999999999998" class="w"/><rect x="0.95" y="12" width="0.25" height="4.75" class="w"/><rect x="0.95" y="16.5" width="7.7" height="0.25" class="w"/><rect x="8.4" y="12" width="0.25" height="4.75" class="w"/><line x1="5.35" y1="4.92" x2="5.35" y2="12" class="ar" style="stroke-width:0.019"/><line x1="5.278" y1="4.92" x2="5.422" y2="4.92" class="ar" style="stroke-width:0.019"/><line x1="5.278" y1="12" x2="5.422" y2="12" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="H1"><circle cx="5.35" cy="8.46" r="0.120"/><text x="5.35" y="8.503" style="font-size:0.114px">H1</text></g><line x1="4.8" y1="10.6" x2="5.9" y2="10.6" class="ar" style="stroke-width:0.019"/><line x1="4.8" y1="10.528" x2="4.8" y2="10.671999999999999" class="ar" style="stroke-width:0.019"/><line x1="5.9" y1="10.528" x2="5.9" y2="10.671999999999999" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="H2"><circle cx="5.35" cy="10.6" r="0.120"/><text x="5.35" y="10.643" style="font-size:0.114px">H2</text></g><line x1="4.95" y1="4.92" x2="4.95" y2="5.15" class="ar" style="stroke-width:0.019"/><line x1="4.878" y1="4.92" x2="5.022" y2="4.92" class="ar" style="stroke-width:0.019"/><line x1="4.878" y1="5.15" x2="5.022" y2="5.15" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="H3"><circle cx="4.95" cy="5.035" r="0.120"/><text x="4.95" y="5.078" style="font-size:0.114px">H3</text></g><line x1="5.78" y1="4.92" x2="5.78" y2="5.55" class="ar" style="stroke-width:0.019"/><line x1="5.708" y1="4.92" x2="5.852" y2="4.92" class="ar" style="stroke-width:0.019"/><line x1="5.708" y1="5.55" x2="5.852" y2="5.55" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="H4"><circle cx="5.78" cy="5.234999999999999" r="0.120"/><text x="5.78" y="5.278" style="font-size:0.114px">H4</text></g><line x1="5.6" y1="4.92" x2="5.6" y2="7.6" class="ar" style="stroke-width:0.019"/><line x1="5.528" y1="4.92" x2="5.672" y2="4.92" class="ar" style="stroke-width:0.019"/><line x1="5.528" y1="7.6" x2="5.672" y2="7.6" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="H5"><circle cx="5.6" cy="6.26" r="0.120"/><text x="5.6" y="6.303" style="font-size:0.114px">H5</text></g><line x1="5.1" y1="4.92" x2="5.1" y2="8.85" class="ar" style="stroke-width:0.019"/><line x1="5.028" y1="4.92" x2="5.172" y2="4.92" class="ar" style="stroke-width:0.019"/><line x1="5.028" y1="8.85" x2="5.172" y2="8.85" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="H6"><circle cx="5.1" cy="6.885" r="0.120"/><text x="5.1" y="6.928" style="font-size:0.114px">H6</text></g><line x1="4.85" y1="11.75" x2="5.85" y2="11.75" class="ar" style="stroke-width:0.019"/><line x1="4.85" y1="11.678" x2="4.85" y2="11.822" class="ar" style="stroke-width:0.019"/><line x1="5.85" y1="11.678" x2="5.85" y2="11.822" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="H7"><circle cx="5.35" cy="11.75" r="0.120"/><text x="5.35" y="11.793" style="font-size:0.114px">H7</text></g></svg>
+  <div class="items">
+  
+    <div class="it" data-code="H1">
+      <label for="f-H1"><b class="code">H1</b> אורך המסדרון: מהסלון עד דלת מרפסת הגג</label>
+      <div class="row">
+        <input id="f-H1" data-code="H1" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 708</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="H2">
+      <label for="f-H2"><b class="code">H2</b> רוחב המסדרון</label>
+      <div class="row">
+        <input id="f-H2" data-code="H2" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 110</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="H3">
+      <label for="f-H3"><b class="code">H3</b> מתחילת המסדרון עד דלת חדר השינה</label>
+      <div class="row">
+        <input id="f-H3" data-code="H3" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 23</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="H4">
+      <label for="f-H4"><b class="code">H4</b> מתחילת המסדרון עד דלת חדר הרחצה</label>
+      <div class="row">
+        <input id="f-H4" data-code="H4" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 63</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="H5">
+      <label for="f-H5"><b class="code">H5</b> מתחילת המסדרון עד דלת שירותי האורחים</label>
+      <div class="row">
+        <input id="f-H5" data-code="H5" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 268</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="H6">
+      <label for="f-H6"><b class="code">H6</b> מתחילת המסדרון עד דלת הממ"ד</label>
+      <div class="row">
+        <input id="f-H6" data-code="H6" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 393</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="H7">
+      <label for="f-H7"><b class="code">H7</b> רוחב דלת מרפסת הגג</label>
+      <div class="row">
+        <input id="f-H7" data-code="H7" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 100</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="H8">
+      <label for="f-H8"><b class="code">H8</b> גובה דלת מרפסת הגג</label>
+      <div class="row">
+        <input id="f-H8" data-code="H8" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 220</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+  </div>
+  <label class="notes-l" for="n-hallway">הערות / דברים שלא ברשימה</label>
+  <textarea id="n-hallway" data-note="hallway" rows="2" placeholder="לדוגמה: יש ארון חשמל בקיר, הדלת נפתחת לצד השני…"></textarea>
+</section>
+<section id="sec-bedroom" data-sec="bedroom">
+  <h2><span>חדר שינה</span><small class="prog" data-prog="bedroom"></small></h2>
+  <p class="intro">קירות: "קיר החלון", "קיר הדלת", "קיר ראש המיטה", "הקיר המשותף עם הממ"ד".</p>
+  <svg viewBox="0.29999999999999993 4.02 5.279999999999999 5.28" class="dg" preserveAspectRatio="xMidYMid meet"><rect x="0" y="0" width="8.4" height="4.8" class="ro"/><rect x="8.52" y="2.2" width="2.4800000000000004" height="3.3999999999999995" class="ro"/><rect x="-2.2" y="0" width="2.08" height="4.8" class="ro"/><rect x="4.8" y="4.92" width="1.1000000000000005" height="7.08" class="ro"/><rect x="1.2" y="4.92" width="3.4799999999999995" height="3.4800000000000004" class="rh"/><rect x="1.25" y="8.7" width="3.25" height="2.700000000000001" class="ro"/><rect x="6.02" y="4.92" width="2.380000000000001" height="2.38" class="ro"/><rect x="6.02" y="7.42" width="1.7800000000000002" height="1.9800000000000004" class="ro"/><rect x="1.2" y="12.25" width="7.2" height="4.25" class="ro"/><rect x="-2.45" y="-0.25" width="11.100000000000001" height="0.25" class="w"/><rect x="8.4" y="-0.25" width="0.25" height="0.4" class="w"/><rect x="8.4" y="1.05" width="0.25" height="1.1500000000000001" class="w"/><rect x="-0.12" y="4.8" width="4.92" height="0.12" class="w"/><rect x="5.9" y="4.8" width="2.5" height="0.12" class="w"/><rect x="-0.12" y="0" width="0.12" height="0.05" class="w"/><rect x="-0.12" y="4.75" width="0.12" height="0.04999999999999982" class="w"/><rect x="-0.09" y="0.05" width="0.06" height="4.7" class="win"/><rect x="-2.45" y="4.8" width="2.45" height="0.25" class="w"/><rect x="-2.45" y="-0.25" width="0.25" height="5.3" class="w"/><rect x="8.4" y="1.9500000000000002" width="2.8499999999999996" height="0.25" class="w"/><rect x="11" y="1.95" width="0.25" height="3.8999999999999995" class="w"/><rect x="8.4" y="5.6" width="0.9499999999999993" height="0.25" class="w"/><rect x="10.85" y="5.6" width="0.40000000000000036" height="0.25" class="w"/><rect x="9.35" y="5.694999999999999" width="1.5" height="0.06" class="win"/><rect x="8.4" y="4" width="0.12" height="3.42" class="w"/><rect x="4.680000000000001" y="4.92" width="0.12" height="0.23000000000000043" class="w"/><rect x="4.680000000000001" y="5.95" width="0.12" height="2.45" class="w"/><rect x="4.5" y="8.4" width="0.3" height="0.4499999999999993" class="w"/><rect x="4.5" y="9.65" width="0.3" height="2.049999999999999" class="w"/><rect x="4.680000000000001" y="11.7" width="0.12" height="0.3000000000000007" class="w"/><rect x="5.9" y="4.92" width="0.12" height="0.6299999999999999" class="w"/><rect x="5.9" y="6.35" width="0.12" height="1.25" class="w"/><rect x="5.9" y="8.3" width="0.12" height="3.6999999999999993" class="w"/><rect x="0.95" y="12" width="3.8999999999999995" height="0.25" class="w"/><rect x="5.85" y="12" width="2.8000000000000007" height="0.25" class="w"/><rect x="0.95" y="4.8" width="0.25" height="0.9500000000000002" class="w"/><rect x="0.95" y="7.55" width="0.25" height="0.8500000000000005" class="w"/><rect x="1.045" y="5.75" width="0.06" height="1.7999999999999998" class="win"/><rect x="0.95" y="8.4" width="3.8499999999999996" height="0.3" class="w"/><rect x="0.9500000000000001" y="8.4" width="0.3" height="1.1999999999999993" class="w"/><rect x="0.9500000000000001" y="10.5" width="0.3" height="1.1999999999999993" class="w"/><rect x="1.07" y="9.6" width="0.06" height="0.9000000000000004" class="win"/><rect x="0.95" y="11.4" width="3.8499999999999996" height="0.3" class="w"/><rect x="5.9" y="7.300000000000001" width="2.619999999999999" height="0.12" class="w"/><rect x="5.9" y="9.4" width="2.0199999999999996" height="0.12" class="w"/><rect x="7.800000000000001" y="7.3" width="0.12" height="2.2199999999999998" class="w"/><rect x="0.95" y="12" width="0.25" height="4.75" class="w"/><rect x="0.95" y="16.5" width="7.7" height="0.25" class="w"/><rect x="8.4" y="12" width="0.25" height="4.75" class="w"/><line x1="1.2" y1="7.95" x2="4.68" y2="7.95" class="ar" style="stroke-width:0.024"/><line x1="1.2" y1="7.861296" x2="1.2" y2="8.038704000000001" class="ar" style="stroke-width:0.024"/><line x1="4.68" y1="7.861296" x2="4.68" y2="8.038704000000001" class="ar" style="stroke-width:0.024"/><g class="tag" data-code="R1"><circle cx="2.94" cy="7.95" r="0.148"/><text x="2.94" y="8.003" style="font-size:0.140px">R1</text></g><line x1="4.3" y1="4.92" x2="4.3" y2="8.4" class="ar" style="stroke-width:0.024"/><line x1="4.211296" y1="4.92" x2="4.388704" y2="4.92" class="ar" style="stroke-width:0.024"/><line x1="4.211296" y1="8.4" x2="4.388704" y2="8.4" class="ar" style="stroke-width:0.024"/><g class="tag" data-code="R2"><circle cx="4.3" cy="6.66" r="0.148"/><text x="4.3" y="6.713" style="font-size:0.140px">R2</text></g><line x1="1.55" y1="5.75" x2="1.55" y2="7.55" class="ar" style="stroke-width:0.024"/><line x1="1.4612960000000002" y1="5.75" x2="1.638704" y2="5.75" class="ar" style="stroke-width:0.024"/><line x1="1.4612960000000002" y1="7.55" x2="1.638704" y2="7.55" class="ar" style="stroke-width:0.024"/><g class="tag" data-code="R3"><circle cx="1.55" cy="6.65" r="0.148"/><text x="1.55" y="6.703" style="font-size:0.140px">R3</text></g><line x1="1.4" y1="4.92" x2="1.4" y2="5.75" class="ar" style="stroke-width:0.024"/><line x1="1.311296" y1="4.92" x2="1.4887039999999998" y2="4.92" class="ar" style="stroke-width:0.024"/><line x1="1.311296" y1="5.75" x2="1.4887039999999998" y2="5.75" class="ar" style="stroke-width:0.024"/><g class="tag" data-code="R6"><circle cx="1.4" cy="5.335" r="0.148"/><text x="1.4" y="5.388" style="font-size:0.140px">R6</text></g><line x1="4.5" y1="5.15" x2="4.5" y2="5.95" class="ar" style="stroke-width:0.024"/><line x1="4.411296" y1="5.15" x2="4.588704" y2="5.15" class="ar" style="stroke-width:0.024"/><line x1="4.411296" y1="5.95" x2="4.588704" y2="5.95" class="ar" style="stroke-width:0.024"/><g class="tag" data-code="R7"><circle cx="4.5" cy="5.550000000000001" r="0.148"/><text x="4.5" y="5.603" style="font-size:0.140px">R7</text></g><line x1="4.45" y1="4.92" x2="4.45" y2="5.15" class="ar" style="stroke-width:0.024"/><line x1="4.361296" y1="4.92" x2="4.538704" y2="4.92" class="ar" style="stroke-width:0.024"/><line x1="4.361296" y1="5.15" x2="4.538704" y2="5.15" class="ar" style="stroke-width:0.024"/><g class="tag" data-code="R8"><circle cx="4.45" cy="5.035" r="0.148"/><text x="4.45" y="5.088" style="font-size:0.140px">R8</text></g></svg>
+  <div class="items">
+  
+    <div class="it" data-code="R1">
+      <label for="f-R1"><b class="code">R1</b> רוחב החדר: מקיר החלון עד קיר הדלת</label>
+      <div class="row">
+        <input id="f-R1" data-code="R1" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 348</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="R2">
+      <label for="f-R2"><b class="code">R2</b> עומק החדר: מקיר ראש המיטה עד הקיר הנגדי</label>
+      <div class="row">
+        <input id="f-R2" data-code="R2" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 348</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="R3">
+      <label for="f-R3"><b class="code">R3</b> רוחב החלון</label>
+      <div class="row">
+        <input id="f-R3" data-code="R3" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 180</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="R4">
+      <label for="f-R4"><b class="code">R4</b> גובה החלון</label>
+      <div class="row">
+        <input id="f-R4" data-code="R4" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 180</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="R5">
+      <label for="f-R5"><b class="code">R5</b> גובה אדן החלון מהרצפה</label>
+      <div class="row">
+        <input id="f-R5" data-code="R5" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 45</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="R6">
+      <label for="f-R6"><b class="code">R6</b> מקיר ראש המיטה עד תחילת החלון</label>
+      <div class="row">
+        <input id="f-R6" data-code="R6" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 83</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="R7">
+      <label for="f-R7"><b class="code">R7</b> רוחב הדלת (פתח נטו)</label>
+      <div class="row">
+        <input id="f-R7" data-code="R7" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 80</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="R8">
+      <label for="f-R8"><b class="code">R8</b> מקיר ראש המיטה עד משקוף הדלת</label>
+      <div class="row">
+        <input id="f-R8" data-code="R8" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 23</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="R9">
+      <label for="f-R9"><b class="code">R9</b> ארון קיר: רוחב (0 אם אין)</label>
+      <div class="row">
+        <input id="f-R9" data-code="R9" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est"></span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="R10">
+      <label for="f-R10"><b class="code">R10</b> ארון קיר: עומק</label>
+      <div class="row">
+        <input id="f-R10" data-code="R10" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est"></span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+  </div>
+  <label class="notes-l" for="n-bedroom">הערות / דברים שלא ברשימה</label>
+  <textarea id="n-bedroom" data-note="bedroom" rows="2" placeholder="לדוגמה: יש ארון חשמל בקיר, הדלת נפתחת לצד השני…"></textarea>
+</section>
+<section id="sec-mamad" data-sec="mamad">
+  <h2><span>ממ"ד / חדר אורחים</span><small class="prog" data-prog="mamad"></small></h2>
+  <p class="intro">קירות: "קיר החלון", "קיר הדלת" (למסדרון), "הקיר הצפוני" (משותף עם חדר השינה).</p>
+  <svg viewBox="0.35 7.799999999999999 5.05 4.500000000000001" class="dg" preserveAspectRatio="xMidYMid meet"><rect x="0" y="0" width="8.4" height="4.8" class="ro"/><rect x="8.52" y="2.2" width="2.4800000000000004" height="3.3999999999999995" class="ro"/><rect x="-2.2" y="0" width="2.08" height="4.8" class="ro"/><rect x="4.8" y="4.92" width="1.1000000000000005" height="7.08" class="ro"/><rect x="1.2" y="4.92" width="3.4799999999999995" height="3.4800000000000004" class="ro"/><rect x="1.25" y="8.7" width="3.25" height="2.700000000000001" class="rh"/><rect x="6.02" y="4.92" width="2.380000000000001" height="2.38" class="ro"/><rect x="6.02" y="7.42" width="1.7800000000000002" height="1.9800000000000004" class="ro"/><rect x="1.2" y="12.25" width="7.2" height="4.25" class="ro"/><rect x="-2.45" y="-0.25" width="11.100000000000001" height="0.25" class="w"/><rect x="8.4" y="-0.25" width="0.25" height="0.4" class="w"/><rect x="8.4" y="1.05" width="0.25" height="1.1500000000000001" class="w"/><rect x="-0.12" y="4.8" width="4.92" height="0.12" class="w"/><rect x="5.9" y="4.8" width="2.5" height="0.12" class="w"/><rect x="-0.12" y="0" width="0.12" height="0.05" class="w"/><rect x="-0.12" y="4.75" width="0.12" height="0.04999999999999982" class="w"/><rect x="-0.09" y="0.05" width="0.06" height="4.7" class="win"/><rect x="-2.45" y="4.8" width="2.45" height="0.25" class="w"/><rect x="-2.45" y="-0.25" width="0.25" height="5.3" class="w"/><rect x="8.4" y="1.9500000000000002" width="2.8499999999999996" height="0.25" class="w"/><rect x="11" y="1.95" width="0.25" height="3.8999999999999995" class="w"/><rect x="8.4" y="5.6" width="0.9499999999999993" height="0.25" class="w"/><rect x="10.85" y="5.6" width="0.40000000000000036" height="0.25" class="w"/><rect x="9.35" y="5.694999999999999" width="1.5" height="0.06" class="win"/><rect x="8.4" y="4" width="0.12" height="3.42" class="w"/><rect x="4.680000000000001" y="4.92" width="0.12" height="0.23000000000000043" class="w"/><rect x="4.680000000000001" y="5.95" width="0.12" height="2.45" class="w"/><rect x="4.5" y="8.4" width="0.3" height="0.4499999999999993" class="w"/><rect x="4.5" y="9.65" width="0.3" height="2.049999999999999" class="w"/><rect x="4.680000000000001" y="11.7" width="0.12" height="0.3000000000000007" class="w"/><rect x="5.9" y="4.92" width="0.12" height="0.6299999999999999" class="w"/><rect x="5.9" y="6.35" width="0.12" height="1.25" class="w"/><rect x="5.9" y="8.3" width="0.12" height="3.6999999999999993" class="w"/><rect x="0.95" y="12" width="3.8999999999999995" height="0.25" class="w"/><rect x="5.85" y="12" width="2.8000000000000007" height="0.25" class="w"/><rect x="0.95" y="4.8" width="0.25" height="0.9500000000000002" class="w"/><rect x="0.95" y="7.55" width="0.25" height="0.8500000000000005" class="w"/><rect x="1.045" y="5.75" width="0.06" height="1.7999999999999998" class="win"/><rect x="0.95" y="8.4" width="3.8499999999999996" height="0.3" class="w"/><rect x="0.9500000000000001" y="8.4" width="0.3" height="1.1999999999999993" class="w"/><rect x="0.9500000000000001" y="10.5" width="0.3" height="1.1999999999999993" class="w"/><rect x="1.07" y="9.6" width="0.06" height="0.9000000000000004" class="win"/><rect x="0.95" y="11.4" width="3.8499999999999996" height="0.3" class="w"/><rect x="5.9" y="7.300000000000001" width="2.619999999999999" height="0.12" class="w"/><rect x="5.9" y="9.4" width="2.0199999999999996" height="0.12" class="w"/><rect x="7.800000000000001" y="7.3" width="0.12" height="2.2199999999999998" class="w"/><rect x="0.95" y="12" width="0.25" height="4.75" class="w"/><rect x="0.95" y="16.5" width="7.7" height="0.25" class="w"/><rect x="8.4" y="12" width="0.25" height="4.75" class="w"/><line x1="1.25" y1="10.25" x2="4.5" y2="10.25" class="ar" style="stroke-width:0.023"/><line x1="1.25" y1="10.16516" x2="1.25" y2="10.33484" class="ar" style="stroke-width:0.023"/><line x1="4.5" y1="10.16516" x2="4.5" y2="10.33484" class="ar" style="stroke-width:0.023"/><g class="tag" data-code="M1"><circle cx="2.875" cy="10.25" r="0.141"/><text x="2.875" y="10.301" style="font-size:0.134px">M1</text></g><line x1="2" y1="8.7" x2="2" y2="11.4" class="ar" style="stroke-width:0.023"/><line x1="1.91516" y1="8.7" x2="2.08484" y2="8.7" class="ar" style="stroke-width:0.023"/><line x1="1.91516" y1="11.4" x2="2.08484" y2="11.4" class="ar" style="stroke-width:0.023"/><g class="tag" data-code="M2"><circle cx="2" cy="10.05" r="0.141"/><text x="2" y="10.101" style="font-size:0.134px">M2</text></g><line x1="1.5" y1="9.6" x2="1.5" y2="10.5" class="ar" style="stroke-width:0.023"/><line x1="1.41516" y1="9.6" x2="1.58484" y2="9.6" class="ar" style="stroke-width:0.023"/><line x1="1.41516" y1="10.5" x2="1.58484" y2="10.5" class="ar" style="stroke-width:0.023"/><g class="tag" data-code="M3"><circle cx="1.5" cy="10.05" r="0.141"/><text x="1.5" y="10.101" style="font-size:0.134px">M3</text></g><line x1="1.4" y1="8.7" x2="1.4" y2="9.6" class="ar" style="stroke-width:0.023"/><line x1="1.3151599999999999" y1="8.7" x2="1.48484" y2="8.7" class="ar" style="stroke-width:0.023"/><line x1="1.3151599999999999" y1="9.6" x2="1.48484" y2="9.6" class="ar" style="stroke-width:0.023"/><g class="tag" data-code="M6"><circle cx="1.4" cy="9.149999999999999" r="0.141"/><text x="1.4" y="9.201" style="font-size:0.134px">M6</text></g><line x1="4.3" y1="8.85" x2="4.3" y2="9.65" class="ar" style="stroke-width:0.023"/><line x1="4.21516" y1="8.85" x2="4.38484" y2="8.85" class="ar" style="stroke-width:0.023"/><line x1="4.21516" y1="9.65" x2="4.38484" y2="9.65" class="ar" style="stroke-width:0.023"/><g class="tag" data-code="M7"><circle cx="4.3" cy="9.25" r="0.141"/><text x="4.3" y="9.301" style="font-size:0.134px">M7</text></g><line x1="4.25" y1="8.7" x2="4.25" y2="8.85" class="ar" style="stroke-width:0.023"/><line x1="4.16516" y1="8.7" x2="4.33484" y2="8.7" class="ar" style="stroke-width:0.023"/><line x1="4.16516" y1="8.85" x2="4.33484" y2="8.85" class="ar" style="stroke-width:0.023"/><g class="tag" data-code="M9"><circle cx="4.25" cy="8.774999999999999" r="0.141"/><text x="4.25" y="8.826" style="font-size:0.134px">M9</text></g></svg>
+  <div class="items">
+  
+    <div class="it" data-code="M1">
+      <label for="f-M1"><b class="code">M1</b> רוחב החדר: מקיר החלון עד קיר הדלת</label>
+      <div class="row">
+        <input id="f-M1" data-code="M1" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 325</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="M2">
+      <label for="f-M2"><b class="code">M2</b> עומק החדר: מהקיר הצפוני עד הקיר הנגדי</label>
+      <div class="row">
+        <input id="f-M2" data-code="M2" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 270</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="M3">
+      <label for="f-M3"><b class="code">M3</b> רוחב החלון</label>
+      <div class="row">
+        <input id="f-M3" data-code="M3" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 90</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="M4">
+      <label for="f-M4"><b class="code">M4</b> גובה החלון</label>
+      <div class="row">
+        <input id="f-M4" data-code="M4" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 100</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="M5">
+      <label for="f-M5"><b class="code">M5</b> גובה אדן החלון מהרצפה</label>
+      <div class="row">
+        <input id="f-M5" data-code="M5" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 100</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="M6">
+      <label for="f-M6"><b class="code">M6</b> מהקיר הצפוני עד תחילת החלון</label>
+      <div class="row">
+        <input id="f-M6" data-code="M6" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 90</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="M7">
+      <label for="f-M7"><b class="code">M7</b> רוחב דלת הממ"ד (פתח נטו)</label>
+      <div class="row">
+        <input id="f-M7" data-code="M7" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 80</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="M8">
+      <label for="f-M8"><b class="code">M8</b> גובה דלת הממ"ד</label>
+      <div class="row">
+        <input id="f-M8" data-code="M8" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 205</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="M9">
+      <label for="f-M9"><b class="code">M9</b> מהקיר הצפוני עד משקוף הדלת</label>
+      <div class="row">
+        <input id="f-M9" data-code="M9" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 15</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="M10">
+      <label for="f-M10"><b class="code">M10</b> גובה התקרה בממ"ד</label>
+      <div class="row">
+        <input id="f-M10" data-code="M10" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 260</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+  </div>
+  <label class="notes-l" for="n-mamad">הערות / דברים שלא ברשימה</label>
+  <textarea id="n-mamad" data-note="mamad" rows="2" placeholder="לדוגמה: יש ארון חשמל בקיר, הדלת נפתחת לצד השני…"></textarea>
+</section>
+<section id="sec-bathroom" data-sec="bathroom">
+  <h2><span>חדר רחצה</span><small class="prog" data-prog="bathroom"></small></h2>
+  <p class="intro">קירות: "קיר הדלת", "קיר המראה" (ארון הכיור), "קיר העץ" (האסלה והמקלחת), "הקיר הדרומי".</p>
+  <svg viewBox="5.119999999999999 4.02 4.180000000000001 4.18" class="dg" preserveAspectRatio="xMidYMid meet"><rect x="0" y="0" width="8.4" height="4.8" class="ro"/><rect x="8.52" y="2.2" width="2.4800000000000004" height="3.3999999999999995" class="ro"/><rect x="-2.2" y="0" width="2.08" height="4.8" class="ro"/><rect x="4.8" y="4.92" width="1.1000000000000005" height="7.08" class="ro"/><rect x="1.2" y="4.92" width="3.4799999999999995" height="3.4800000000000004" class="ro"/><rect x="1.25" y="8.7" width="3.25" height="2.700000000000001" class="ro"/><rect x="6.02" y="4.92" width="2.380000000000001" height="2.38" class="rh"/><rect x="6.02" y="7.42" width="1.7800000000000002" height="1.9800000000000004" class="ro"/><rect x="1.2" y="12.25" width="7.2" height="4.25" class="ro"/><rect x="-2.45" y="-0.25" width="11.100000000000001" height="0.25" class="w"/><rect x="8.4" y="-0.25" width="0.25" height="0.4" class="w"/><rect x="8.4" y="1.05" width="0.25" height="1.1500000000000001" class="w"/><rect x="-0.12" y="4.8" width="4.92" height="0.12" class="w"/><rect x="5.9" y="4.8" width="2.5" height="0.12" class="w"/><rect x="-0.12" y="0" width="0.12" height="0.05" class="w"/><rect x="-0.12" y="4.75" width="0.12" height="0.04999999999999982" class="w"/><rect x="-0.09" y="0.05" width="0.06" height="4.7" class="win"/><rect x="-2.45" y="4.8" width="2.45" height="0.25" class="w"/><rect x="-2.45" y="-0.25" width="0.25" height="5.3" class="w"/><rect x="8.4" y="1.9500000000000002" width="2.8499999999999996" height="0.25" class="w"/><rect x="11" y="1.95" width="0.25" height="3.8999999999999995" class="w"/><rect x="8.4" y="5.6" width="0.9499999999999993" height="0.25" class="w"/><rect x="10.85" y="5.6" width="0.40000000000000036" height="0.25" class="w"/><rect x="9.35" y="5.694999999999999" width="1.5" height="0.06" class="win"/><rect x="8.4" y="4" width="0.12" height="3.42" class="w"/><rect x="4.680000000000001" y="4.92" width="0.12" height="0.23000000000000043" class="w"/><rect x="4.680000000000001" y="5.95" width="0.12" height="2.45" class="w"/><rect x="4.5" y="8.4" width="0.3" height="0.4499999999999993" class="w"/><rect x="4.5" y="9.65" width="0.3" height="2.049999999999999" class="w"/><rect x="4.680000000000001" y="11.7" width="0.12" height="0.3000000000000007" class="w"/><rect x="5.9" y="4.92" width="0.12" height="0.6299999999999999" class="w"/><rect x="5.9" y="6.35" width="0.12" height="1.25" class="w"/><rect x="5.9" y="8.3" width="0.12" height="3.6999999999999993" class="w"/><rect x="0.95" y="12" width="3.8999999999999995" height="0.25" class="w"/><rect x="5.85" y="12" width="2.8000000000000007" height="0.25" class="w"/><rect x="0.95" y="4.8" width="0.25" height="0.9500000000000002" class="w"/><rect x="0.95" y="7.55" width="0.25" height="0.8500000000000005" class="w"/><rect x="1.045" y="5.75" width="0.06" height="1.7999999999999998" class="win"/><rect x="0.95" y="8.4" width="3.8499999999999996" height="0.3" class="w"/><rect x="0.9500000000000001" y="8.4" width="0.3" height="1.1999999999999993" class="w"/><rect x="0.9500000000000001" y="10.5" width="0.3" height="1.1999999999999993" class="w"/><rect x="1.07" y="9.6" width="0.06" height="0.9000000000000004" class="win"/><rect x="0.95" y="11.4" width="3.8499999999999996" height="0.3" class="w"/><rect x="5.9" y="7.300000000000001" width="2.619999999999999" height="0.12" class="w"/><rect x="5.9" y="9.4" width="2.0199999999999996" height="0.12" class="w"/><rect x="7.800000000000001" y="7.3" width="0.12" height="2.2199999999999998" class="w"/><rect x="0.95" y="12" width="0.25" height="4.75" class="w"/><rect x="0.95" y="16.5" width="7.7" height="0.25" class="w"/><rect x="8.4" y="12" width="0.25" height="4.75" class="w"/><line x1="6.02" y1="6.85" x2="8.4" y2="6.85" class="ar" style="stroke-width:0.019"/><line x1="6.02" y1="6.778" x2="6.02" y2="6.922" class="ar" style="stroke-width:0.019"/><line x1="8.4" y1="6.778" x2="8.4" y2="6.922" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="T1"><circle cx="7.21" cy="6.85" r="0.120"/><text x="7.21" y="6.893" style="font-size:0.114px">T1</text></g><line x1="6.95" y1="4.92" x2="6.95" y2="7.3" class="ar" style="stroke-width:0.019"/><line x1="6.878" y1="4.92" x2="7.022" y2="4.92" class="ar" style="stroke-width:0.019"/><line x1="6.878" y1="7.3" x2="7.022" y2="7.3" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="T2"><circle cx="6.95" cy="6.109999999999999" r="0.120"/><text x="6.95" y="6.153" style="font-size:0.114px">T2</text></g><line x1="6.08" y1="5.55" x2="6.08" y2="6.35" class="ar" style="stroke-width:0.019"/><line x1="6.008" y1="5.55" x2="6.152" y2="5.55" class="ar" style="stroke-width:0.019"/><line x1="6.008" y1="6.35" x2="6.152" y2="6.35" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="T3"><circle cx="6.08" cy="5.949999999999999" r="0.120"/><text x="6.08" y="5.993" style="font-size:0.114px">T3</text></g><line x1="6.08" y1="4.92" x2="6.08" y2="5.55" class="ar" style="stroke-width:0.019"/><line x1="6.008" y1="4.92" x2="6.152" y2="4.92" class="ar" style="stroke-width:0.019"/><line x1="6.008" y1="5.55" x2="6.152" y2="5.55" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="T4"><circle cx="6.08" cy="5.234999999999999" r="0.120"/><text x="6.08" y="5.278" style="font-size:0.114px">T4</text></g><line x1="6.45" y1="5.55" x2="7.25" y2="5.55" class="ar" style="stroke-width:0.019"/><line x1="6.45" y1="5.478" x2="6.45" y2="5.622" class="ar" style="stroke-width:0.019"/><line x1="7.25" y1="5.478" x2="7.25" y2="5.622" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="T5"><circle cx="6.85" cy="5.55" r="0.120"/><text x="6.85" y="5.593" style="font-size:0.114px">T5</text></g><line x1="6.02" y1="5.45" x2="6.45" y2="5.45" class="ar" style="stroke-width:0.019"/><line x1="6.02" y1="5.378" x2="6.02" y2="5.522" class="ar" style="stroke-width:0.019"/><line x1="6.45" y1="5.378" x2="6.45" y2="5.522" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="T8"><circle cx="6.234999999999999" cy="5.45" r="0.120"/><text x="6.234999999999999" y="5.493" style="font-size:0.114px">T8</text></g><line x1="8" y1="4.92" x2="8" y2="5.58" class="ar" style="stroke-width:0.019"/><line x1="7.928" y1="4.92" x2="8.072" y2="4.92" class="ar" style="stroke-width:0.019"/><line x1="7.928" y1="5.58" x2="8.072" y2="5.58" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="T9"><circle cx="8" cy="5.25" r="0.120"/><text x="8" y="5.293" style="font-size:0.114px">T9</text></g><line x1="8.25" y1="6.2" x2="8.25" y2="7.3" class="ar" style="stroke-width:0.019"/><line x1="8.178" y1="6.2" x2="8.322" y2="6.2" class="ar" style="stroke-width:0.019"/><line x1="8.178" y1="7.3" x2="8.322" y2="7.3" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="T11"><circle cx="8.25" cy="6.75" r="0.120"/><text x="8.25" y="6.793" style="font-size:0.114px">T11</text></g><line x1="7.58" y1="6.35" x2="8.4" y2="6.35" class="ar" style="stroke-width:0.019"/><line x1="7.58" y1="6.278" x2="7.58" y2="6.422" class="ar" style="stroke-width:0.019"/><line x1="8.4" y1="6.278" x2="8.4" y2="6.422" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="T12"><circle cx="7.99" cy="6.35" r="0.120"/><text x="7.99" y="6.393" style="font-size:0.114px">T12</text></g><line x1="7.92" y1="4.99" x2="8.4" y2="4.99" class="ar" style="stroke-width:0.019"/><line x1="7.92" y1="4.918" x2="7.92" y2="5.062" class="ar" style="stroke-width:0.019"/><line x1="8.4" y1="4.918" x2="8.4" y2="5.062" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="T17"><circle cx="8.16" cy="4.99" r="0.120"/><text x="8.16" y="5.033" style="font-size:0.114px">T17</text></g></svg>
+  <div class="items">
+  
+    <div class="it" data-code="T1">
+      <label for="f-T1"><b class="code">T1</b> רוחב: מקיר הדלת עד קיר העץ</label>
+      <div class="row">
+        <input id="f-T1" data-code="T1" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 238</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="T2">
+      <label for="f-T2"><b class="code">T2</b> עומק: מקיר המראה עד הקיר הנגדי</label>
+      <div class="row">
+        <input id="f-T2" data-code="T2" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 238</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="T3">
+      <label for="f-T3"><b class="code">T3</b> רוחב הדלת (פתח נטו)</label>
+      <div class="row">
+        <input id="f-T3" data-code="T3" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 80</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="T4">
+      <label for="f-T4"><b class="code">T4</b> מקיר המראה עד משקוף הדלת</label>
+      <div class="row">
+        <input id="f-T4" data-code="T4" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 63</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="T5">
+      <label for="f-T5"><b class="code">T5</b> רוחב ארון הכיור</label>
+      <div class="row">
+        <input id="f-T5" data-code="T5" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 80</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="T6">
+      <label for="f-T6"><b class="code">T6</b> עומק ארון הכיור (כולל המשטח)</label>
+      <div class="row">
+        <input id="f-T6" data-code="T6" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 49</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="T7">
+      <label for="f-T7"><b class="code">T7</b> גובה המשטח מהרצפה</label>
+      <div class="row">
+        <input id="f-T7" data-code="T7" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 86</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="T8">
+      <label for="f-T8"><b class="code">T8</b> מקיר הדלת עד ארון הכיור</label>
+      <div class="row">
+        <input id="f-T8" data-code="T8" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 43</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="T9">
+      <label for="f-T9"><b class="code">T9</b> מקיר המראה עד מרכז האסלה</label>
+      <div class="row">
+        <input id="f-T9" data-code="T9" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 66</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="T10">
+      <label for="f-T10"><b class="code">T10</b> בליטת האסלה מהקיר</label>
+      <div class="row">
+        <input id="f-T10" data-code="T10" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 52</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="T11">
+      <label for="f-T11"><b class="code">T11</b> אורך המקלחת לאורך קיר העץ</label>
+      <div class="row">
+        <input id="f-T11" data-code="T11" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 110</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="T12">
+      <label for="f-T12"><b class="code">T12</b> אורך מחיצת הזכוכית</label>
+      <div class="row">
+        <input id="f-T12" data-code="T12" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 82</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="T13">
+      <label for="f-T13"><b class="code">T13</b> גובה מחיצת הזכוכית</label>
+      <div class="row">
+        <input id="f-T13" data-code="T13" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 200</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="T14">
+      <label for="f-T14"><b class="code">T14</b> חלון: רוחב</label>
+      <div class="row">
+        <input id="f-T14" data-code="T14" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 47</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="T15">
+      <label for="f-T15"><b class="code">T15</b> חלון: גובה</label>
+      <div class="row">
+        <input id="f-T15" data-code="T15" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 95</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="T16">
+      <label for="f-T16"><b class="code">T16</b> חלון: גובה אדן מהרצפה</label>
+      <div class="row">
+        <input id="f-T16" data-code="T16" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 120</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="T17">
+      <label for="f-T17"><b class="code">T17</b> מקיר העץ עד קצה החלון</label>
+      <div class="row">
+        <input id="f-T17" data-code="T17" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 48</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="T18">
+      <label for="f-T18"><b class="code">T18</b> גובה חיפוי הקרמיקה (אם עד התקרה – לרשום את גובה התקרה)</label>
+      <div class="row">
+        <input id="f-T18" data-code="T18" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 260</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+  </div>
+  <label class="notes-l" for="n-bathroom">הערות / דברים שלא ברשימה</label>
+  <textarea id="n-bathroom" data-note="bathroom" rows="2" placeholder="לדוגמה: יש ארון חשמל בקיר, הדלת נפתחת לצד השני…"></textarea>
+</section>
+<section id="sec-wc" data-sec="wc">
+  <h2><span>שירותי אורחים</span><small class="prog" data-prog="wc"></small></h2>
+  <p class="intro">קירות: "קיר הדלת", "קיר האסלה", "קיר הכיור", "קיר המתלים".</p>
+  <svg viewBox="5.119999999999999 6.52 3.58 3.7800000000000002" class="dg" preserveAspectRatio="xMidYMid meet"><rect x="0" y="0" width="8.4" height="4.8" class="ro"/><rect x="8.52" y="2.2" width="2.4800000000000004" height="3.3999999999999995" class="ro"/><rect x="-2.2" y="0" width="2.08" height="4.8" class="ro"/><rect x="4.8" y="4.92" width="1.1000000000000005" height="7.08" class="ro"/><rect x="1.2" y="4.92" width="3.4799999999999995" height="3.4800000000000004" class="ro"/><rect x="1.25" y="8.7" width="3.25" height="2.700000000000001" class="ro"/><rect x="6.02" y="4.92" width="2.380000000000001" height="2.38" class="ro"/><rect x="6.02" y="7.42" width="1.7800000000000002" height="1.9800000000000004" class="rh"/><rect x="1.2" y="12.25" width="7.2" height="4.25" class="ro"/><rect x="-2.45" y="-0.25" width="11.100000000000001" height="0.25" class="w"/><rect x="8.4" y="-0.25" width="0.25" height="0.4" class="w"/><rect x="8.4" y="1.05" width="0.25" height="1.1500000000000001" class="w"/><rect x="-0.12" y="4.8" width="4.92" height="0.12" class="w"/><rect x="5.9" y="4.8" width="2.5" height="0.12" class="w"/><rect x="-0.12" y="0" width="0.12" height="0.05" class="w"/><rect x="-0.12" y="4.75" width="0.12" height="0.04999999999999982" class="w"/><rect x="-0.09" y="0.05" width="0.06" height="4.7" class="win"/><rect x="-2.45" y="4.8" width="2.45" height="0.25" class="w"/><rect x="-2.45" y="-0.25" width="0.25" height="5.3" class="w"/><rect x="8.4" y="1.9500000000000002" width="2.8499999999999996" height="0.25" class="w"/><rect x="11" y="1.95" width="0.25" height="3.8999999999999995" class="w"/><rect x="8.4" y="5.6" width="0.9499999999999993" height="0.25" class="w"/><rect x="10.85" y="5.6" width="0.40000000000000036" height="0.25" class="w"/><rect x="9.35" y="5.694999999999999" width="1.5" height="0.06" class="win"/><rect x="8.4" y="4" width="0.12" height="3.42" class="w"/><rect x="4.680000000000001" y="4.92" width="0.12" height="0.23000000000000043" class="w"/><rect x="4.680000000000001" y="5.95" width="0.12" height="2.45" class="w"/><rect x="4.5" y="8.4" width="0.3" height="0.4499999999999993" class="w"/><rect x="4.5" y="9.65" width="0.3" height="2.049999999999999" class="w"/><rect x="4.680000000000001" y="11.7" width="0.12" height="0.3000000000000007" class="w"/><rect x="5.9" y="4.92" width="0.12" height="0.6299999999999999" class="w"/><rect x="5.9" y="6.35" width="0.12" height="1.25" class="w"/><rect x="5.9" y="8.3" width="0.12" height="3.6999999999999993" class="w"/><rect x="0.95" y="12" width="3.8999999999999995" height="0.25" class="w"/><rect x="5.85" y="12" width="2.8000000000000007" height="0.25" class="w"/><rect x="0.95" y="4.8" width="0.25" height="0.9500000000000002" class="w"/><rect x="0.95" y="7.55" width="0.25" height="0.8500000000000005" class="w"/><rect x="1.045" y="5.75" width="0.06" height="1.7999999999999998" class="win"/><rect x="0.95" y="8.4" width="3.8499999999999996" height="0.3" class="w"/><rect x="0.9500000000000001" y="8.4" width="0.3" height="1.1999999999999993" class="w"/><rect x="0.9500000000000001" y="10.5" width="0.3" height="1.1999999999999993" class="w"/><rect x="1.07" y="9.6" width="0.06" height="0.9000000000000004" class="win"/><rect x="0.95" y="11.4" width="3.8499999999999996" height="0.3" class="w"/><rect x="5.9" y="7.300000000000001" width="2.619999999999999" height="0.12" class="w"/><rect x="5.9" y="9.4" width="2.0199999999999996" height="0.12" class="w"/><rect x="7.800000000000001" y="7.3" width="0.12" height="2.2199999999999998" class="w"/><rect x="0.95" y="12" width="0.25" height="4.75" class="w"/><rect x="0.95" y="16.5" width="7.7" height="0.25" class="w"/><rect x="8.4" y="12" width="0.25" height="4.75" class="w"/><line x1="6.02" y1="8.6" x2="7.8" y2="8.6" class="ar" style="stroke-width:0.019"/><line x1="6.02" y1="8.528" x2="6.02" y2="8.671999999999999" class="ar" style="stroke-width:0.019"/><line x1="7.8" y1="8.528" x2="7.8" y2="8.671999999999999" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="W1"><circle cx="6.91" cy="8.6" r="0.120"/><text x="6.91" y="8.643" style="font-size:0.114px">W1</text></g><line x1="6.4" y1="7.42" x2="6.4" y2="9.4" class="ar" style="stroke-width:0.019"/><line x1="6.328" y1="7.42" x2="6.472" y2="7.42" class="ar" style="stroke-width:0.019"/><line x1="6.328" y1="9.4" x2="6.472" y2="9.4" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="W2"><circle cx="6.4" cy="8.41" r="0.120"/><text x="6.4" y="8.453" style="font-size:0.114px">W2</text></g><line x1="6.15" y1="7.6" x2="6.15" y2="8.3" class="ar" style="stroke-width:0.019"/><line x1="6.078" y1="7.6" x2="6.222" y2="7.6" class="ar" style="stroke-width:0.019"/><line x1="6.078" y1="8.3" x2="6.222" y2="8.3" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="W3"><circle cx="6.15" cy="7.95" r="0.120"/><text x="6.15" y="7.993" style="font-size:0.114px">W3</text></g><line x1="6.15" y1="7.42" x2="6.15" y2="7.6" class="ar" style="stroke-width:0.019"/><line x1="6.078" y1="7.42" x2="6.222" y2="7.42" class="ar" style="stroke-width:0.019"/><line x1="6.078" y1="7.6" x2="6.222" y2="7.6" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="W4"><circle cx="6.15" cy="7.51" r="0.120"/><text x="6.15" y="7.553" style="font-size:0.114px">W4</text></g><line x1="7.45" y1="7.42" x2="7.45" y2="8.2" class="ar" style="stroke-width:0.019"/><line x1="7.378" y1="7.42" x2="7.522" y2="7.42" class="ar" style="stroke-width:0.019"/><line x1="7.378" y1="8.2" x2="7.522" y2="8.2" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="W5"><circle cx="7.45" cy="7.81" r="0.120"/><text x="7.45" y="7.853" style="font-size:0.114px">W5</text></g><line x1="6.52" y1="9.2" x2="7.28" y2="9.2" class="ar" style="stroke-width:0.019"/><line x1="6.52" y1="9.128" x2="6.52" y2="9.271999999999998" class="ar" style="stroke-width:0.019"/><line x1="7.28" y1="9.128" x2="7.28" y2="9.271999999999998" class="ar" style="stroke-width:0.019"/><g class="tag" data-code="W7"><circle cx="6.9" cy="9.2" r="0.120"/><text x="6.9" y="9.243" style="font-size:0.114px">W7</text></g></svg>
+  <div class="items">
+  
+    <div class="it" data-code="W1">
+      <label for="f-W1"><b class="code">W1</b> רוחב: מקיר הדלת עד קיר האסלה</label>
+      <div class="row">
+        <input id="f-W1" data-code="W1" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 178</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="W2">
+      <label for="f-W2"><b class="code">W2</b> עומק: מקיר המתלים עד קיר הכיור</label>
+      <div class="row">
+        <input id="f-W2" data-code="W2" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 198</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="W3">
+      <label for="f-W3"><b class="code">W3</b> רוחב הדלת (פתח נטו)</label>
+      <div class="row">
+        <input id="f-W3" data-code="W3" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 70</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="W4">
+      <label for="f-W4"><b class="code">W4</b> מקיר המתלים עד משקוף הדלת</label>
+      <div class="row">
+        <input id="f-W4" data-code="W4" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 18</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="W5">
+      <label for="f-W5"><b class="code">W5</b> מקיר המתלים עד מרכז האסלה</label>
+      <div class="row">
+        <input id="f-W5" data-code="W5" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 78</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="W6">
+      <label for="f-W6"><b class="code">W6</b> בליטת האסלה מהקיר (כולל המיכל)</label>
+      <div class="row">
+        <input id="f-W6" data-code="W6" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 60</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="W7">
+      <label for="f-W7"><b class="code">W7</b> רוחב ארון הכיור</label>
+      <div class="row">
+        <input id="f-W7" data-code="W7" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 76</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="W8">
+      <label for="f-W8"><b class="code">W8</b> עומק ארון הכיור</label>
+      <div class="row">
+        <input id="f-W8" data-code="W8" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 44</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="W9">
+      <label for="f-W9"><b class="code">W9</b> גובה חיפוי הקרמיקה</label>
+      <div class="row">
+        <input id="f-W9" data-code="W9" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 205</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+  </div>
+  <label class="notes-l" for="n-wc">הערות / דברים שלא ברשימה</label>
+  <textarea id="n-wc" data-note="wc" rows="2" placeholder="לדוגמה: יש ארון חשמל בקיר, הדלת נפתחת לצד השני…"></textarea>
+</section>
+<section id="sec-terrace" data-sec="terrace">
+  <h2><span>מרפסת גג עם פרגולה</span><small class="prog" data-prog="terrace"></small></h2>
+  
+  <svg viewBox="0.29999999999999993 11.35 9 6.05" class="dg" preserveAspectRatio="xMidYMid meet"><rect x="0" y="0" width="8.4" height="4.8" class="ro"/><rect x="8.52" y="2.2" width="2.4800000000000004" height="3.3999999999999995" class="ro"/><rect x="-2.2" y="0" width="2.08" height="4.8" class="ro"/><rect x="4.8" y="4.92" width="1.1000000000000005" height="7.08" class="ro"/><rect x="1.2" y="4.92" width="3.4799999999999995" height="3.4800000000000004" class="ro"/><rect x="1.25" y="8.7" width="3.25" height="2.700000000000001" class="ro"/><rect x="6.02" y="4.92" width="2.380000000000001" height="2.38" class="ro"/><rect x="6.02" y="7.42" width="1.7800000000000002" height="1.9800000000000004" class="ro"/><rect x="1.2" y="12.25" width="7.2" height="4.25" class="rh"/><rect x="-2.45" y="-0.25" width="11.100000000000001" height="0.25" class="w"/><rect x="8.4" y="-0.25" width="0.25" height="0.4" class="w"/><rect x="8.4" y="1.05" width="0.25" height="1.1500000000000001" class="w"/><rect x="-0.12" y="4.8" width="4.92" height="0.12" class="w"/><rect x="5.9" y="4.8" width="2.5" height="0.12" class="w"/><rect x="-0.12" y="0" width="0.12" height="0.05" class="w"/><rect x="-0.12" y="4.75" width="0.12" height="0.04999999999999982" class="w"/><rect x="-0.09" y="0.05" width="0.06" height="4.7" class="win"/><rect x="-2.45" y="4.8" width="2.45" height="0.25" class="w"/><rect x="-2.45" y="-0.25" width="0.25" height="5.3" class="w"/><rect x="8.4" y="1.9500000000000002" width="2.8499999999999996" height="0.25" class="w"/><rect x="11" y="1.95" width="0.25" height="3.8999999999999995" class="w"/><rect x="8.4" y="5.6" width="0.9499999999999993" height="0.25" class="w"/><rect x="10.85" y="5.6" width="0.40000000000000036" height="0.25" class="w"/><rect x="9.35" y="5.694999999999999" width="1.5" height="0.06" class="win"/><rect x="8.4" y="4" width="0.12" height="3.42" class="w"/><rect x="4.680000000000001" y="4.92" width="0.12" height="0.23000000000000043" class="w"/><rect x="4.680000000000001" y="5.95" width="0.12" height="2.45" class="w"/><rect x="4.5" y="8.4" width="0.3" height="0.4499999999999993" class="w"/><rect x="4.5" y="9.65" width="0.3" height="2.049999999999999" class="w"/><rect x="4.680000000000001" y="11.7" width="0.12" height="0.3000000000000007" class="w"/><rect x="5.9" y="4.92" width="0.12" height="0.6299999999999999" class="w"/><rect x="5.9" y="6.35" width="0.12" height="1.25" class="w"/><rect x="5.9" y="8.3" width="0.12" height="3.6999999999999993" class="w"/><rect x="0.95" y="12" width="3.8999999999999995" height="0.25" class="w"/><rect x="5.85" y="12" width="2.8000000000000007" height="0.25" class="w"/><rect x="0.95" y="4.8" width="0.25" height="0.9500000000000002" class="w"/><rect x="0.95" y="7.55" width="0.25" height="0.8500000000000005" class="w"/><rect x="1.045" y="5.75" width="0.06" height="1.7999999999999998" class="win"/><rect x="0.95" y="8.4" width="3.8499999999999996" height="0.3" class="w"/><rect x="0.9500000000000001" y="8.4" width="0.3" height="1.1999999999999993" class="w"/><rect x="0.9500000000000001" y="10.5" width="0.3" height="1.1999999999999993" class="w"/><rect x="1.07" y="9.6" width="0.06" height="0.9000000000000004" class="win"/><rect x="0.95" y="11.4" width="3.8499999999999996" height="0.3" class="w"/><rect x="5.9" y="7.300000000000001" width="2.619999999999999" height="0.12" class="w"/><rect x="5.9" y="9.4" width="2.0199999999999996" height="0.12" class="w"/><rect x="7.800000000000001" y="7.3" width="0.12" height="2.2199999999999998" class="w"/><rect x="0.95" y="12" width="0.25" height="4.75" class="w"/><rect x="0.95" y="16.5" width="7.7" height="0.25" class="w"/><rect x="8.4" y="12" width="0.25" height="4.75" class="w"/><line x1="1.2" y1="15.8" x2="8.4" y2="15.8" class="ar" style="stroke-width:0.040"/><line x1="1.2" y1="15.648800000000001" x2="1.2" y2="15.9512" class="ar" style="stroke-width:0.040"/><line x1="8.4" y1="15.648800000000001" x2="8.4" y2="15.9512" class="ar" style="stroke-width:0.040"/><g class="tag" data-code="P1"><circle cx="4.8" cy="15.8" r="0.252"/><text x="4.8" y="15.891" style="font-size:0.239px">P1</text></g><line x1="2" y1="12.25" x2="2" y2="16.5" class="ar" style="stroke-width:0.040"/><line x1="1.8488" y1="12.25" x2="2.1512000000000002" y2="12.25" class="ar" style="stroke-width:0.040"/><line x1="1.8488" y1="16.5" x2="2.1512000000000002" y2="16.5" class="ar" style="stroke-width:0.040"/><g class="tag" data-code="P2"><circle cx="2" cy="14.375" r="0.252"/><text x="2" y="14.466" style="font-size:0.239px">P2</text></g><line x1="5.85" y1="12.6" x2="8.4" y2="12.6" class="ar" style="stroke-width:0.040"/><line x1="5.85" y1="12.4488" x2="5.85" y2="12.751199999999999" class="ar" style="stroke-width:0.040"/><line x1="8.4" y1="12.4488" x2="8.4" y2="12.751199999999999" class="ar" style="stroke-width:0.040"/><g class="tag" data-code="P3"><circle cx="7.125" cy="12.6" r="0.252"/><text x="7.125" y="12.691" style="font-size:0.239px">P3</text></g></svg>
+  <div class="items">
+  
+    <div class="it" data-code="P1">
+      <label for="f-P1"><b class="code">P1</b> רוחב המרפסת (מהמעקה הפתוח עד הקיר הנגדי)</label>
+      <div class="row">
+        <input id="f-P1" data-code="P1" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 720</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="P2">
+      <label for="f-P2"><b class="code">P2</b> עומק המרפסת: מקיר הבית עד הקיר הרחוק</label>
+      <div class="row">
+        <input id="f-P2" data-code="P2" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 425</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="P3">
+      <label for="f-P3"><b class="code">P3</b> מדלת היציאה עד הפינה (צד המחסן הקטן – הרחוק מהדלת)</label>
+      <div class="row">
+        <input id="f-P3" data-code="P3" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 255</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="P4">
+      <label for="f-P4"><b class="code">P4</b> גובה המעקה עם הנוף</label>
+      <div class="row">
+        <input id="f-P4" data-code="P4" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 110</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="P5">
+      <label for="f-P5"><b class="code">P5</b> גובה הקיר הרחוק (מול הבית)</label>
+      <div class="row">
+        <input id="f-P5" data-code="P5" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 200</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="P6">
+      <label for="f-P6"><b class="code">P6</b> גובה הקיר הצדדי (לשכן)</label>
+      <div class="row">
+        <input id="f-P6" data-code="P6" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 240</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="P7">
+      <label for="f-P7"><b class="code">P7</b> גובה הפרגולה (רצפה עד קורה תחתונה)</label>
+      <div class="row">
+        <input id="f-P7" data-code="P7" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">ס"מ</span>
+        <span class="est">הערכה: 255</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+    <div class="it" data-code="P8">
+      <label for="f-P8"><b class="code">P8</b> מספר עמודי הפרגולה</label>
+      <div class="row">
+        <input id="f-P8" data-code="P8" type="number" inputmode="decimal" step="1" min="0"><span class="unit"></span>
+        <span class="est">הערכה: 3</span>
+      </div>
+      <div class="warn" hidden></div>
+    </div>
+  </div>
+  <label class="notes-l" for="n-terrace">הערות / דברים שלא ברשימה</label>
+  <textarea id="n-terrace" data-note="terrace" rows="2" placeholder="לדוגמה: יש ארון חשמל בקיר, הדלת נפתחת לצד השני…"></textarea>
+</section>
+  <section id="finish" class="no-print-border">
+    <h2>סיום ושליחה</h2>
+    <label class="notes-l" for="n-extra">חללים או פרטים שלא מופיעים בכלל (חדרים נוספים, ארונות, מחסן, נישות…)</label>
+    <textarea id="n-extra" data-note="extra" rows="3"></textarea>
+    <label class="notes-l" for="who">מי מדד ומתי</label>
+    <textarea id="who" data-note="who" rows="1"></textarea>
+    <div class="actions" style="margin-top:12px">
+      <button class="primary" id="share">שליחה (WhatsApp / מייל)</button>
+      <button id="dl">הורדת קובץ נתונים</button>
+      <button id="copy">העתקת סיכום כטקסט</button>
+      <button id="print">הדפסה / PDF</button>
+      <label class="btn" for="imp">טעינת קובץ קודם</label>
+      <button id="reset">ניקוי הכל</button>
+    </div>
+    <input type="file" id="imp" accept=".json,application/json" hidden>
+    <p class="intro" style="margin-top:10px">את <b>קובץ הנתונים (JSON)</b> שלחו אליי – ממנו אעדכן את התכנית האדריכלית ואת הסיור התלת-ממדי.</p>
+  </section>
+</main>
+<div id="toast"></div>
+<script>
+const SPEC = [{"id":"general","title":"כללי","items":[{"code":"G1","label":"גובה תקרה בסלון (רצפה עד תקרה)","est":260,"kind":"num"},{"code":"G2","label":"גובה מתחת לתקרה המונמכת (מעל הטלוויזיה/המעבר)","est":236,"kind":"num"},{"code":"G3","label":"עובי קיר חיצוני (למדוד בפתח החלון של חדר השינה)","est":25,"kind":"num"},{"code":"G4","label":"עובי מחיצה פנימית (למדוד בפתח דלת חדר הרחצה)","est":12,"kind":"num"},{"code":"G5","label":"עובי קיר הממ\"ד (למדוד בפתח דלת הממ\"ד)","est":30,"kind":"num"},{"code":"G6","label":"לאיזה כיוון פונה הויטרינה של הסלון? (מצפן בטלפון)","est":null,"kind":"dir"},{"code":"G7","label":"מספר הקומה","est":3,"kind":"int"}]},{"id":"living","title":"סלון ופינת אוכל","items":[{"code":"L1","label":"אורך הסלון: מהויטרינה עד קיר הכניסה","est":840,"kind":"num"},{"code":"L2","label":"רוחב הסלון: מקיר הספה עד קיר הטלוויזיה","est":480,"kind":"num"},{"code":"L3","label":"רוחב הויטרינה הכולל (מסגרת עד מסגרת)","est":470,"kind":"num"},{"code":"L4","label":"גובה הויטרינה (רצפה עד המסגרת העליונה)","est":230,"kind":"num"},{"code":"L5","label":"רוחב המעבר כשדלת ההזזה פתוחה לגמרי","est":112,"kind":"num"},{"code":"L6","label":"לאורך קיר הטלוויזיה: מפינת הויטרינה עד תחילת המעבר למסדרון","est":480,"kind":"num"},{"code":"L7","label":"רוחב המעבר למסדרון","est":110,"kind":"num"},{"code":"L8","label":"לאורך קיר הטלוויזיה: מסוף המעבר עד פינת המטבח","est":250,"kind":"num"},{"code":"L9","label":"מפינת קיר הספה עד משקוף דלת הכניסה","est":15,"kind":"num"},{"code":"L10","label":"רוחב דלת הכניסה (פתח נטו בין המשקופים)","est":90,"kind":"num"},{"code":"L11","label":"גובה דלת הכניסה","est":210,"kind":"num"},{"code":"L12","label":"רוחב קיר הטיח הדקורטיבי (מהדלת עד הפתח למטבח)","est":115,"kind":"num"},{"code":"L13","label":"רוחב הפתח למטבח","est":180,"kind":"num"},{"code":"L14","label":"עומק התקרה המונמכת (מקיר הטלוויזיה)","est":85,"kind":"num"}]},{"id":"kitchen","title":"מטבח","items":[{"code":"K1","label":"אורך המטבח: מהקיר הצפוני עד קיר החלון","est":340,"kind":"num"},{"code":"K2","label":"רוחב המטבח: מקיר המקרר עד קיר הכיור","est":248,"kind":"num"},{"code":"K3","label":"אורך משטח העבודה הראשי (לאורך קיר הכיור)","est":340,"kind":"num"},{"code":"K4","label":"עומק משטח העבודה (מהקיר עד שפת המשטח)","est":60,"kind":"num"},{"code":"K5","label":"גובה משטח העבודה מהרצפה","est":91,"kind":"num"},{"code":"K6","label":"אורך המשטח הפינתי (עד הפאנל השמנת)","est":107,"kind":"num"},{"code":"K7","label":"מהקיר הצפוני עד מרכז הכיור","est":89,"kind":"num"},{"code":"K8","label":"רוחב הכיור (פנימי)","est":54,"kind":"num"},{"code":"K9","label":"עומק הכיור (פנימי)","est":42,"kind":"num"},{"code":"K10","label":"מהקיר הצפוני עד מרכז הכיריים","est":250,"kind":"num"},{"code":"K11","label":"רוחב הכיריים","est":60,"kind":"num"},{"code":"K12","label":"רוחב חלון המטבח","est":150,"kind":"num"},{"code":"K13","label":"גובה חלון המטבח","est":107,"kind":"num"},{"code":"K14","label":"גובה אדן החלון מהרצפה","est":108,"kind":"num"},{"code":"K15","label":"מקיר הכיור עד קצה החלון","est":15,"kind":"num"},{"code":"K16","label":"רוחב עמודת התנור","est":60,"kind":"num"},{"code":"K17","label":"רוחב המקרר (או הנישה שלו)","est":90,"kind":"num"},{"code":"K18","label":"גובה תחתית הארונות העליונים מהרצפה","est":152,"kind":"num"},{"code":"K19","label":"עומק הארונות העליונים","est":34,"kind":"num"}]},{"id":"balcony","title":"מרפסת סוכה","items":[{"code":"B1","label":"אורך המרפסת (לאורך הויטרינה)","est":480,"kind":"num"},{"code":"B2","label":"עומק המרפסת: מהויטרינה עד המעקה","est":208,"kind":"num"},{"code":"B3","label":"גובה המעקה","est":100,"kind":"num"},{"code":"B4","label":"גובה גג הבד בצד הקיר","est":255,"kind":"num"},{"code":"B5","label":"גובה גג הבד בקצה (מעל המעקה)","est":155,"kind":"num"}]},{"id":"hallway","title":"מסדרון","items":[{"code":"H1","label":"אורך המסדרון: מהסלון עד דלת מרפסת הגג","est":708,"kind":"num"},{"code":"H2","label":"רוחב המסדרון","est":110,"kind":"num"},{"code":"H3","label":"מתחילת המסדרון עד דלת חדר השינה","est":23,"kind":"num"},{"code":"H4","label":"מתחילת המסדרון עד דלת חדר הרחצה","est":63,"kind":"num"},{"code":"H5","label":"מתחילת המסדרון עד דלת שירותי האורחים","est":268,"kind":"num"},{"code":"H6","label":"מתחילת המסדרון עד דלת הממ\"ד","est":393,"kind":"num"},{"code":"H7","label":"רוחב דלת מרפסת הגג","est":100,"kind":"num"},{"code":"H8","label":"גובה דלת מרפסת הגג","est":220,"kind":"num"}]},{"id":"bedroom","title":"חדר שינה","items":[{"code":"R1","label":"רוחב החדר: מקיר החלון עד קיר הדלת","est":348,"kind":"num"},{"code":"R2","label":"עומק החדר: מקיר ראש המיטה עד הקיר הנגדי","est":348,"kind":"num"},{"code":"R3","label":"רוחב החלון","est":180,"kind":"num"},{"code":"R4","label":"גובה החלון","est":180,"kind":"num"},{"code":"R5","label":"גובה אדן החלון מהרצפה","est":45,"kind":"num"},{"code":"R6","label":"מקיר ראש המיטה עד תחילת החלון","est":83,"kind":"num"},{"code":"R7","label":"רוחב הדלת (פתח נטו)","est":80,"kind":"num"},{"code":"R8","label":"מקיר ראש המיטה עד משקוף הדלת","est":23,"kind":"num"},{"code":"R9","label":"ארון קיר: רוחב (0 אם אין)","est":null,"kind":"num"},{"code":"R10","label":"ארון קיר: עומק","est":null,"kind":"num"}]},{"id":"mamad","title":"ממ\"ד / חדר אורחים","items":[{"code":"M1","label":"רוחב החדר: מקיר החלון עד קיר הדלת","est":325,"kind":"num"},{"code":"M2","label":"עומק החדר: מהקיר הצפוני עד הקיר הנגדי","est":270,"kind":"num"},{"code":"M3","label":"רוחב החלון","est":90,"kind":"num"},{"code":"M4","label":"גובה החלון","est":100,"kind":"num"},{"code":"M5","label":"גובה אדן החלון מהרצפה","est":100,"kind":"num"},{"code":"M6","label":"מהקיר הצפוני עד תחילת החלון","est":90,"kind":"num"},{"code":"M7","label":"רוחב דלת הממ\"ד (פתח נטו)","est":80,"kind":"num"},{"code":"M8","label":"גובה דלת הממ\"ד","est":205,"kind":"num"},{"code":"M9","label":"מהקיר הצפוני עד משקוף הדלת","est":15,"kind":"num"},{"code":"M10","label":"גובה התקרה בממ\"ד","est":260,"kind":"num"}]},{"id":"bathroom","title":"חדר רחצה","items":[{"code":"T1","label":"רוחב: מקיר הדלת עד קיר העץ","est":238,"kind":"num"},{"code":"T2","label":"עומק: מקיר המראה עד הקיר הנגדי","est":238,"kind":"num"},{"code":"T3","label":"רוחב הדלת (פתח נטו)","est":80,"kind":"num"},{"code":"T4","label":"מקיר המראה עד משקוף הדלת","est":63,"kind":"num"},{"code":"T5","label":"רוחב ארון הכיור","est":80,"kind":"num"},{"code":"T6","label":"עומק ארון הכיור (כולל המשטח)","est":49,"kind":"num"},{"code":"T7","label":"גובה המשטח מהרצפה","est":86,"kind":"num"},{"code":"T8","label":"מקיר הדלת עד ארון הכיור","est":43,"kind":"num"},{"code":"T9","label":"מקיר המראה עד מרכז האסלה","est":66,"kind":"num"},{"code":"T10","label":"בליטת האסלה מהקיר","est":52,"kind":"num"},{"code":"T11","label":"אורך המקלחת לאורך קיר העץ","est":110,"kind":"num"},{"code":"T12","label":"אורך מחיצת הזכוכית","est":82,"kind":"num"},{"code":"T13","label":"גובה מחיצת הזכוכית","est":200,"kind":"num"},{"code":"T14","label":"חלון: רוחב","est":47,"kind":"num"},{"code":"T15","label":"חלון: גובה","est":95,"kind":"num"},{"code":"T16","label":"חלון: גובה אדן מהרצפה","est":120,"kind":"num"},{"code":"T17","label":"מקיר העץ עד קצה החלון","est":48,"kind":"num"},{"code":"T18","label":"גובה חיפוי הקרמיקה (אם עד התקרה – לרשום את גובה התקרה)","est":260,"kind":"num"}]},{"id":"wc","title":"שירותי אורחים","items":[{"code":"W1","label":"רוחב: מקיר הדלת עד קיר האסלה","est":178,"kind":"num"},{"code":"W2","label":"עומק: מקיר המתלים עד קיר הכיור","est":198,"kind":"num"},{"code":"W3","label":"רוחב הדלת (פתח נטו)","est":70,"kind":"num"},{"code":"W4","label":"מקיר המתלים עד משקוף הדלת","est":18,"kind":"num"},{"code":"W5","label":"מקיר המתלים עד מרכז האסלה","est":78,"kind":"num"},{"code":"W6","label":"בליטת האסלה מהקיר (כולל המיכל)","est":60,"kind":"num"},{"code":"W7","label":"רוחב ארון הכיור","est":76,"kind":"num"},{"code":"W8","label":"עומק ארון הכיור","est":44,"kind":"num"},{"code":"W9","label":"גובה חיפוי הקרמיקה","est":205,"kind":"num"}]},{"id":"terrace","title":"מרפסת גג עם פרגולה","items":[{"code":"P1","label":"רוחב המרפסת (מהמעקה הפתוח עד הקיר הנגדי)","est":720,"kind":"num"},{"code":"P2","label":"עומק המרפסת: מקיר הבית עד הקיר הרחוק","est":425,"kind":"num"},{"code":"P3","label":"מדלת היציאה עד הפינה (צד המחסן הקטן – הרחוק מהדלת)","est":255,"kind":"num"},{"code":"P4","label":"גובה המעקה עם הנוף","est":110,"kind":"num"},{"code":"P5","label":"גובה הקיר הרחוק (מול הבית)","est":200,"kind":"num"},{"code":"P6","label":"גובה הקיר הצדדי (לשכן)","est":240,"kind":"num"},{"code":"P7","label":"גובה הפרגולה (רצפה עד קורה תחתונה)","est":255,"kind":"num"},{"code":"P8","label":"מספר עמודי הפרגולה","est":3,"kind":"int"}]}];
+const KEY = 'measure:The Pergola Terrace Apartment';
+const ALL = SPEC.flatMap(s => s.items);
+let state = { values: {}, notes: {} };
+try { state = Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+function toast(m){ const t=$('#toast'); t.textContent=m; t.style.display='block'; clearTimeout(toast.t); toast.t=setTimeout(()=>t.style.display='none',2500); }
+function save(){ state.updated = new Date().toISOString(); localStorage.setItem(KEY, JSON.stringify(state)); $('#saved').textContent = 'נשמר ' + new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}); }
+function check(code){
+  const it = ALL.find(i => i.code === code), v = state.values[code], box = $('.it[data-code="'+code+'"]');
+  const filled = v !== undefined && v !== '';
+  box.classList.toggle('done', filled);
+  $$('.tag[data-code="'+code+'"]').forEach(t => t.classList.toggle('done', filled));
+  const w = box.querySelector('.warn');
+  if (filled && it.est && it.kind === 'num') {
+    const n = +v, diff = Math.abs(n - it.est);
+    if (it.est >= 50 && n < 20) { w.hidden=false; w.textContent='נראה כמו מטרים? יש לרשום בסנטימטרים (למשל 340 ולא 3.4).'; return; }
+    if (diff > Math.max(15, it.est * 0.2)) { w.hidden=false; w.textContent='רחוק מההערכה ('+it.est+'). כדאי למדוד שוב – אם זה נכון, מצוין, זה בדיוק מה שצריך לתקן.'; return; }
+  }
+  w.hidden = true;
+}
+function progress(){
+  const done = ALL.filter(i => state.values[i.code] !== undefined && state.values[i.code] !== '').length;
+  $('#bar').style.width = (done / ALL.length * 100) + '%';
+  $('#count').textContent = done + ' מתוך ' + ALL.length + ' מידות';
+  for (const s of SPEC) {
+    const d = s.items.filter(i => state.values[i.code] !== undefined && state.values[i.code] !== '').length;
+    const el = $('[data-prog="'+s.id+'"]'); el.textContent = d + '/' + s.items.length; el.classList.toggle('full', d === s.items.length);
+    $('[data-nav="'+s.id+'"]').classList.toggle('done', d === s.items.length);
+  }
+}
+function load(){
+  for (const el of $$('[data-code]')) if (el.matches('input,select')) el.value = state.values[el.dataset.code] ?? '';
+  for (const el of $$('[data-note]')) el.value = state.notes[el.dataset.note] ?? '';
+  ALL.forEach(i => check(i.code)); progress();
+}
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (el.dataset.code && el.matches('input,select')) { if (el.value === '') delete state.values[el.dataset.code]; else state.values[el.dataset.code] = el.type === 'number' ? +el.value : el.value; check(el.dataset.code); progress(); save(); }
+  else if (el.dataset.note) { state.notes[el.dataset.note] = el.value; save(); }
+});
+// Enter / "next" on the phone keyboard jumps to the next field
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !e.target.matches('input[type=number]')) return;
+  e.preventDefault(); const f = $$('input[type=number],select'); const i = f.indexOf(e.target); f[i+1]?.focus();
+});
+// tapping a code on a diagram focuses its field
+document.addEventListener('click', e => { const t = e.target.closest('.tag'); if (t) { const f = $('#f-'+t.dataset.code); f.scrollIntoView({block:'center'}); f.focus(); } });
+function payload(){ return { type: 'apartment-measurements', apartment: 'The Pergola Terrace Apartment', units: 'cm', exported: new Date().toISOString(), values: state.values, notes: state.notes,
+  items: ALL.map(i => ({ code: i.code, label: i.label, estimate: i.est, value: state.values[i.code] ?? null })) }; }
+function fileName(){ return 'measurements-' + new Date().toISOString().slice(0,10) + '.json'; }
+function summary(){
+  const lines = ['מדידות בדירה – ' + new Date().toLocaleDateString('he-IL')];
+  for (const s of SPEC) { lines.push('', '■ ' + s.title); for (const i of s.items) { const v = state.values[i.code]; lines.push(i.code + ' ' + i.label + ': ' + (v ?? '—') + (i.kind==='num' && v!==undefined ? ' ס"מ' : '')); } if (state.notes[s.id]) lines.push('הערות: ' + state.notes[s.id]); }
+  if (state.notes.extra) lines.push('', 'נוסף: ' + state.notes.extra);
+  if (state.notes.who) lines.push('מדד: ' + state.notes.who);
+  return lines.join('\n');
+}
+function download(){ const b = new Blob([JSON.stringify(payload(), null, 2)], {type:'application/json'}); const a = Object.assign(document.createElement('a'), {href: URL.createObjectURL(b), download: fileName()}); a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000); toast('הקובץ ירד לתיקיית ההורדות'); }
+$('#dl').onclick = download;
+$('#share').onclick = async () => {
+  const file = new File([JSON.stringify(payload(), null, 2)], fileName(), {type:'application/json'});
+  try {
+    if (navigator.canShare && navigator.canShare({files:[file]})) { await navigator.share({files:[file], title:'מדידות בדירה', text:'מדידות בדירה (קובץ נתונים)'}); return; }
+  } catch (e) { if (e.name === 'AbortError') return; }
+  download();
+};
+$('#copy').onclick = async () => { try { await navigator.clipboard.writeText(summary()); toast('הסיכום הועתק'); } catch { const t=document.createElement('textarea'); t.value=summary(); document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); toast('הסיכום הועתק'); } };
+$('#print').onclick = () => print();
+$('#reset').onclick = () => { if (confirm('למחוק את כל המידות שהוזנו?')) { state = {values:{}, notes:{}}; save(); load(); } };
+$('#imp').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const d = JSON.parse(await f.text()); state = { values: d.values || {}, notes: d.notes || {} }; save(); load(); toast('הנתונים נטענו'); } catch { toast('הקובץ לא תקין'); } e.target.value=''; };
+load();
+</script>
+</body></html>
