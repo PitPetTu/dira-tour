@@ -3,7 +3,8 @@ import { ROOMS, WALLS, DOORS, roomAt } from '../scene/plan.js';
 
 const FILL = { porcelain: '#efe6d7', porcelainWarm: '#ebe0cd', balconyTile: '#e3e1dc', encaustic: '#dde3e7', grass: '#d3e6c4' };
 // drawn extent (meters) — trims empty margins of BOUNDS
-const EXT = { x0: -2.6, z0: -0.4, x1: 11.4, z1: 16.9 };
+import { BOUNDS } from '../scene/plan.js';
+const EXT = { x0: BOUNDS.x0 + 0.2, z0: BOUNDS.z0 + 0.2, x1: BOUNDS.x1 - 0.2, z1: BOUNDS.z1 - 0.2 };
 
 export class Minimap {
   constructor(canvas, { names, onPick }) {

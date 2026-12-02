@@ -12,22 +12,24 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
+import { P } from './plan.js';
 
 // [x, y, z, width, height, lookAt[x,y,z], intensity, minTier]
 const WINDOW_LIGHTS = [
-  [0.2, 1.2, 2.4, 4.6, 2.2, [6, 1.0, 2.4], 5.5, 1],         // balcony glazing → living room
-  [10.1, 1.6, 5.45, 1.5, 1.05, [10.1, 1.2, 2.5], 6.0, 2],    // kitchen window
-  [1.45, 1.35, 6.65, 1.8, 1.8, [4.5, 1.0, 6.65], 4.5, 2],     // bedroom window
-  [1.45, 1.5, 10.05, 0.9, 1.0, [4.0, 1.0, 10.05], 4.0, 3],   // mamad window
-  [5.35, 1.15, 11.85, 1.0, 2.1, [5.35, 1.0, 6.0], 5.0, 2],   // terrace door → hallway
-  [7.68, 1.67, 5.0, 0.47, 0.95, [7.68, 1.2, 7.0], 2.5, 3],   // bathroom light-well window
-  [-1.1, 2.3, 2.4, 1.8, 4.6, [-1.1, 0, 2.4], 3.0, 2],        // balcony: daylight through the awning
+  [0.2, 1.1, 1.98, 3.96, 2.2, [5, 1.0, 1.98], 5.5, 1],                                        // glazing → living room
+  [(P.XT + P.XS) / 2, 1.63, P.ZKS - 0.1, 2.58, 1.05, [(P.XT + P.XS) / 2, 1.2, 4.5], 6.0, 2],    // kitchen window
+  [P.XB0 + 0.15, 1.35, P.ZB0 + 1.73, 1.8, 1.8, [2.2, 1.0, P.ZB0 + 1.73], 4.5, 2],              // bedroom window
+  [P.XM0 + 0.15, 1.5, P.ZM0 + 1.35, 0.9, 1.0, [2.0, 1.0, P.ZM0 + 1.35], 4.0, 3],               // mamad window
+  [(P.XH0 + P.XH1) / 2, 1.05, P.ZF - 0.1, 0.85, 2.0, [(P.XH0 + P.XH1) / 2, 1.0, 7.0], 5.0, 2], // terrace door → hallway
+  [P.XBA1 - 0.715, 1.67, P.ZBA0 + 0.08, 0.47, 0.95, [P.XBA1 - 0.715, 1.2, 8.0], 2.5, 3],       // bathroom light-shaft window
+  [P.XBA0 + 0.85, 1.62, P.ZW1 - 0.08, 0.6, 0.65, [P.XBA0 + 0.85, 1.2, 9.0], 2.5, 3],           // WC window
+  [-1.1, 2.3, P.L2 / 2, 1.8, P.L2, [-1.1, 0, P.L2 / 2], 3.0, 2],                              // balcony: daylight through the awning
 ];
 // warm interior fills [x,y,z, intensity(cd), distance, minTier]
 const FILLS = [
-  [2.4, 2.35, 2.2, 7, 8, 2], [5.9, 2.35, 2.0, 6, 8, 3], [7.8, 1.75, 1.6, 4, 4.5, 2],
-  [9.75, 2.35, 4.0, 6, 5.5, 2], [5.35, 2.35, 8.0, 4, 6, 3], [2.95, 2.35, 6.65, 5, 5.5, 3],
-  [2.85, 2.35, 10.0, 4, 5, 3], [7.2, 2.3, 6.1, 4, 4, 3], [6.9, 2.3, 8.4, 3, 3.5, 3],
+  [2.0, 2.4, 2.0, 7, 7, 2], [4.6, 2.4, 3.2, 6, 6, 3], [P.XE - 0.6, 1.75, 2.25, 4, 4.5, 2],
+  [7.4, 2.4, 5.0, 6, 5.5, 2], [(P.XH0 + P.XH1) / 2, 2.0, 8.0, 4, 5, 3], [0.6, 2.4, 5.6, 5, 5, 3],
+  [0.9, 2.4, 8.6, 4, 4.5, 3], [4.9, 2.4, 7.2, 4, 4, 3], [4.6, 2.4, 9.5, 3, 3.5, 3],
 ];
 
 export function setupLighting(scene, renderer, PMREM = THREE.PMREMGenerator) {
@@ -42,7 +44,7 @@ export function setupLighting(scene, renderer, PMREM = THREE.PMREMGenerator) {
 
   const sun = new THREE.DirectionalLight(0xffe6c4, 3.6);
   sun.position.set(-27, 14, 15);
-  sun.target.position.set(4.5, 0, 8.5);
+  sun.target.position.set(3.4, 0, 7.4);
   sun.castShadow = true;
   const sc = sun.shadow.camera;
   sc.left = -13; sc.right = 13; sc.top = 13; sc.bottom = -13; sc.near = 5; sc.far = 70;

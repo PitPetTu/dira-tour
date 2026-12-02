@@ -1,5 +1,24 @@
 # Assumptions
 
+## Version 2 (2.12.2026): rebuilt from on-site measurements
+**Measured on site:** ceiling 265 / bulkheads 218 (206.5 deeper in the hallway), wall thicknesses (27 / 13 / 25),
+the whole living-dining room (L1–L14), the kitchen (K1–K19), bedroom size and door position (R1, R2, R8),
+safe-room size (M1, M2), floor 2, glazing facing west.
+
+**Read from the new photos/videos (2.12.26):** the living room is L-shaped (confirmed by you): the dining part is about 185 cm
+deeper than the TV area. The hallway opening is in the back wall of that deeper part, and the cream hutch stands
+against the step wall. The oven tower faces the dining area, with the fridge in a niche beside the 258 cm kitchen window.
+Also: white sliding wardrobe (bedroom), white 4-door wardrobe (safe room), hinged glass shower door, white entry and
+terrace doors, frosted window above the guest-WC vanity.
+
+**Still estimated (grey "~" on the drawing, listed in the measurement form):** hallway length and door positions,
+both bathrooms, the bedroom and safe-room windows and doors, the sukkah balcony and the terrace.
+The position of the bedroom/safe-room west facade and the space east of the guest WC are inferred.
+
+---
+
+## Version 1 (from the walkthrough video only)
+
 The walkthrough video is a single handheld, wide-angle phone clip filmed at night. Where something
 was not visible or could not be measured, these reasonable assumptions were made. Everything
 geometric lives in `src/scene/plan.js` and `src/scene/furniture.js` and can be adjusted.

@@ -1,133 +1,378 @@
 {
   "_comment": "Edit this file to change any text in the tour — no code changes needed. Positions are in meters (x = east, z = south). yaw is the view direction in degrees: 0 = north, 90 = west, 180 = south, -90 = east. area overrides the computed m² (set to null to use the floor plan value).",
   "apartment": {
-    "name": { "he": "דירת המרפסת והפרגולה", "en": "The Pergola Terrace Apartment" },
-    "subtitle": { "he": "סיור וירטואלי תלת־ממדי · 3 חדרים + ממ\"ד · מרפסת סוכה ומרפסת גג עם פרגולה", "en": "3D virtual tour · 3 rooms + safe room · sukkah balcony & pergola terrace" },
-    "totalArea": { "he": "כ־95 מ\"ר בנוי + כ־40 מ\"ר מרפסות", "en": "≈95 m² built + ≈40 m² of balconies" }
+    "name": {
+      "he": "דירת המרפסת והפרגולה",
+      "en": "The Pergola Terrace Apartment"
+    },
+    "subtitle": {
+      "he": "סיור וירטואלי תלת־ממדי · 3 חדרים (כולל ממ\"ד) · מרפסת סוכה ומרפסת גג עם פרגולה",
+      "en": "3D virtual tour · 3 rooms incl. safe room · sukkah balcony & pergola terrace"
+    },
+    "totalArea": {
+      "he": "כ־74 מ\"ר פנים (כ־82 ברוטו) + כ־38 מ\"ר מרפסות",
+      "en": "≈74 m² interior (≈82 gross) + ≈38 m² of balconies"
+    }
   },
-  "start": { "room": "living" },
+  "start": {
+    "room": "living"
+  },
   "rooms": [
     {
       "id": "living",
-      "name": { "he": "סלון ופינת אוכל", "en": "Living & Dining" },
+      "name": {
+        "he": "סלון ופינת אוכל",
+        "en": "Living & Dining"
+      },
       "area": null,
-      "view": { "x": 6.2, "z": 2.5, "yaw": 90, "pitch": -4 },
-      "hotspot": [2.6, 1.5, 3.3],
+      "view": {
+        "x": 4.2,
+        "z": 3.4,
+        "yaw": 98,
+        "pitch": -4
+      },
+      "hotspot": [
+        1.9,
+        1.5,
+        2.9
+      ],
       "features": {
-        "he": ["חלל פתוח ומואר של סלון ופינת אוכל", "ריצוף פורצלן מבריק 60×60", "קיר זכוכית עם דלת הזזה למרפסת", "מיזוג מיני־מרכזי בתקרה מונמכת"],
-        "en": ["Bright open-plan living & dining", "Polished 60×60 porcelain floor", "Glass wall with sliding door to the balcony", "Ducted central A/C in the bulkheads"]
+        "he": [
+          "סלון ופינת אוכל בצורת L",
+          "ריצוף פורצלן מבריק 60×60",
+          "ויטרינה עם 3 כנפי הזזה למרפסת",
+          "תקרה 265, מיזוג בתקרה מונמכת"
+        ],
+        "en": [
+          "L-shaped living & dining",
+          "Polished 60×60 porcelain floor",
+          "Glass wall with 3 sliding panels to the balcony",
+          "2.65 m ceiling, ducted A/C in the bulkheads"
+        ]
       }
     },
     {
       "id": "dining",
       "room": "living",
-      "name": { "he": "פינת אוכל", "en": "Dining Corner" },
-      "view": { "x": 5.4, "z": 2.4, "yaw": -78, "pitch": -4 },
-      "hotspot": [7.75, 1.95, 1.6],
+      "name": {
+        "he": "פינת אוכל",
+        "en": "Dining Corner"
+      },
+      "view": {
+        "x": 3.2,
+        "z": 2.9,
+        "yaw": -68,
+        "pitch": -4
+      },
+      "hotspot": [
+        5.6,
+        1.95,
+        2.25
+      ],
       "features": {
-        "he": ["קיר דקורטיבי בטיח ונציאני", "מנורת אדיסון תלויה", "צמודה למטבח ולדלת הכניסה"],
-        "en": ["Venetian-plaster feature wall", "Edison-bulb pendant light", "Next to the kitchen and the entrance"]
+        "he": [
+          "קיר דקורטיבי בטיח ונציאני",
+          "מנורת אדיסון תלויה",
+          "צמודה למטבח ולדלת הכניסה"
+        ],
+        "en": [
+          "Venetian-plaster feature wall",
+          "Edison-bulb pendant light",
+          "Next to the kitchen and the entrance"
+        ]
       }
     },
     {
       "id": "kitchen",
-      "name": { "he": "מטבח", "en": "Kitchen" },
+      "name": {
+        "he": "מטבח",
+        "en": "Kitchen"
+      },
       "area": null,
-      "view": { "x": 7.9, "z": 2.4, "yaw": -128, "pitch": -10 },
-      "hotspot": [10.0, 1.55, 3.6],
+      "view": {
+        "x": 6.0,
+        "z": 3.9,
+        "yaw": -134,
+        "pitch": -8
+      },
+      "hotspot": [
+        7.7,
+        1.55,
+        5.0
+      ],
       "features": {
-        "he": ["מטבח משופץ – חזיתות לבנות ללא ידיות", "משטח אבן קיסר ופסיפס בחיפוי", "תנור בנוי בעמודה וכיריים גז", "חלון מעל משטח העבודה"],
-        "en": ["Renovated kitchen – white handleless fronts", "Quartz worktop & mosaic backsplash", "Built-in oven tower and gas hob", "Window above the work area"]
+        "he": [
+          "מטבח משופץ – חזיתות לבנות ללא ידיות",
+          "משטח 445 ס\"מ + משטח פינתי",
+          "עמודת תנור ונישה למקרר",
+          "חלון רחב 258 ס\"מ"
+        ],
+        "en": [
+          "Renovated kitchen – white handleless fronts",
+          "4.45 m worktop + corner return",
+          "Oven tower and fridge niche",
+          "2.58 m wide window"
+        ]
       }
     },
     {
       "id": "balcony",
-      "name": { "he": "מרפסת סוכה", "en": "Sukkah Balcony" },
+      "name": {
+        "he": "מרפסת סוכה",
+        "en": "Sukkah Balcony"
+      },
       "area": null,
-      "view": { "x": -1.0, "z": 3.9, "yaw": 8, "pitch": -6 },
-      "hotspot": [-1.2, 1.5, 2.2],
+      "view": {
+        "x": -1.0,
+        "z": 3.4,
+        "yaw": 8,
+        "pitch": -6
+      },
+      "hotspot": [
+        -1.1,
+        1.5,
+        1.9
+      ],
       "features": {
-        "he": ["מרפסת סוכה סגורה", "גג בד נפתח", "יציאה דרך דלת הזזה מהסלון"],
-        "en": ["Enclosed sukkah balcony", "Retractable fabric awning roof", "Glass sliding door from the living room"]
+        "he": [
+          "מרפסת סוכה סגורה",
+          "גג בד נפתח",
+          "יציאה דרך דלת הזזה מהסלון"
+        ],
+        "en": [
+          "Enclosed sukkah balcony",
+          "Retractable fabric awning roof",
+          "Glass sliding door from the living room"
+        ]
       }
     },
     {
       "id": "hallway",
-      "name": { "he": "מסדרון", "en": "Hallway" },
+      "name": {
+        "he": "מסדרון",
+        "en": "Hallway"
+      },
       "area": null,
-      "view": { "x": 5.35, "z": 5.6, "yaw": 180, "pitch": -3 },
-      "hotspot": [5.35, 1.9, 7.0],
+      "view": {
+        "x": 3.1,
+        "z": 6.05,
+        "yaw": 180,
+        "pitch": -3
+      },
+      "hotspot": [
+        3.1,
+        1.9,
+        8.4
+      ],
       "features": {
-        "he": ["מוביל לחדרי השינה, לחדרי הרחצה ולמרפסת הגג"],
-        "en": ["Leads to the bedrooms, bathrooms and the roof terrace"]
+        "he": [
+          "מוביל לחדרי השינה, לחדרי הרחצה ולמרפסת הגג"
+        ],
+        "en": [
+          "Leads to the bedrooms, bathrooms and the roof terrace"
+        ]
       }
     },
     {
       "id": "bedroom",
-      "name": { "he": "חדר שינה", "en": "Bedroom" },
+      "name": {
+        "he": "חדר שינה",
+        "en": "Bedroom"
+      },
       "area": null,
-      "view": { "x": 4.15, "z": 7.6, "yaw": 62, "pitch": -8 },
-      "hotspot": [2.9, 1.5, 6.9],
+      "view": {
+        "x": 2.05,
+        "z": 6.55,
+        "yaw": 51,
+        "pitch": -8
+      },
+      "hotspot": [
+        0.8,
+        1.5,
+        5.8
+      ],
       "features": {
-        "he": ["חדר שינה זוגי", "חלון גדול עם וילון", "ריצוף פורצלן"],
-        "en": ["Double bedroom", "Large window with sheer curtains", "Porcelain floor"]
+        "he": [
+          "חדר שינה זוגי",
+          "ארון הזזה לבן",
+          "חלון גדול עם וילון"
+        ],
+        "en": [
+          "Double bedroom",
+          "White sliding wardrobe",
+          "Large window with sheer curtains"
+        ]
       }
     },
     {
       "id": "mamad",
-      "name": { "he": "ממ\"ד / חדר אורחים", "en": "Safe Room (Mamad) / Guest Room" },
+      "name": {
+        "he": "ממ\"ד / חדר אורחים",
+        "en": "Safe Room (Mamad) / Guest Room"
+      },
       "area": null,
-      "view": { "x": 4.15, "z": 9.25, "yaw": 104, "pitch": -8 },
-      "hotspot": [2.6, 1.5, 9.6],
+      "view": {
+        "x": 2.05,
+        "z": 7.75,
+        "yaw": 100,
+        "pitch": -8
+      },
+      "hotspot": [
+        0.6,
+        1.5,
+        8.6
+      ],
       "features": {
-        "he": ["מרחב מוגן דירתי", "משמש כחדר שינה / אורחים", "דלת פלדה וחלון הדף"],
-        "en": ["Reinforced safe room", "Used as a bedroom / guest room", "Steel blast door and window"]
+        "he": [
+          "מרחב מוגן דירתי",
+          "ארון בגדים לבן 4 דלתות",
+          "דלת פלדה וחלון הדף"
+        ],
+        "en": [
+          "Reinforced safe room",
+          "White 4-door wardrobe",
+          "Steel blast door and window"
+        ]
       }
     },
     {
       "id": "bathroom",
-      "name": { "he": "חדר רחצה", "en": "Bathroom" },
+      "name": {
+        "he": "חדר רחצה",
+        "en": "Bathroom"
+      },
       "area": null,
-      "view": { "x": 6.4, "z": 6.85, "yaw": -38, "pitch": -10 },
-      "hotspot": [7.3, 1.75, 6.2],
+      "view": {
+        "x": 4.0,
+        "z": 7.75,
+        "yaw": -54,
+        "pitch": -10
+      },
+      "hotspot": [
+        4.8,
+        1.75,
+        7.0
+      ],
       "features": {
-        "he": ["חדר רחצה משופץ", "מקלחון עם מחיצת זכוכית", "אסלה תלויה וארון כיור צף", "חיפוי קרמיקה בדמוי עץ"],
-        "en": ["Renovated bathroom", "Walk-in shower with glass screen", "Wall-hung toilet & floating vanity", "Wood-look feature tiles"]
+        "he": [
+          "חדר רחצה משופץ",
+          "מקלחון עם דלת זכוכית",
+          "אסלה תלויה וארון כיור צף",
+          "חיפוי קרמיקה בדמוי עץ"
+        ],
+        "en": [
+          "Renovated bathroom",
+          "Walk-in shower with glass door",
+          "Wall-hung toilet & floating vanity",
+          "Wood-look feature tiles"
+        ]
       }
     },
     {
       "id": "wc",
-      "name": { "he": "שירותי אורחים", "en": "Guest Toilet" },
+      "name": {
+        "he": "שירותי אורחים",
+        "en": "Guest Toilet"
+      },
       "area": null,
-      "view": { "x": 6.3, "z": 8.05, "yaw": -112, "pitch": -12 },
-      "hotspot": [7.0, 1.7, 8.6],
+      "view": {
+        "x": 3.95,
+        "z": 9.15,
+        "yaw": -124,
+        "pitch": -12
+      },
+      "hotspot": [
+        4.6,
+        1.7,
+        10.0
+      ],
       "features": {
-        "he": ["שירותי אורחים", "ארון כיור עם אחסון", "דלת זכוכית חלבית"],
-        "en": ["Guest toilet", "Vanity with storage", "Frosted-glass door"]
+        "he": [
+          "שירותי אורחים",
+          "ארון כיור וחלון",
+          "דלת זכוכית חלבית"
+        ],
+        "en": [
+          "Guest toilet",
+          "Vanity under a window",
+          "Frosted-glass door"
+        ]
       }
     },
     {
       "id": "terrace",
-      "name": { "he": "מרפסת גג עם פרגולה", "en": "Pergola Terrace" },
+      "name": {
+        "he": "מרפסת גג עם פרגולה",
+        "en": "Pergola Terrace"
+      },
       "area": null,
-      "view": { "x": 5.4, "z": 13.0, "yaw": 150, "pitch": -6 },
-      "hotspot": [4.0, 1.6, 14.6],
+      "view": {
+        "x": 3.1,
+        "z": 11.35,
+        "yaw": 150,
+        "pitch": -6
+      },
+      "hotspot": [
+        2.0,
+        1.6,
+        13.0
+      ],
       "features": {
-        "he": ["מרפסת פרטית גדולה של כ־30 מ\"ר", "פרגולה לבנה", "דשא סינתטי", "נוף פתוח לעיר"],
-        "en": ["Large private terrace, about 30 m²", "White pergola", "Artificial grass", "Open city view"]
+        "he": [
+          "מרפסת פרטית גדולה של כ־30 מ\"ר",
+          "פרגולה לבנה",
+          "דשא סינתטי",
+          "נוף פתוח לעיר"
+        ],
+        "en": [
+          "Large private terrace, about 30 m²",
+          "White pergola",
+          "Artificial grass",
+          "Open city view"
+        ]
       }
     }
   ],
   "tour": [
-    { "stop": "living",   "seconds": 6 },
-    { "stop": "balcony",  "seconds": 5 },
-    { "stop": "dining",   "seconds": 5 },
-    { "stop": "kitchen",  "seconds": 6 },
-    { "stop": "hallway",  "seconds": 3 },
-    { "stop": "bathroom", "seconds": 5 },
-    { "stop": "bedroom",  "seconds": 5 },
-    { "stop": "mamad",    "seconds": 5 },
-    { "stop": "wc",       "seconds": 4 },
-    { "stop": "terrace",  "seconds": 7 }
+    {
+      "stop": "living",
+      "seconds": 6
+    },
+    {
+      "stop": "balcony",
+      "seconds": 5
+    },
+    {
+      "stop": "dining",
+      "seconds": 5
+    },
+    {
+      "stop": "kitchen",
+      "seconds": 6
+    },
+    {
+      "stop": "hallway",
+      "seconds": 3
+    },
+    {
+      "stop": "bathroom",
+      "seconds": 5
+    },
+    {
+      "stop": "bedroom",
+      "seconds": 5
+    },
+    {
+      "stop": "mamad",
+      "seconds": 5
+    },
+    {
+      "stop": "wc",
+      "seconds": 4
+    },
+    {
+      "stop": "terrace",
+      "seconds": 7
+    }
   ]
 }

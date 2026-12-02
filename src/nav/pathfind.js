@@ -16,9 +16,7 @@ export class NavGrid {
       if (w.axis === 'x') this.thresholds.push([o.from, w.at - w.t / 2 - 0.06, o.to, w.at + w.t / 2 + 0.06]);
       else this.thresholds.push([w.at - w.t / 2 - 0.06, o.from, w.at + w.t / 2 + 0.06, o.to]);
     }
-    const sl = DOORS.find((d) => d.slide);
-    this.thresholds.push([sl.at - 0.12, sl.from, sl.at + 0.12, sl.to]);
-    this.thresholds.push([8.4, 2.2, 8.52, 4.0]);   // living ↔ kitchen opening
+    for (const sl of DOORS.filter((d) => d.slide)) this.thresholds.push([sl.at - 0.12, sl.from, sl.at + 0.12, sl.to]);
     this.x0 = BOUNDS.x0; this.z0 = BOUNDS.z0;
     this.w = Math.ceil((BOUNDS.x1 - BOUNDS.x0) / CELL);
     this.h = Math.ceil((BOUNDS.z1 - BOUNDS.z0) / CELL);

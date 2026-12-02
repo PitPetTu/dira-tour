@@ -271,7 +271,7 @@ async function main() {
   function bakeMirrors() {
     if (app.webgpu) return;
     renderer.render(scene, camera);                  // make sure the static shadow map exists
-    const probes = [[M.mirrorHall, 5.3, 1.5, 6.9], [M.mirrorBath, 6.85, 1.55, 6.1], [M.mirrorWC, 6.9, 1.5, 8.4]];
+    const probes = [[M.mirrorHall, 3.0, 1.5, 8.0], [M.mirrorBath, 4.55, 1.55, 7.1], [M.mirrorWC, 4.8, 1.5, 9.5]];
     ring.visible = false;
     for (const [mat, x, y, z] of probes) {
       const rt = new THREE.WebGLCubeRenderTarget(tier0 >= 2 ? 256 : 128, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
@@ -291,7 +291,7 @@ async function main() {
   // ---------- dollhouse
   const orbit = new OrbitControls(camera, canvas);
   orbit.enabled = false; orbit.enableDamping = true; orbit.dampingFactor = 0.08;
-  orbit.minDistance = 7; orbit.maxDistance = 38; orbit.maxPolarAngle = 1.3; orbit.target.set(4.6, 0, 8.2);
+  orbit.minDistance = 7; orbit.maxDistance = 38; orbit.maxPolarAngle = 1.3; orbit.target.set(3.3, 0, 7.2);
   orbit.addEventListener('change', invalidate);
   const doll = { on: false, saved: null, anim: null };
   app.doll = doll;

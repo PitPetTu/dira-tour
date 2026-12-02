@@ -1,126 +1,149 @@
 // ---------------------------------------------------------------------------
-// FLOOR PLAN — single source of truth for architecture, collision, minimap.
-// Units: meters. Axes: +x = east, +z = south, +y = up. Floor at y = 0.
-// Derived from the walkthrough video (see docs/FLOORPLAN.md).
-// Interior faces are listed for rooms; walls are axis-aligned boxes.
+// FLOOR PLAN — single source of truth for architecture, collision, minimap and
+// the architectural drawing. Units: metres. +x = east, +z = south, +y = up.
+// Origin: inner face of the living-room glazing (x = 0) / sofa wall (z = 0).
+//
+// v2 (2.12.2026): rebuilt from on-site measurements (codes like L1, K2 refer
+// to public/measure.html) plus the new photos/videos. Values marked "est" are
+// still estimates and are listed in public/measure.html for the next visit.
 // ---------------------------------------------------------------------------
 
-export const CEILING = 2.6;       // typical Israeli apartment ceiling
-export const SOFFIT = 2.36;       // gypsum bulkhead (AC ducts) height
-export const EYE = 1.6;           // visitor eye height
-export const EXT = 0.25;          // exterior wall thickness
-export const INT = 0.12;          // interior partition thickness
-export const MAMAD = 0.3;         // reinforced safe-room wall thickness
+export const CEILING = 2.65;      // G1 measured
+export const SOFFIT = 2.18;       // G2 measured (lowered ceiling near the living room)
+export const SOFFIT_LOW = 2.065;  // note: 11.5 cm lower deeper in the hallway
+export const EYE = 1.6;
+export const EXT = 0.27;          // G3 measured exterior wall
+export const INT = 0.13;          // G4 measured partition
+export const MAMAD = 0.25;        // G5 measured safe-room wall
 
-// Rooms: interior rectangles [x0, z0, x1, z1]. A room may have several rects.
-// `floor` / `ceiling` select materials; ids must match public/tour.json.
+// Key lines (metres) derived from measurements --------------------------------
+const L2 = 4.068;                 // living depth: sofa wall → TV wall (L2 406.8)
+const XE = 5.89;                  // front-door wall (L1 589)
+const ZD = 5.917;                 // back of the deeper dining part (L9+L10+L12+L13 = 591.7)
+const XH0 = 2.63, XH1 = 3.582;    // hallway opening (L6 263, L7 95.2)
+const XT = 6.152;                 // oven-tower west side (L6+L7+L8 = 615.2)
+const XS = XT + 2.58;             // sink wall = XT + K12 window 258 (≈ K2 191.5 + tower 67)
+const ZKN = 3.497;                // kitchen north wall = end of plaster wall (25+77.2+247.5)
+const ZKS = ZKN + 4.45;           // kitchen window wall (K1 445)
+const ZB0 = L2 + INT;             // bedroom north face (TV-wall line)
+const ZB1 = ZB0 + 2.78;           // bedroom depth R2 278
+const XB0 = XH0 - INT - 3.78;     // bedroom width R1 378 (window wall → door wall)
+const ZM0 = ZB1 + MAMAD, ZM1 = ZM0 + 2.75;      // mamad depth M2 275
+const XM1 = XH0 - MAMAD, XM0 = XM1 - 2.94;      // mamad width M1 294
+const ZBA0 = ZD + INT, ZBA1 = ZBA0 + 2.38;      // bathroom depth (est T2 238)
+const XBA0 = XH1 + INT, XBA1 = XT - INT;        // bathroom width (fits between hallway and kitchen)
+const ZW0 = ZBA1 + INT, ZW1 = ZW0 + 1.98;       // guest WC depth (est W2 198)
+const XW1 = XBA0 + 1.78;                        // guest WC width (est W1 178)
+const ZF = ZW1;                                 // terrace facade (inner face)
+const ZT0 = ZF + EXT, ZT1 = ZT0 + 4.25;         // terrace depth (est P2 425)
+const XT0 = -0.83, XT1 = XT0 + 7.2;             // terrace width (est P1 720)
+
+export const P = { L2, XE, ZD, XH0, XH1, XT, XS, ZKN, ZKS, ZB0, ZB1, XB0, ZM0, ZM1, XM0, XM1, ZBA0, ZBA1, XBA0, XBA1, ZW0, ZW1, XW1, ZF, ZT0, ZT1, XT0, XT1 };
+
+// Rooms: interior rectangles [x0, z0, x1, z1]; est = dimensions not yet measured
 export const ROOMS = [
-  { id: 'living',  rects: [[0, 0, 8.4, 4.8]],            floor: 'porcelain', ceiling: true },
-  { id: 'kitchen', rects: [[8.52, 2.2, 11.0, 5.6]],      floor: 'porcelain', ceiling: true },
-  { id: 'balcony', rects: [[-2.2, 0, -0.12, 4.8]],       floor: 'balconyTile', ceiling: false },
-  { id: 'hallway', rects: [[4.8, 4.92, 5.9, 12.0]],      floor: 'porcelain', ceiling: true },
-  { id: 'bedroom', rects: [[1.2, 4.92, 4.68, 8.4]],      floor: 'porcelainWarm', ceiling: true },
-  { id: 'mamad',   rects: [[1.25, 8.7, 4.5, 11.4]],      floor: 'porcelainWarm', ceiling: true },
-  { id: 'bathroom',rects: [[6.02, 4.92, 8.4, 7.3]],      floor: 'encaustic', ceiling: true },
-  { id: 'wc',      rects: [[6.02, 7.42, 7.8, 9.4]],      floor: 'encaustic', ceiling: true },
-  { id: 'terrace', rects: [[1.2, 12.25, 8.4, 16.5]],     floor: 'grass', ceiling: false },
+  { id: 'living',  rects: [[0, 0, XE, L2], [XH0, L2, XE, ZD]], floor: 'porcelain', ceiling: true },
+  { id: 'kitchen', rects: [[XE, ZKN, XS, ZD], [XT, ZD, XS, ZKS]], floor: 'porcelain', ceiling: true },
+  { id: 'balcony', rects: [[-2.08, 0, -0.13, L2]], floor: 'balconyTile', ceiling: false, est: true },
+  { id: 'hallway', rects: [[XH0, ZD, XH1, ZF]], floor: 'porcelain', ceiling: true, est: true },
+  { id: 'bedroom', rects: [[XB0, ZB0, XH0 - INT, ZB1]], floor: 'porcelainWarm', ceiling: true },
+  { id: 'mamad',   rects: [[XM0, ZM0, XM1, ZM1]], floor: 'porcelainWarm', ceiling: true },
+  { id: 'bathroom',rects: [[XBA0, ZBA0, XBA1, ZBA1]], floor: 'encaustic', ceiling: true, est: true },
+  { id: 'wc',      rects: [[XBA0, ZW0, XW1, ZW1]], floor: 'encaustic', ceiling: true, est: true },
+  { id: 'terrace', rects: [[XT0, ZT0, XT1, ZT1]], floor: 'grass', ceiling: false, est: true },
 ];
 
-// Openings in a wall run, measured along the run axis.
-//   y0 = sill height, y1 = head height. kind: door | window | open | glazing
-// Walls: axis 'x' runs along x at z = `at`; axis 'z' runs along z at x = `at`.
+// Walls: axis 'x' runs along x at z = at; axis 'z' runs along z at x = at.
+// openings: y0 = sill, y1 = head; kind door | window | open | glazing; est = not measured yet
 export const WALLS = [
-  // ---- great room (living + dining) ----
-  { axis: 'x', at: -EXT / 2, from: -2.45, to: 8.65, t: EXT, ext: true },                       // north facade
-  { axis: 'z', at: 8.4 + EXT / 2, from: -EXT, to: 2.2, t: EXT, ext: true,                   // east (entry + accent wall)
-    openings: [{ from: 0.15, to: 1.05, y0: 0, y1: 2.1, kind: 'door', id: 'entry' }] },
-  { axis: 'x', at: 4.8 + INT / 2, from: -0.12, to: 8.4, t: INT,                             // south wall of great room
-    openings: [{ from: 4.8, to: 5.9, y0: 0, y1: SOFFIT, kind: 'open' }] },
-  // balcony glazing line (frames/glass handled by the glazing builder)
-  { axis: 'z', at: -0.06, from: -0.0, to: 4.8, t: INT,
-    openings: [{ from: 0.05, to: 4.75, y0: 0, y1: 2.3, kind: 'glazing', id: 'balconyGlazing' }] },
-
-  // ---- balcony (enclosed "sukkah" balcony) ----
-  { axis: 'x', at: 4.8 + EXT / 2, from: -2.45, to: -0.0, t: EXT, ext: true },               // south end wall
-  { axis: 'z', at: -2.2 - EXT / 2, from: -EXT, to: 4.8 + EXT, t: EXT, ext: true, h: 1.0 },  // parapet
-
-  // ---- kitchen ----
-  { axis: 'x', at: 2.2 - EXT / 2, from: 8.4, to: 11.25, t: EXT, ext: true },                // north
-  { axis: 'z', at: 11.0 + EXT / 2, from: 1.95, to: 5.85, t: EXT, ext: true },               // east
-  { axis: 'x', at: 5.6 + EXT / 2, from: 8.4, to: 11.25, t: EXT, ext: true,                  // south (window)
-    openings: [{ from: 9.35, to: 10.85, y0: 1.08, y1: 2.15, kind: 'window', id: 'kitchenWin' }] },
-  { axis: 'z', at: 8.46, from: 4.0, to: 7.42, t: INT },                                      // kitchen west / bath east
-
-  // ---- hallway ----
-  { axis: 'z', at: 4.74, from: 4.92, to: 8.4, t: INT,                                        // west (bedroom)
-    openings: [{ from: 5.15, to: 5.95, y0: 0, y1: 2.1, kind: 'door', id: 'bedroom' }] },
-  { axis: 'z', at: 4.65, from: 8.4, to: 11.7, t: MAMAD,                                      // west (safe room)
-    openings: [{ from: 8.85, to: 9.65, y0: 0, y1: 2.05, kind: 'door', id: 'mamad' }] },
-  { axis: 'z', at: 4.74, from: 11.7, to: 12.0, t: INT },
-  { axis: 'z', at: 5.96, from: 4.92, to: 12.0, t: INT,                                       // east side
+  // ---- north facade (sofa wall + balcony end)
+  { axis: 'x', at: -EXT / 2, from: -2.35, to: XE + EXT, t: EXT, ext: true },
+  // ---- front-door wall (door L9/L10/L11, plaster wall L12) — stair landing beyond
+  { axis: 'z', at: XE + EXT / 2, from: -EXT, to: ZKN, t: EXT, ext: true,
+    openings: [{ from: 0.25, to: 1.022, y0: 0, y1: 2.0, kind: 'door', id: 'entry' }] },
+  // ---- TV wall (living south) — continues west as the balcony end / bedroom north wall
+  { axis: 'z', at: -0.065, from: 0, to: L2, t: INT,                               // glazing line (L3, 11 cm return)
+    openings: [{ from: 0, to: 3.958, y0: 0, y1: 2.2, kind: 'glazing', id: 'balconyGlazing' }] },
+  { axis: 'x', at: L2 + INT / 2, from: -2.35, to: XH0, t: INT },
+  // ---- step wall behind the hutch = bedroom east wall = hallway west wall
+  { axis: 'z', at: XH0 - INT / 2, from: L2, to: ZB1, t: INT,
+    openings: [{ from: ZB0 + 1.87, to: ZB0 + 2.67, y0: 0, y1: 2.0, kind: 'door', id: 'bedroom', est: true }] },
+  { axis: 'z', at: XH0 - MAMAD / 2, from: ZB1, to: ZM1 + MAMAD, t: MAMAD,
+    openings: [{ from: ZM0 + 0.15, to: ZM0 + 0.95, y0: 0, y1: 2.05, kind: 'door', id: 'mamad', est: true }] },
+  { axis: 'z', at: XH0 - INT / 2, from: ZM1 + MAMAD, to: ZF, t: INT },
+  // ---- back wall of the dining part (orange table) with the hallway opening
+  { axis: 'x', at: ZD + INT / 2, from: XH0 - INT, to: XT, t: INT,
+    openings: [{ from: XH0, to: XH1, y0: 0, y1: SOFFIT, kind: 'open' }] },
+  // ---- hallway east wall (bathroom / WC doors)
+  { axis: 'z', at: XH1 + INT / 2, from: ZD + INT, to: ZF, t: INT,
     openings: [
-      { from: 5.55, to: 6.35, y0: 0, y1: 2.1, kind: 'door', id: 'bathroom' },
-      { from: 7.6, to: 8.3, y0: 0, y1: 2.1, kind: 'door', id: 'wc' },
+      { from: ZBA0 + 0.63, to: ZBA0 + 1.43, y0: 0, y1: 2.0, kind: 'door', id: 'bathroom', est: true },
+      { from: ZW0 + 0.18, to: ZW0 + 0.88, y0: 0, y1: 2.0, kind: 'door', id: 'wc', est: true },
     ] },
-  { axis: 'x', at: 12.0 + EXT / 2, from: 0.95, to: 8.65, t: EXT, ext: true,                  // terrace facade
-    openings: [{ from: 4.85, to: 5.85, y0: 0, y1: 2.2, kind: 'door', id: 'terrace' }] },
-
-  // ---- bedroom ----
-  { axis: 'z', at: 1.2 - EXT / 2, from: 4.8, to: 8.4, t: EXT, ext: true,                    // west (window)
-    openings: [{ from: 5.75, to: 7.55, y0: 0.45, y1: 2.25, kind: 'window', id: 'bedWin' }] },
-  { axis: 'x', at: 8.55, from: 0.95, to: 4.8, t: MAMAD },                                     // bedroom / mamad
-
-  // ---- mamad (safe room) ----
-  { axis: 'z', at: 1.1, from: 8.4, to: 11.7, t: MAMAD, ext: true,                            // west (small window)
-    openings: [{ from: 9.6, to: 10.5, y0: 1.0, y1: 2.0, kind: 'window', id: 'mamadWin' }] },
-  { axis: 'x', at: 11.55, from: 0.95, to: 4.8, t: MAMAD },                                    // south
-
-  // ---- main bathroom / guest wc ----
-  { axis: 'x', at: 7.36, from: 5.9, to: 8.52, t: INT },                                       // bath south / wc north
-  { axis: 'x', at: 9.46, from: 5.9, to: 7.92, t: INT },                                       // wc south
-  { axis: 'z', at: 7.86, from: 7.3, to: 9.52, t: INT },                                       // wc east
-
-  // ---- terrace (open-air, pergola) ----
-  { axis: 'z', at: 1.2 - EXT / 2, from: 12.0, to: 16.75, t: EXT, ext: true, h: 1.1 },        // west parapet (view)
-  { axis: 'x', at: 16.5 + EXT / 2, from: 0.95, to: 8.65, t: EXT, ext: true, h: 2.0 },        // south wall
-  { axis: 'z', at: 8.4 + EXT / 2, from: 12.0, to: 16.75, t: EXT, ext: true, h: 2.4 },       // east (neighbour) wall
+  // ---- kitchen
+  { axis: 'x', at: ZKN - EXT / 2, from: XE, to: XS + EXT, t: EXT, ext: true },        // north
+  { axis: 'z', at: XS + EXT / 2, from: ZKN - EXT, to: ZKS + EXT, t: EXT, ext: true }, // sink wall
+  { axis: 'x', at: ZKS + EXT / 2, from: XT - INT, to: XS + EXT, t: EXT, ext: true,    // window wall (K12-K15)
+    openings: [{ from: XT, to: XS, y0: 1.105, y1: 2.155, kind: 'window', id: 'kitchenWin' }] },
+  { axis: 'z', at: XT - INT / 2, from: ZD, to: ZKS + EXT, t: INT },                   // tower/fridge wall = bath east wall
+  // ---- bathroom / WC
+  { axis: 'x', at: ZBA1 + INT / 2, from: XH1, to: XT, t: INT },
+  { axis: 'z', at: XW1 + INT / 2, from: ZBA1, to: ZF, t: INT },
+  // ---- bedroom (window R3–R6 still estimated)
+  { axis: 'z', at: XB0 - EXT / 2, from: L2, to: ZB1 + MAMAD, t: EXT, ext: true,
+    openings: [{ from: ZB0 + 0.83, to: ZB0 + 2.63, y0: 0.45, y1: 2.25, kind: 'window', id: 'bedWin', est: true }] },
+  { axis: 'x', at: ZB1 + MAMAD / 2, from: XB0 - EXT, to: XH0, t: MAMAD },          // bedroom / mamad
+  // ---- mamad (window M3–M6 still estimated)
+  { axis: 'z', at: XM0 - MAMAD / 2, from: ZB1 + MAMAD, to: ZM1 + MAMAD, t: MAMAD, ext: true,
+    openings: [{ from: ZM0 + 0.9, to: ZM0 + 1.8, y0: 1.0, y1: 2.0, kind: 'window', id: 'mamadWin', est: true }] },
+  { axis: 'x', at: ZM1 + MAMAD / 2, from: XM0 - MAMAD, to: XH0, t: MAMAD },
+  // ---- terrace facade (door + WC window) and terrace walls (all estimated)
+  { axis: 'x', at: ZF + EXT / 2, from: XT0 - EXT, to: XT + INT, t: EXT, ext: true,
+    openings: [
+      { from: XH0 + 0.05, to: XH1 - 0.05, y0: 0, y1: 2.05, kind: 'door', id: 'terrace', est: true },
+      { from: XBA0 + 0.55, to: XBA0 + 1.15, y0: 1.3, y1: 1.95, kind: 'window', id: 'wcWin', est: true },
+    ] },
+  { axis: 'z', at: XT0 - EXT / 2, from: ZF, to: ZT1 + EXT, t: EXT, ext: true, h: 1.1 },   // parapet with the view
+  { axis: 'x', at: ZT1 + EXT / 2, from: XT0 - EXT, to: XT1 + EXT, t: EXT, ext: true, h: 2.0 },
+  { axis: 'z', at: XT1 + EXT / 2, from: ZF, to: ZT1 + EXT, t: EXT, ext: true, h: 2.4 },
+  // ---- balcony (estimated)
+  { axis: 'z', at: -2.08 - EXT / 2, from: -EXT, to: L2 + INT, t: EXT, ext: true, h: 1.0 },
 ];
 
-// Doors: hinge side ('from' | 'to' end of the opening), swing sign along the
-// wall normal (+1 = toward +x/+z), style for the leaf.
+// Doors: hinge 'from' | 'to' end of the opening, swing sign along the wall normal
 export const DOORS = [
-  { id: 'entry',    wall: 'z', at: 8.4 + EXT / 2, from: 0.15, to: 1.05, h: 2.1, hinge: 'from', swing: -1, style: 'entry',  t: 0.06 },
-  { id: 'bedroom',  wall: 'z', at: 4.74, from: 5.15, to: 5.95, h: 2.1, hinge: 'from', swing: -1, style: 'oak' },
-  { id: 'bathroom', wall: 'z', at: 5.96, from: 5.55, to: 6.35, h: 2.1, hinge: 'from', swing: +1, style: 'oak' },
-  { id: 'mamad',    wall: 'z', at: 4.65, from: 8.85, to: 9.65, h: 2.05, hinge: 'from', swing: -1, style: 'steel', t: 0.07 },
-  { id: 'wc',       wall: 'z', at: 5.96, from: 7.6, to: 8.3, h: 2.1, hinge: 'from', swing: +1, style: 'frosted' },
-  { id: 'terrace',  wall: 'x', at: 12.0 + EXT / 2, from: 4.85, to: 5.85, h: 2.2, hinge: 'to', swing: +1, style: 'aluGlass' },
-  // sliding glass door to the balcony (slides north behind the fixed pane)
-  { id: 'balcony',  wall: 'z', at: -0.06, from: 3.55, to: 4.72, h: 2.3, slide: -1.12, style: 'slider' },
+  { id: 'entry',    wall: 'z', at: XE + EXT / 2, from: 0.25, to: 1.022, h: 2.0, hinge: 'from', swing: -1, style: 'entryWhite', t: 0.06 },
+  { id: 'bedroom',  wall: 'z', at: XH0 - INT / 2, from: ZB0 + 1.87, to: ZB0 + 2.67, h: 2.0, hinge: 'to', swing: -1, style: 'oak' },
+  { id: 'mamad',    wall: 'z', at: XH0 - MAMAD / 2, from: ZM0 + 0.15, to: ZM0 + 0.95, h: 2.05, hinge: 'from', swing: -1, style: 'steel', t: 0.07 },
+  { id: 'bathroom', wall: 'z', at: XH1 + INT / 2, from: ZBA0 + 0.63, to: ZBA0 + 1.43, h: 2.0, hinge: 'from', swing: +1, style: 'oak' },
+  { id: 'wc',       wall: 'z', at: XH1 + INT / 2, from: ZW0 + 0.18, to: ZW0 + 0.88, h: 2.0, hinge: 'from', swing: +1, style: 'frosted' },
+  { id: 'terrace',  wall: 'x', at: ZF + EXT / 2, from: XH0 + 0.05, to: XH1 - 0.05, h: 2.05, hinge: 'to', swing: +1, style: 'white' },
+  // glazing: 3 sliding panels (L5: 255 cm clear when open) — two panels slide behind the first
+  { id: 'balcony',  wall: 'z', at: -0.065, from: 2.639, to: 3.958, h: 2.2, slide: -2.62, style: 'slider' },
+  { id: 'balcony2', wall: 'z', at: -0.065, from: 1.319, to: 2.639, h: 2.2, slide: -1.30, style: 'slider', track: 1 },
 ];
 
-// Gypsum bulkheads (soffits) seen in the video with AC grilles: [x0,z0,x1,z1]
+// Lowered ceilings [x0, z0, x1, z1, height]
 export const SOFFITS = [
-  [3.2, 3.95, 8.4, 4.8],      // along the TV / hallway wall
-  [7.55, 2.2, 8.4, 4.8],      // framing the kitchen opening
-  [4.8, 4.92, 5.9, 6.3],      // hallway entrance
-  [8.52, 2.2, 11.0, 2.75],    // kitchen, over the counter return
+  [0, L2 - 0.51, XH0, L2, SOFFIT],              // along the TV wall (L14 51 cm)
+  [XH0, ZD - 0.75, XT, ZD, SOFFIT],             // over the hallway entrance / orange-table wall (est depth)
+  [XE - 0.3, ZKN, XE, ZD, SOFFIT],              // framing the kitchen opening (est)
+  [XH0, ZD, XH1, ZBA0 + 0.5, SOFFIT],           // first part of the hallway
+  [XH0, ZBA0 + 0.5, XH1, ZF, SOFFIT_LOW],       // rest of the hallway (11.5 cm lower)
+  [XT, ZKS - 0.35, XS, ZKS, SOFFIT],            // window niche in the kitchen (est)
 ];
 
-// Overall bounds (used by the path-finding grid and the minimap)
-export const BOUNDS = { x0: -2.6, z0: -0.6, x1: 11.6, z1: 17.0 };
+export const BOUNDS = { x0: -2.7, z0: -0.6, x1: 9.3, z1: ZT1 + 0.6 };
 
 export function roomAt(x, z) {
   for (const r of ROOMS) for (const [a, b, c, d] of r.rects)
     if (x >= a - 0.05 && x <= c + 0.05 && z >= b - 0.05 && z <= d + 0.05) return r.id;
   return null;
 }
-
 export function roomArea(id) {
   const r = ROOMS.find((q) => q.id === id);
   return r ? r.rects.reduce((s, [a, b, c, d]) => s + (c - a) * (d - b), 0) : 0;
 }
-
 export function roomCenter(id) {
   const r = ROOMS.find((q) => q.id === id);
   let sx = 0, sz = 0, sa = 0;

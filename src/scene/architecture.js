@@ -3,7 +3,7 @@
 // skirting, thresholds, windows, balcony glazing, doors, and the surroundings.
 // ---------------------------------------------------------------------------
 import * as THREE from 'three';
-import { ROOMS, WALLS, DOORS, SOFFITS, CEILING, SOFFIT, EXT } from './plan.js';
+import { ROOMS, WALLS, DOORS, SOFFITS, CEILING, SOFFIT, EXT, INT, P } from './plan.js';
 
 const CL = 0.008; // cladding thickness
 
@@ -31,11 +31,11 @@ function floorsAndCeilings(b, M) {
     }
   }
   // structural slab + roof slab (closes the volume; roof hidden in dollhouse view)
-  // (slabs follow the real building footprint so they don't shade windows)
-  for (const [x0, z0, x1, z1] of [[-2.45, -0.25, 11.25, 5.05], [0.95, 5.05, 8.65, 16.75], [8.4, 5.05, 11.25, 5.85]])
-    b.aabb(x0, -0.34, z0, x1, -0.04, z1, M.exterior, { cast: false });
-  for (const [x0, z0, x1, z1] of [[-0.12, -0.25, 11.25, 4.92], [0.95, 4.92, 8.65, 12.25], [8.4, 4.92, 11.25, 5.85]])
-    b.aabb(x0, CEILING + 0.04, z0, x1, CEILING + 0.32, z1, M.exterior, { layer: 'ceiling' });
+  // floor slab under every space and roof over the indoor rooms (footprint-following, so no overhangs shade windows)
+  for (const r of ROOMS) for (const [x0, z0, x1, z1] of r.rects) {
+    b.aabb(x0 - 0.3, -0.34, z0 - 0.3, x1 + 0.3, -0.04, z1 + 0.3, M.exterior, { cast: false });
+    if (r.ceiling) b.aabb(x0 - 0.3, CEILING + 0.04, z0 - 0.3, x1 + 0.3, CEILING + 0.32, z1 + 0.3, M.exterior, { layer: 'ceiling' });
+  }
   // thresholds under door openings (light stone, as in Israeli apartments)
   for (const w of WALLS) for (const o of w.openings || []) {
     if (o.kind !== 'door' && o.kind !== 'open') continue;
@@ -43,12 +43,11 @@ function floorsAndCeilings(b, M) {
     if (w.axis === 'x') b.aabb(o.from, -0.04, w.at - w.t / 2 - 0.005, o.to, 0.004, w.at + w.t / 2 + 0.005, mat, { cast: false });
     else b.aabb(w.at - w.t / 2 - 0.005, -0.04, o.from, w.at + w.t / 2 + 0.005, 0.004, o.to, mat, { cast: false });
   }
-  // spaces never seen in the video (neighbour / shafts): closed, solid volumes
-  b.aabb(6.02, -0.04, 9.52, 8.65, CEILING + 0.32, 12.0, M.exterior);
-  b.aabb(7.92, -0.04, 7.42, 8.65, CEILING + 0.32, 9.52, M.exterior);
-  b.aabb(0.95, -0.04, 11.7, 4.68, CEILING + 0.32, 12.0, M.exterior);
+  // spaces never filmed (shafts / neighbour): closed, solid volumes
+  b.aabb(P.XW1 + INT, -0.04, P.ZBA1 + INT, P.XT, CEILING + 0.32, P.ZF + EXT, M.exterior);
+  b.aabb(P.XM0 - 0.25, -0.04, P.ZM1 + 0.25, P.XH0 - INT, CEILING + 0.32, P.ZF, M.exterior);
   // balcony glazing sill
-  b.aabb(-0.12, -0.04, 0, 0.0, 0.01, 4.8, M.aluminium, { cast: false });
+  b.aabb(-0.13, -0.04, 0, 0.0, 0.01, 3.958, M.aluminium, { cast: false });
 }
 
 // ---------------------------------------------------------------- walls
@@ -85,14 +84,15 @@ function walls(b, M) {
     if (w.h) b.aabb(...(w.axis === 'x' ? [w.from, w.h, w.at - w.t / 2 - 0.02, w.to, w.h + 0.04, w.at + w.t / 2 + 0.02] : [w.at - w.t / 2 - 0.02, w.h, w.from, w.at + w.t / 2 + 0.02, w.h + 0.04, w.to]), M.quartz);
   }
   // balcony glazing collision except the sliding door (door adds its own)
-  b.collider(-0.12, 0, 0.0, 3.55, { glass: true });
+  b.collider(-0.13, 0, 0.0, 1.319, { glass: true });
 }
 
 // ---------------------------------------------------------------- soffits
 function soffits(b, M) {
-  for (const [x0, z0, x1, z1] of SOFFITS) b.aabb(x0, SOFFIT, z0, x1, CEILING, z1, M.paint, { layer: 'ceiling' });
-  // shadow-gap reveal line (a typical detail) along the living-room bulkhead edge
-  b.aabb(3.2, SOFFIT - 0.012, 3.94, 7.55, SOFFIT, 3.955, M.blackMetal, { layer: 'ceiling', cast: false });
+  for (const [x0, z0, x1, z1, h = SOFFIT] of SOFFITS) b.aabb(x0, h, z0, x1, CEILING, z1, M.paint, { layer: 'ceiling' });
+  // shadow-gap reveal line along the TV-wall bulkhead edge
+  const [x0, z0, x1] = SOFFITS[0];
+  b.aabb(x0, SOFFIT - 0.012, z0 - 0.015, x1, SOFFIT, z0, M.blackMetal, { layer: 'ceiling', cast: false });
 }
 
 // ---------------------------------------------------------------- cladding
@@ -103,28 +103,30 @@ function clad(b, face, at, s, from, to, y0, y1, mat, holes = []) {
 }
 
 function cladding(b, M) {
-  // Main bathroom: grey stone tiles, wood-strip feature wall at the toilet/shower
-  clad(b, 'x', 4.92, +1, 6.02, 8.4, 0, CEILING, M.stoneWall);
-  clad(b, 'x', 7.3, -1, 6.02, 8.4, 0, CEILING, M.stoneWall);
-  clad(b, 'z', 6.02, +1, 4.92, 7.3, 0, CEILING, M.stoneWall, [{ from: 5.55, to: 6.35, y0: 0, y1: 2.1 }]);
-  clad(b, 'z', 8.4, -1, 4.92, 7.3, 0, CEILING, M.woodStrip);
-  // Guest WC: grey stone to 2.05 m, paint above (as in the video)
-  clad(b, 'x', 7.42, +1, 6.02, 7.8, 0, 2.05, M.stoneWall);
-  clad(b, 'x', 9.4, -1, 6.02, 7.8, 0, 2.05, M.stoneWall);
-  clad(b, 'z', 6.02, +1, 7.42, 9.4, 0, 2.05, M.stoneWall, [{ from: 7.6, to: 8.3, y0: 0, y1: 2.1 }]);
-  clad(b, 'z', 7.8, -1, 7.42, 9.4, 0, 2.05, M.stoneWall);
-  // Kitchen mosaic backsplash (between worktop and wall cabinets)
-  clad(b, 'z', 11.0, -1, 2.2, 5.6, 0.92, 1.52, M.mosaic);
-  clad(b, 'x', 2.2, +1, 9.3, 11.0, 0.92, 1.52, M.mosaic);
-  // Dining feature wall: Venetian plaster
-  clad(b, 'z', 8.4, -1, 1.05, 2.2, 0, CEILING, M.plaster);
-  // Balcony end walls: white tiles full height
-  clad(b, 'x', 0, +1, -2.2, -0.12, 0, CEILING, M.whiteTile);
-  clad(b, 'x', 4.8, -1, -2.2, -0.12, 0, CEILING, M.whiteTile);
+  const doorHole = (id) => { for (const w of WALLS) for (const o of w.openings || []) if (o.id === id) return { from: o.from, to: o.to, y0: 0, y1: o.y1 }; };
+  const winHole = (id) => { for (const w of WALLS) for (const o of w.openings || []) if (o.id === id) return { from: o.from, to: o.to, y0: o.y0, y1: o.y1 }; };
+  // Main bathroom: grey stone tiles, wood-strip feature wall behind toilet & shower
+  clad(b, 'x', P.ZBA0, +1, P.XBA0, P.XBA1, 0, CEILING, M.stoneWall);
+  clad(b, 'x', P.ZBA1, -1, P.XBA0, P.XBA1, 0, CEILING, M.stoneWall);
+  clad(b, 'z', P.XBA0, +1, P.ZBA0, P.ZBA1, 0, CEILING, M.stoneWall, [doorHole('bathroom')]);
+  clad(b, 'z', P.XBA1, -1, P.ZBA0, P.ZBA1, 0, CEILING, M.woodStrip);
+  // Guest WC: grey stone to 2.05 m, paint above (as filmed)
+  clad(b, 'x', P.ZW0, +1, P.XBA0, P.XW1, 0, 2.05, M.stoneWall);
+  clad(b, 'x', P.ZW1, -1, P.XBA0, P.XW1, 0, 2.05, M.stoneWall, [winHole('wcWin')]);
+  clad(b, 'z', P.XBA0, +1, P.ZW0, P.ZW1, 0, 2.05, M.stoneWall, [doorHole('wc')]);
+  clad(b, 'z', P.XW1, -1, P.ZW0, P.ZW1, 0, 2.05, M.stoneWall);
+  // Kitchen mosaic backsplash: sink wall (K3) and the corner return wall (K6)
+  clad(b, 'z', P.XS, -1, P.ZKN, P.ZKS, 0.92, 1.425, M.mosaic);
+  clad(b, 'x', P.ZKN, +1, P.XS - 1.6, P.XS, 0.92, 1.425, M.mosaic);
+  // Front-door wall: Venetian plaster (L12) around the white entry door
+  clad(b, 'z', P.XE, -1, 0, P.ZKN, 0, CEILING, M.plaster, [doorHole('entry')]);
+  // Balcony end walls: white tiles
+  clad(b, 'x', 0, +1, -2.08, -0.13, 0, CEILING, M.whiteTile);
+  clad(b, 'x', P.L2, -1, -2.08, -0.13, 0, CEILING, M.whiteTile);
   // Terrace: white tiles on the lower part of the walls
-  clad(b, 'x', 16.5, -1, 1.2, 8.4, 0, 1.25, M.whiteTile);
-  clad(b, 'z', 8.4, -1, 12.25, 16.5, 0, 1.25, M.whiteTile);
-  clad(b, 'z', 1.2, +1, 12.25, 16.5, 0, 1.1, M.whiteTile);
+  clad(b, 'x', P.ZT1, -1, P.XT0, P.XT1, 0, 1.25, M.whiteTile);
+  clad(b, 'z', P.XT1, -1, P.ZT0, P.ZT1, 0, 1.25, M.whiteTile);
+  clad(b, 'z', P.XT0, +1, P.ZT0, P.ZT1, 0, 1.1, M.whiteTile);
 }
 
 // ---------------------------------------------------------------- skirting + baked AO strips
@@ -137,16 +139,19 @@ function roomEdges(rect) {
     { face: 'z', at: x1, s: -1, from: z0, to: z1, ry: -Math.PI / 2 },  // east edge
   ];
 }
-function gapsOn(e) {
-  const gaps = [];
+// parts of a room edge that are backed by a wall (minus door / passage / glazing openings)
+function wallCover(e) {
+  const cover = [];
   for (const w of WALLS) {
     if (w.axis !== e.face || Math.abs(w.at - e.at) > w.t / 2 + 0.05) continue;
-    for (const o of w.openings || []) if (o.kind === 'door' || o.kind === 'open' || o.kind === 'glazing') gaps.push([o.from, o.to]);
+    const a = Math.max(w.from, e.from), c = Math.min(w.to, e.to);
+    if (c - a < 0.02) continue;
+    let pieces = [[a, c]];
+    for (const o of w.openings || []) if (o.kind === 'door' || o.kind === 'open' || o.kind === 'glazing')
+      pieces = pieces.flatMap(([p, q]) => [[p, Math.min(q, o.from)], [Math.max(p, o.to), q]]).filter(([p, q]) => q - p > 0.02);
+    cover.push(...pieces);
   }
-  // open connection between living room and kitchen
-  if (e.face === 'z' && Math.abs(e.at - 8.4) < 0.05) gaps.push([2.2, 4.0]);
-  if (e.face === 'z' && Math.abs(e.at - 8.52) < 0.05) gaps.push([2.2, 4.0]);
-  return gaps;
+  return cover;
 }
 function segments(from, to, gaps) {
   const out = []; let cur = from;
@@ -161,7 +166,7 @@ function skirtingAndAO(b, M) {
   for (const r of ROOMS) {
     for (const rect of r.rects) {
       for (const e of roomEdges(rect)) {
-        for (const [a, c] of segments(e.from, e.to, gapsOn(e))) {
+        for (const [a, c] of wallCover(e)) {
           const L = c - a, mid = (a + c) / 2;
           // skirting: matches the floor tile (porcelain rooms only)
           if (r.floor.startsWith('porcelain')) {
@@ -214,6 +219,7 @@ function windows(b, M) {
   const find = (id) => { for (const w of WALLS) for (const o of w.openings || []) if (o.id === id) return [w, o]; };
   // kitchen: 3-pane slider with patterned (reeded) glass, as filmed
   { const [w, o] = find('kitchenWin'); windowFrame(b, M, w, o, 3, M.patternedGlass, { inside: -1 }); }
+  { const [w, o] = find('wcWin'); windowFrame(b, M, w, o, 1, M.frosted, { inside: -1, frame: M.cream }); }
   // bedroom: large window behind sheers
   { const [w, o] = find('bedWin'); windowFrame(b, M, w, o, 2, M.glass); }
   // mamad: small window, steel frame + zebra blind box (seen in video)
@@ -223,7 +229,7 @@ function windows(b, M) {
   }
   // main bathroom: frosted tilt window into the building's light shaft (cream frame)
   {
-    const z = 4.92 + CL, x0 = 7.45, x1 = 7.92, y0 = 1.2, y1 = 2.15;
+    const z = P.ZBA0 + CL, x0 = P.XBA1 - 0.95, x1 = P.XBA1 - 0.48, y0 = 1.2, y1 = 2.15;
     b.aabb(x0, y0, z, x1, y1, z + 0.015, M.frosted, { cast: false });
     const f = M.cream;
     b.aabb(x0 - 0.05, y0 - 0.05, z, x1 + 0.05, y0, z + 0.05, f); b.aabb(x0 - 0.05, y1, z, x1 + 0.05, y1 + 0.05, z + 0.05, f);
@@ -234,17 +240,15 @@ function windows(b, M) {
 
 // ---------------------------------------------------------------- balcony glazing (fixed panes)
 function balconyGlazing(b, M) {
-  const x = -0.06, fw = 0.05;
-  const panes = [[0.05, 1.25], [1.25, 2.43], [2.43, 3.6]];
-  b.aabb(x - 0.05, 2.25, 0.0, x + 0.05, 2.3, 4.8, M.aluminium);          // head track
-  b.aabb(x - 0.05, 0, 0.0, x + 0.05, 0.04, 4.8, M.aluminium);           // bottom track
-  for (const [a, c] of panes) {
-    b.aabb(x - 0.025 - 0.02, 0.04, a, x + 0.025 - 0.02, 2.25, a + fw, M.aluminium);
-    b.aabb(x - 0.025 - 0.02, 0.04, c - fw, x + 0.025 - 0.02, 2.25, c, M.aluminium);
-    b.aabb(x - 0.025 - 0.02, 0.04, a, x + 0.025 - 0.02, 0.1, c, M.aluminium);
-    b.aabb(x - 0.025 - 0.02, 2.19, a, x + 0.025 - 0.02, 2.25, c, M.aluminium);
-    b.aabb(x - 0.024, 0.1, a + fw, x - 0.016, 2.19, c - fw, M.glass, { cast: false });
-  }
+  const x = -0.065, fw = 0.05, top = 2.2;
+  b.aabb(x - 0.065, top - 0.05, 0.0, x + 0.065, top, 3.958, M.aluminium);       // head track
+  b.aabb(x - 0.065, 0, 0.0, x + 0.065, 0.04, 3.958, M.aluminium);               // bottom track
+  const [a, c] = [0, 1.319];                                                    // fixed panel (the sliders park behind it)
+  b.aabb(x - 0.045, 0.04, a, x - 0.005, top - 0.05, a + fw, M.aluminium);
+  b.aabb(x - 0.045, 0.04, c - fw, x - 0.005, top - 0.05, c, M.aluminium);
+  b.aabb(x - 0.045, 0.04, a, x - 0.005, 0.1, c, M.aluminium);
+  b.aabb(x - 0.045, top - 0.11, a, x - 0.005, top - 0.05, c, M.aluminium);
+  b.aabb(x - 0.029, 0.1, a + fw, x - 0.021, top - 0.11, c - fw, M.glass, { cast: false });
 }
 
 // ---------------------------------------------------------------- doors
@@ -259,7 +263,7 @@ function doorLeaf(b, M, d, len, pivot) {
     box(len - 0.01, h, t, mat, len / 2, h / 2, 0);
     // three vertical decorative grooves near the lock side (as in the video)
     for (let i = 0; i < 3; i++) for (const s of [-1, 1]) box(0.006, h - 0.25, 0.004, M.darkWood, len - 0.19 + i * 0.035, h / 2, s * (t / 2 + 0.001), { cast: false });
-  } else if (d.style === 'steel') {
+  } else if (d.style === 'steel' || d.style === 'entryWhite' || d.style === 'white') {
     box(len - 0.01, h, t, M.whiteMatte, len / 2, h / 2, 0);
     for (const s of [-1, 1]) box(len - 0.14, h - 0.16, 0.006, M.whiteMatte, len / 2, h / 2, s * (t / 2 + 0.002), { r: 0.004 });
   } else {                    // aluminium frame + glass (frosted / clear)
@@ -286,7 +290,7 @@ function doorLeaf(b, M, d, len, pivot) {
 function frameCasing(b, M, d) {
   // oak door frame + architraves on both sides
   const w = WALLS.find((q) => q.axis === d.wall && Math.abs(q.at - d.at) < 1e-6 && (q.openings || []).some((o) => o.id === d.id));
-  const t = (w?.t ?? 0.12) + 0.02, cw = 0.07, mat = d.style === 'steel' ? M.whiteMatte : d.style.startsWith('alu') || d.style === 'frosted' || d.style === 'slider' ? M.aluminium : M.oak;
+  const t = (w?.t ?? 0.12) + 0.02, cw = 0.07, mat = (d.style === 'steel' || d.style === 'entryWhite' || d.style === 'white') ? M.whiteMatte : d.style.startsWith('alu') || d.style === 'frosted' || d.style === 'slider' ? M.aluminium : M.oak;
   if (d.slide) return;
   const parts = [
     [d.from - cw, 0, d.from, d.h + cw], [d.to, 0, d.to + cw, d.h + cw], [d.from - cw, d.h, d.to + cw, d.h + cw],
@@ -307,14 +311,15 @@ function buildDoors(b, M) {
     let leaf;
     if (d.slide) {
       // sliding glass door of the balcony: inner track, slides toward -z
-      pivot.position.set(d.at + 0.02, 0, d.from);
+      pivot.position.set(d.at + 0.012 + 0.03 * (d.track || 0), 0, d.from);
       const g = new THREE.Group(); pivot.add(g);
       const meshes = []; const f = 0.05;
       const put = (w, h, dd, mat, x, y, z) => { const m = b.box(w, h, dd, mat, x, y, z, { parent: g, dynamic: true, cast: mat !== M.glass }); meshes.push(m); };
-      put(0.05, 2.15, f, M.aluminium, 0, 0.04 + 2.15 / 2, f / 2); put(0.05, 2.15, f, M.aluminium, 0, 0.04 + 2.15 / 2, len - f / 2);
-      put(0.05, 0.06, len, M.aluminium, 0, 0.07, len / 2); put(0.05, 0.06, len, M.aluminium, 0, 2.16, len / 2);
-      put(0.008, 2.05, len - 2 * f, M.glass, 0, 1.12, len / 2);
-      put(0.02, 0.3, 0.02, M.blackMetal, 0.03, 1.05, f + 0.03); put(0.02, 0.3, 0.02, M.blackMetal, -0.03, 1.05, f + 0.03);
+      const hh = d.h - 0.08;
+      put(0.025, hh, f, M.aluminium, 0, 0.04 + hh / 2, f / 2); put(0.025, hh, f, M.aluminium, 0, 0.04 + hh / 2, len - f / 2);
+      put(0.025, 0.06, len, M.aluminium, 0, 0.07, len / 2); put(0.025, 0.06, len, M.aluminium, 0, hh + 0.01, len / 2);
+      put(0.008, hh - 0.1, len - 2 * f, M.glass, 0, 0.04 + hh / 2, len / 2);
+      put(0.02, 0.3, 0.02, M.blackMetal, 0.02, 1.05, len - f - 0.03); put(0.02, 0.3, 0.02, M.blackMetal, -0.02, 1.05, len - f - 0.03);
       leaf = { group: g, meshes };
     } else {
       const dir = d.hinge === 'from' ? 1 : -1;
@@ -369,45 +374,46 @@ export function animateDoors(doors, dt) {
 
 // ---------------------------------------------------------------- balcony awning (sukkah roof)
 function balconyAwning(b, M) {
-  const xHigh = -0.12, yHigh = 2.55, xLow = -2.25, yLow = 1.55;
+  const xHigh = -0.13, yHigh = 2.55, xLow = -2.12, yLow = 1.55, Lz = P.L2;
   const len = Math.hypot(xHigh - xLow, yHigh - yLow);
   const ang = Math.atan2(yHigh - yLow, xHigh - xLow);
   const cx = (xHigh + xLow) / 2, cy = (yHigh + yLow) / 2;
-  const fabric = new THREE.PlaneGeometry(len, 4.8, 24, 12);
+  const fabric = new THREE.PlaneGeometry(len, Lz, 24, 12);
   // gentle sag between the ribs
   const p = fabric.attributes.position;
-  for (let i = 0; i < p.count; i++) { const v = p.getY(i); p.setZ(i, -Math.abs(Math.sin((v + 2.4) / 0.96 * Math.PI)) * 0.04); }
+  for (let i = 0; i < p.count; i++) { const v = p.getY(i); p.setZ(i, -Math.abs(Math.sin((v + Lz / 2) / (Lz / 5) * Math.PI)) * 0.04); }
   fabric.computeVertexNormals(); fabric.rotateX(-Math.PI / 2);
-  b.add(fabric, M.awning, cx, cy, 2.4, { rz: ang, keepUV: true, layer: 'ceiling' });
-  for (let i = 0; i <= 5; i++) b.box(len, 0.025, 0.025, M.whiteMatte, cx, cy + 0.01, 0.02 + i * 0.952, { rz: ang, layer: 'ceiling' });
+  b.add(fabric, M.awning, cx, cy, Lz / 2, { rz: ang, keepUV: true, layer: 'ceiling' });
+  for (let i = 0; i <= 5; i++) b.box(len, 0.025, 0.025, M.whiteMatte, cx, cy + 0.01, 0.02 + i * (Lz - 0.04) / 5, { rz: ang, layer: 'ceiling' });
   // blue scalloped valance along the low edge
-  b.aabb(xLow - 0.02, yLow - 0.14, 0, xLow, yLow, 4.8, M.awningBlue, { layer: 'ceiling' });
+  b.aabb(xLow - 0.02, yLow - 0.14, 0, xLow, yLow, Lz, M.awningBlue, { layer: 'ceiling' });
   // wall-mounted cassette
-  b.aabb(-0.32, 2.5, 0, -0.12, 2.62, 4.8, M.whiteMatte, { layer: 'ceiling' });
+  b.aabb(-0.33, 2.5, 0, -0.13, 2.62, Lz, M.whiteMatte, { layer: 'ceiling' });
 }
 
 // ---------------------------------------------------------------- pergola (terrace)
 function pergola(b, M) {
-  const y = 2.55, x0 = 1.2, x1 = 8.4, z0 = 12.25, z1 = 16.5;
+  const y = 2.55, x0 = P.XT0, x1 = P.XT1, z0 = P.ZT0, z1 = P.ZT1;
   const wood = M.whiteMatte, L = { layer: 'ceiling' };
-  for (const [x, z] of [[1.32, 16.38], [4.8, 16.38], [8.28, 16.38]]) b.aabb(x - 0.07, 0, z - 0.07, x + 0.07, y, z + 0.07, wood, { collide: true });
-  b.aabb(x0, y - 0.2, 16.31, x1, y, 16.45, wood, L);                              // front beam
+  for (const x of [x0 + 0.12, (x0 + x1) / 2, x1 - 0.12]) b.aabb(x - 0.07, 0, z1 - 0.19, x + 0.07, y, z1 - 0.05, wood, { collide: true });
+  b.aabb(x0, y - 0.2, z1 - 0.19, x1, y, z1 - 0.05, wood, L);                     // front beam
   b.aabb(x0, y - 0.2, z0, x1, y, z0 + 0.12, wood, L);                            // wall ledger
-  for (let x = x0 + 0.05; x <= x1; x += 0.6) b.aabb(x - 0.03, y - 0.16, z0, x + 0.03, y, 16.45, wood, L);     // rafters
-  for (let z = z0 + 0.15; z < 16.4; z += 0.14) b.aabb(x0, y, z, x1, y + 0.025, z + 0.06, wood, L);           // slats
+  for (let x = x0 + 0.05; x <= x1; x += 0.6) b.aabb(x - 0.03, y - 0.16, z0, x + 0.03, y, z1 - 0.05, wood, L);   // rafters
+  for (let z = z0 + 0.15; z < z1 - 0.1; z += 0.14) b.aabb(x0, y, z, x1, y + 0.025, z + 0.06, wood, L);           // slats
 }
 
 // ---------------------------------------------------------------- surroundings
 function surroundings(b, M) {
-  const Y = -9.0; // apartment is on the 3rd floor
-  // building below and around the apartment
-  for (const [x0, z0, x1, z1] of [[-2.6, -0.4, 11.4, 5.2], [0.8, 5.2, 8.8, 16.9], [8.4, 5.2, 11.4, 6.0]]) b.aabb(x0, Y, z0, x1, -0.34, z1, M.facade);
-  b.aabb(9.9, -0.34, -0.4, 16, 12, 2.0, M.facade2, { layer: 'context' });           // stairwell/core block north-east
-  // stair landing behind the entry door
-  b.aabb(8.65, -0.04, -0.25, 9.9, 0, 1.95, M.balconyTile, { cast: false });
-  b.aabb(8.65, CEILING, -0.25, 9.9, CEILING + 0.3, 1.95, M.exterior, { layer: 'ceiling' });
-  b.aabb(8.65, 0, -0.4, 9.9, CEILING, -0.25, M.paint, { layer: 'context' });
-  b.aabb(11.25, -0.34, 2.0, 16, 9.5, 16.9, M.facade, { layer: 'context' });           // neighbouring wing east (seen from terrace)
+  const Y = -6.0; // 2nd floor (G7)
+  // building below the apartment
+  for (const r of ROOMS) for (const [x0, z0, x1, z1] of r.rects) b.aabb(x0 - 0.3, Y, z0 - 0.3, x1 + 0.3, -0.34, z1 + 0.3, M.facade);
+  // stair landing behind the entry door, stair core and the neighbouring wing (hidden in the overview)
+  const xl = P.XE + EXT;
+  b.aabb(xl, -0.04, -0.27, xl + 1.3, 0, P.ZKN - EXT, M.balconyTile, { cast: false });
+  b.aabb(xl, CEILING, -0.27, xl + 1.3, CEILING + 0.3, P.ZKN - EXT, M.exterior, { layer: 'ceiling' });
+  b.aabb(xl, 0, -0.42, xl + 1.3, CEILING, -0.27, M.paint, { layer: 'context' });
+  b.aabb(xl + 1.3, -0.34, -0.42, xl + 8, 9, P.ZKN - EXT, M.facade2, { layer: 'context' });
+  b.aabb(P.XS + EXT, -0.34, P.ZKN - EXT, P.XS + 6, 6.5, P.ZT1 + 0.3, M.facade, { layer: 'context' });
   // ground
   const ground = new THREE.PlaneGeometry(400, 400); ground.rotateX(-Math.PI / 2);
   const gm = new THREE.MeshStandardMaterial({ color: 0x8c9a74, roughness: 1 });
@@ -432,6 +438,6 @@ function surroundings(b, M) {
   }
   // sky
   const sky = new THREE.Mesh(new THREE.SphereGeometry(320, 32, 16), M.sky);
-  sky.position.set(5, Y + 20, 8); sky.name = 'sky';
+  sky.position.set(3, Y + 20, 7); sky.name = 'sky';
   b.root.add(sky);
 }
