@@ -311,9 +311,9 @@ function kitchen() {
     else b.aabb(x0, H, z0, x1, H + top, z1 + 0.025, M.quartz);
   };
   run(XS - D, ZKN, XS, ZKS, 'w', 7);                   // main run along the sink wall (K3 445)
-  run(XS - 1.6, ZKN, XS - D, ZKN + D, 's', 2);         // corner return (K6 160)
-  b.aabb(XS - 1.63, 0, ZKN, XS - 1.6, H + top, ZKN + D + 0.03, M.cream);   // cream end panel
-  contact(XS - D / 2, (ZKN + ZKS) / 2, 0.9, 4.6); contact(XS - 1.1, ZKN + 0.3, 1.2, 0.8);
+  run(XE + 0.03, ZKN, XS - D, ZKN + D, 's', 3);        // corner return up to the front-door wall line (K6)
+  b.aabb(XE, 0, ZKN, XE + 0.03, H + top, ZKN + D + 0.03, M.cream);         // cream end panel
+  contact(XS - D / 2, (ZKN + ZKS) / 2, 0.9, 4.6); contact((XE + XS - D) / 2, ZKN + 0.3, XS - D - XE, 0.8);
   // inset sink (K7 139 to centre, K8 51 wide) + black pull-down faucet
   const SZ = ZKN + 1.39;
   b.aabb(XS - 0.55, H + top - 0.004, SZ - 0.28, XS - 0.1, H + top + 0.003, SZ + 0.28, M.ceramic, { cast: false });
@@ -336,7 +336,7 @@ function kitchen() {
   // wall units over the sink (K18 bottom 142.5, K19 33 deep, 199.5 wide) + wood shelf over the corner
   b.aabb(XS - 0.33, 1.425, ZKN, XS, 2.05, ZKN + 1.995, M.whiteGloss);
   b.aabb(XS - 0.335, 1.425, ZKN + 0.995, XS - 0.33, 2.05, ZKN + 1.0, M.darkSteel, { cast: false });
-  b.aabb(XS - 1.6, 1.42, ZKN, XS - 0.33, 1.45, ZKN + 0.22, M.lightWood);
+  b.aabb(XE + 0.03, 1.42, ZKN, XS - 0.33, 1.45, ZKN + 0.22, M.lightWood);
   for (const [x, z] of [[XS - 0.16, ZKN + 0.5], [XS - 0.16, ZKN + 1.5]]) { b.cyl(0.05, 0.04, 0.08, M.plasticWhite, x, 2.09, z, { seg: 12 }); for (let i = 0; i < 7; i++) b.add(new THREE.PlaneGeometry(0.06, 0.12).translate(0, 0.06, 0), M.plant, x, 2.12, z, { ry: i * 0.9, rx: 0.5, keepUV: true, cast: false }); }
   // worktop accessories (as filmed)
   b.box(0.36, 0.22, 0.32, M.blackMetal, XS - 0.3, H + top + 0.11, ZKN + 3.2, { r: 0.03 });        // air fryer
@@ -424,7 +424,7 @@ function mamad() {
 function bathroom() {
   const { XBA0, XBA1, ZBA0, ZBA1 } = P;
   // floating vanity (oak top + vessel basin) and round oak mirror on the window wall
-  { const x = XBA0 + 0.83, z0 = ZBA0;
+  { const x = XBA0 + 0.5, z0 = ZBA0;
     b.aabb(x - 0.4, 0.3, z0, x + 0.4, 0.82, z0 + 0.49, M.whiteMatte);
     for (const y of [0.43, 0.68]) {
       b.aabb(x - 0.38, y - 0.11, z0 + 0.49, x + 0.38, y + 0.11, z0 + 0.51, M.whiteMatte);
@@ -439,7 +439,7 @@ function bathroom() {
     b.add(new THREE.TorusGeometry(0.38, 0.022, 10, 64), M.lightWood, x, 1.62, z0 + 0.03, { keepUV: true });
     b.add(new THREE.CircleGeometry(0.37, 64), M.mirrorBath, x, 1.62, z0 + 0.025, { keepUV: true, cast: false });
   }
-  b.aabb(XBA1 - 1.02, 0.93, ZBA0, XBA1 - 0.47, 0.955, ZBA0 + 0.04, M.blackMetal);       // grab rail under the window
+  b.aabb(XBA1 - 0.62, 0.93, ZBA0, XBA1 - 0.12, 0.955, ZBA0 + 0.04, M.blackMetal);       // grab rail under the window
   // wall-hung toilet on the wood-strip wall + black flush plate
   { const z = ZBA0 + 0.7, xw = XBA1;
     const bowl = new THREE.SphereGeometry(0.2, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.6); bowl.scale(1.45, 0.9, 1);

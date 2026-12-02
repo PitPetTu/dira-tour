@@ -65,7 +65,7 @@ rect(-2.12, 0, -0.13, L2, 'over');
 // ---------------------------------------------------------------- kitchen & sanitary fixtures
 const fx = (x0, z0, x1, z1) => rect(x0, z0, x1, z1, 'fix');
 const D = 0.63;
-fx(XS - D, ZKN, XS, ZKS); fx(XS - 1.6, ZKN, XS - D, ZKN + D); rect(XS - 1.63, ZKN, XS - 1.6, ZKN + D + 0.03, 'fix');
+fx(XS - D, ZKN, XS, ZKS); fx(XE + 0.03, ZKN, XS - D, ZKN + D); rect(XE, ZKN, XE + 0.03, ZKN + D + 0.03, 'fix');
 rect(XS - 0.33, ZKN, XS, ZKN + 1.995, 'upper');
 const SZ = ZKN + 1.39, HZ = ZKN + 3.87;
 fx(XS - 0.55, SZ - 0.28, XS - 0.1, SZ + 0.28); fx(XS - 0.51, SZ - 0.255, XS - 0.14, SZ + 0.255); circ(XS - 0.32, SZ, 0.025, 'fix');
@@ -74,9 +74,9 @@ fx(XT, ZD, XT + 0.67, ZD + 0.6); line(XT, ZD, XT + 0.67, ZD + 0.6, 'fix'); line(
 fx(XT, ZD + 0.715, XT + 0.7, ZD + 1.615); line(XT, ZD + 0.715, XT + 0.7, ZD + 1.615, 'fix'); line(XT + 0.7, ZD + 0.715, XT, ZD + 1.615, 'fix');
 text(XT + 0.335, ZD + 0.36, 'תנור', 'tx'); text(XT + 0.35, ZD + 1.2, 'מקרר', 'tx');
 text(XS - 0.32, ZKN + 2.6, 'משטח 63', 'tx', -90); text(XS - 0.32, SZ + 0.05, 'כיור', 'tx', -90); text(XS - 0.32, HZ + 0.05, 'כיריים', 'tx', -90);
-text(XS - 1.1, ZKN + 0.36, 'משטח פינתי', 'tx');
+text((XE + XS - D) / 2, ZKN + 0.36, 'משטח פינתי', 'tx');
 // main bathroom
-fx(XBA0 + 0.41, ZBA0, XBA0 + 1.25, ZBA0 + 0.52); ell(XBA0 + 0.71, ZBA0 + 0.27, 0.24, 0.16, 'fix');
+fx(XBA0 + 0.08, ZBA0, XBA0 + 0.92, ZBA0 + 0.52); ell(XBA0 + 0.38, ZBA0 + 0.27, 0.24, 0.16, 'fix');
 fx(XBA1 - 0.06, ZBA0 + 0.55, XBA1, ZBA0 + 0.85); ell(XBA1 - 0.27, ZBA0 + 0.7, 0.27, 0.19, 'fix');
 const zg = ZBA1 - 1.12, xg0 = XBA1 - 0.82, xd = XBA1 - 0.42;
 rect(xd, zg - 0.02, XBA1, zg + 0.02, 'glass');
@@ -84,7 +84,7 @@ rect(xg0, zg - 0.015, xd, zg + 0.015, 'glass');
 add(`<path class="arc" d="M${X(xg0)} ${Z(zg)} A${(xd - xg0) * S} ${(xd - xg0) * S} 0 0 0 ${X(xd)} ${Z(zg - (xd - xg0))}"/>`);
 line(xg0, zg, XBA1, ZBA1, 'fix thin'); line(XBA1, zg, xg0, ZBA1, 'fix thin');
 fx(XBA1 - 0.7, ZBA1 - 0.1, XBA1 - 0.1, ZBA1 - 0.05); circ(XBA1 - 0.4, ZBA1 - 0.5, 0.15, 'fix thin');
-text((xg0 + XBA1) / 2, ZBA1 - 0.25, 'מקלחת', 'tx'); text(XBA0 + 0.83, ZBA0 + 0.68, 'ארון כיור', 'tx'); text(XBA1 - 0.3, ZBA0 + 1.1, 'אסלה תלויה', 'tx');
+text((xg0 + XBA1) / 2, ZBA1 - 0.25, 'מקלחת', 'tx'); text(XBA0 + 0.5, ZBA0 + 0.68, 'ארון כיור', 'tx'); text(XBA1 - 0.3, ZBA0 + 1.1, 'אסלה תלויה', 'tx');
 // guest WC
 fx(XW1 - 0.21, ZW0 + 0.79, XW1, ZW0 + 1.21); ell(XW1 - 0.45, ZW0 + 1.0, 0.24, 0.18, 'fix');
 fx(XBA0 + 0.45, ZW1 - 0.46, XBA0 + 1.21, ZW1); ell(XBA0 + 0.83, ZW1 - 0.24, 0.19, 0.13, 'fix');
@@ -104,8 +104,7 @@ for (const w of WALLS) {
     else rect(w.at - w.t / 2, a, w.at + w.t / 2, c, cls);
   }
 }
-for (const [a, b, c, d] of [[XW1 + INT, ZBA1 + INT, XT, ZF + EXT], [XM0 - MAMAD, ZM1 + MAMAD, XH0 - INT, ZF]]) rect(a, b, c, d, 'void');
-text((XW1 + XT) / 2 + 0.06, (ZBA1 + ZF) / 2 + 0.3, 'לא צולם', 'tvoid', -90);
+for (const [a, b, c, d] of [[XM0 - MAMAD, ZM1 + MAMAD, XH0 - INT, ZF]]) rect(a, b, c, d, 'void');
 
 // ---------------------------------------------------------------- windows & glazing
 for (const w of WALLS) for (const op of w.openings || []) {
@@ -116,12 +115,12 @@ for (const w of WALLS) for (const op of w.openings || []) {
 }
 for (const z of [1.319, 2.639]) line(-0.13, z, 0, z, 'winl');
 add(`<path class="door" d="M${X(-0.035)} ${Z(3.3)} L${X(-0.035)} ${Z(1.9)} m-1.2 2 l1.2 -2 l1.2 2"/>`);
-rect(XBA1 - 0.95, ZBA0, XBA1 - 0.48, ZBA0 + 0.03, 'win');
+rect(XBA1 - 0.6, ZBA0, XBA1 - 0.13, ZBA0 + 0.03, 'win');
 const tag = (x, z, s, rot = 0, est = false) => text(x, z, s, est ? 'tw est' : 'tw', rot);
 tag((XT + XS) / 2, ZKS + EXT + 0.25, 'ח1 · 258/105 · ס.ח 110.5');
 tag(XB0 - EXT - 0.22, ZB0 + 1.73, 'ח2 · ~180/180 · ס.ח ~45', -90, true);
 tag(XM0 - MAMAD - 0.22, ZM0 + 1.35, 'ח3 · ~90/100 · ס.ח ~100 (ממ"ד)', -90, true);
-tag(XBA1 - 0.72, ZBA0 + 0.18, 'ח4 · ~47/95 · לפיר', 0, true);
+tag(XBA1 - 0.37, ZBA0 + 0.18, 'ח4 · ~47/95', 0, true);
 tag(XBA0 + 0.85, ZF + EXT + 0.25, 'ח5 · ~60/65', 0, true);
 tag(-0.36, 1.98, 'ק1 · ויטרינה 395.8/220 · 3 כנפי הזזה · פתח 255', -90);
 
@@ -178,7 +177,7 @@ chain([XT0 - EXT, XT0, XT1, XT1 + EXT], 'h', ZT1 + EXT + 0.6, true);
 chain([ZF, ZT0, ZT1, ZT1 + EXT], 'v', XT1 + EXT + 0.6, true);
 // along the TV wall and the dining back wall (L6 / L7 / L8)
 chain([0, XH0], 'h', L2 - 0.85, false, 'dim in');
-chain([XH0, XH1, XT], 'h', ZD - 0.45, false, 'dim in');
+chain([XH0, XH1, XT, XT + 0.67], 'h', ZD - 0.45, false, 'dim in');   // L7 95.2, L8 257 = 190 + oven tower 67
 // internal room dimensions
 const IN = (ticks, axis, at, est = false) => chain(ticks, axis, at, est, 'dim in');
 IN([0, XE], 'h', 3.3); IN([0, L2], 'v', 4.4);
@@ -195,7 +194,7 @@ IN([XT0, XT1], 'h', ZT1 - 0.4, true); IN([ZT0, ZT1], 'v', XT0 + 0.5, true);
 // ---------------------------------------------------------------- room labels
 const LBL = {
   living: [2.3, 2.75], kitchen: [7.45, 5.25], balcony: [-1.1, 2.35], hallway: [3.0, 8.8, -90], bedroom: [-0.65, ZB0 + 1.7],
-  mamad: [0.9, ZM0 + 1.55], bathroom: [4.55, ZBA0 + 1.05], wc: [4.4, ZW0 + 0.95], terrace: [2.6, 13.0],
+  mamad: [0.9, ZM0 + 1.55], bathroom: [XBA0 + 0.55, ZBA0 + 1.05], wc: [XBA0 + 0.6, ZW0 + 0.95], terrace: [2.6, 13.0],
 };
 for (const r of ROOMS) {
   const [x, z, rot = 0] = LBL[r.id];

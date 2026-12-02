@@ -21,8 +21,10 @@ const L2 = 4.068;                 // living depth: sofa wall → TV wall (L2 406
 const XE = 5.89;                  // front-door wall (L1 589)
 const ZD = 5.917;                 // back of the deeper dining part (L9+L10+L12+L13 = 591.7)
 const XH0 = 2.63, XH1 = 3.582;    // hallway opening (L6 263, L7 95.2)
-const XT = 6.152;                 // oven-tower west side (L6+L7+L8 = 615.2)
-const XS = XT + 2.58;             // sink wall = XT + K12 window 258 (≈ K2 191.5 + tower 67)
+// L8 (257) reaches the FAR (east) side of the oven tower; the L-counter ends on the front-door wall line (XE)
+const XTE = XH1 + 2.57;           // oven-tower east side (L6+L7+L8 = 615.2)
+const XT = XTE - 0.67;            // oven-tower west side = kitchen south-west wall (K16 67)
+const XS = XTE + 1.915;           // sink wall: K2 191.5 from the tower side (window K12 258 = XT..XS ✓, K6 160 + K4 63 = XE..XS ✓)
 const ZKN = 3.497;                // kitchen north wall = end of plaster wall (25+77.2+247.5)
 const ZKS = ZKN + 4.45;           // kitchen window wall (K1 445)
 const ZB0 = L2 + INT;             // bedroom north face (TV-wall line)
@@ -33,7 +35,7 @@ const XM1 = XH0 - MAMAD, XM0 = XM1 - 2.94;      // mamad width M1 294
 const ZBA0 = ZD + INT, ZBA1 = ZBA0 + 2.38;      // bathroom depth (est T2 238)
 const XBA0 = XH1 + INT, XBA1 = XT - INT;        // bathroom width (fits between hallway and kitchen)
 const ZW0 = ZBA1 + INT, ZW1 = ZW0 + 1.98;       // guest WC depth (est W2 198)
-const XW1 = XBA0 + 1.78;                        // guest WC width (est W1 178)
+const XW1 = XBA1;                               // guest WC width (est, same line as the bathroom)
 const ZF = ZW1;                                 // terrace facade (inner face)
 const ZT0 = ZF + EXT, ZT1 = ZT0 + 4.25;         // terrace depth (est P2 425)
 const XT0 = -0.83, XT1 = XT0 + 7.2;             // terrace width (est P1 720)
@@ -126,8 +128,7 @@ export const DOORS = [
 // Lowered ceilings [x0, z0, x1, z1, height]
 export const SOFFITS = [
   [0, L2 - 0.51, XH0, L2, SOFFIT],              // along the TV wall (L14 51 cm)
-  [XH0, ZD - 0.75, XT, ZD, SOFFIT],             // over the hallway entrance / orange-table wall (est depth)
-  [XE - 0.3, ZKN, XE, ZD, SOFFIT],              // framing the kitchen opening (est)
+  [XH0, ZD - 0.75, XT, ZD, SOFFIT],             // hallway entrance / orange-table wall, ends at the oven tower (est depth)
   [XH0, ZD, XH1, ZBA0 + 0.5, SOFFIT],           // first part of the hallway
   [XH0, ZBA0 + 0.5, XH1, ZF, SOFFIT_LOW],       // rest of the hallway (11.5 cm lower)
   [XT, ZKS - 0.35, XS, ZKS, SOFFIT],            // window niche in the kitchen (est)

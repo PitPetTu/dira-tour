@@ -117,7 +117,7 @@ function cladding(b, M) {
   clad(b, 'z', P.XW1, -1, P.ZW0, P.ZW1, 0, 2.05, M.stoneWall);
   // Kitchen mosaic backsplash: sink wall (K3) and the corner return wall (K6)
   clad(b, 'z', P.XS, -1, P.ZKN, P.ZKS, 0.92, 1.425, M.mosaic);
-  clad(b, 'x', P.ZKN, +1, P.XS - 1.6, P.XS, 0.92, 1.425, M.mosaic);
+  clad(b, 'x', P.ZKN, +1, P.XE, P.XS, 0.92, 1.425, M.mosaic);
   // Front-door wall: Venetian plaster (L12) around the white entry door
   clad(b, 'z', P.XE, -1, 0, P.ZKN, 0, CEILING, M.plaster, [doorHole('entry')]);
   // Balcony end walls: white tiles
@@ -229,7 +229,7 @@ function windows(b, M) {
   }
   // main bathroom: frosted tilt window into the building's light shaft (cream frame)
   {
-    const z = P.ZBA0 + CL, x0 = P.XBA1 - 0.95, x1 = P.XBA1 - 0.48, y0 = 1.2, y1 = 2.15;
+    const z = P.ZBA0 + CL, x0 = P.XBA1 - 0.6, x1 = P.XBA1 - 0.13, y0 = 1.2, y1 = 2.15;
     b.aabb(x0, y0, z, x1, y1, z + 0.015, M.frosted, { cast: false });
     const f = M.cream;
     b.aabb(x0 - 0.05, y0 - 0.05, z, x1 + 0.05, y0, z + 0.05, f); b.aabb(x0 - 0.05, y1, z, x1 + 0.05, y1 + 0.05, z + 0.05, f);

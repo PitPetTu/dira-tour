@@ -21,7 +21,7 @@ const WINDOW_LIGHTS = [
   [P.XB0 + 0.15, 1.35, P.ZB0 + 1.73, 1.8, 1.8, [2.2, 1.0, P.ZB0 + 1.73], 4.5, 2],              // bedroom window
   [P.XM0 + 0.15, 1.5, P.ZM0 + 1.35, 0.9, 1.0, [2.0, 1.0, P.ZM0 + 1.35], 4.0, 3],               // mamad window
   [(P.XH0 + P.XH1) / 2, 1.05, P.ZF - 0.1, 0.85, 2.0, [(P.XH0 + P.XH1) / 2, 1.0, 7.0], 5.0, 2], // terrace door → hallway
-  [P.XBA1 - 0.715, 1.67, P.ZBA0 + 0.08, 0.47, 0.95, [P.XBA1 - 0.715, 1.2, 8.0], 2.5, 3],       // bathroom light-shaft window
+  [P.XBA1 - 0.365, 1.67, P.ZBA0 + 0.08, 0.47, 0.95, [P.XBA1 - 0.365, 1.2, 8.0], 2.5, 3],       // bathroom light-shaft window
   [P.XBA0 + 0.85, 1.62, P.ZW1 - 0.08, 0.6, 0.65, [P.XBA0 + 0.85, 1.2, 9.0], 2.5, 3],           // WC window
   [-1.1, 2.3, P.L2 / 2, 1.8, P.L2, [-1.1, 0, P.L2 / 2], 3.0, 2],                              // balcony: daylight through the awning
 ];
