@@ -30,7 +30,7 @@
 <rect class="f-wet" x="162.24" y="165.94" width="32.80" height="47.60"/>
 <rect class="f-wet" x="162.24" y="216.14" width="32.80" height="39.60"/>
 <rect class="f-ter" x="62.4" y="261.14" width="167.24" height="85.00"/>
-<rect class="f-ter" x="197.64" y="235.14" width="32.00" height="26.00"/>
+<rect class="f-ter" x="229.64" y="291.14" width="38.00" height="55.00"/>
 <rect class="f-por" x="205.8" y="50" width="5.40" height="15.44"/>
 <rect class="f-por" x="138" y="166.36" width="2.60" height="16.00"/>
 <rect class="f-por" x="138" y="189.56" width="2.60" height="17.00"/>
@@ -174,12 +174,12 @@
 <rect class="wall-rc" x="57.4" y="244.56" width="83.20" height="5.00"/>
 <rect class="wall-ext" x="57" y="255.74" width="84.60" height="5.40"/>
 <rect class="wall-ext" x="158.64" y="255.74" width="14.60" height="5.40"/>
-<rect class="wall-ext" x="185.24" y="255.74" width="12.40" height="5.40"/>
+<rect class="wall-ext" x="185.24" y="255.74" width="49.80" height="5.40"/>
 <rect class="wall-low" x="57" y="255.74" width="5.40" height="95.80"/>
-<rect class="wall-low" x="57" y="346.14" width="178.04" height="5.40"/>
-<rect class="wall-low" x="229.64" y="229.74" width="5.40" height="121.80"/>
-<rect class="wall-ext" x="195.04" y="229.74" width="40.00" height="5.40"/>
-<rect class="wall-ext" x="195.04" y="229.74" width="2.60" height="31.40"/>
+<rect class="wall-low" x="57" y="346.14" width="216.04" height="5.40"/>
+<rect class="wall-low" x="229.64" y="255.74" width="5.40" height="35.40"/>
+<rect class="wall-low" x="229.64" y="285.74" width="43.40" height="5.40"/>
+<rect class="wall-low" x="267.64" y="285.74" width="5.40" height="65.80"/>
 <rect class="wall-low" x="41" y="39.6" width="5.40" height="89.36"/>
 <rect class="void" x="57.4" y="249.56" width="80.60" height="6.18"/>
 <rect class="win" x="85.4" y="45" width="2.60" height="79.16"/>
@@ -328,30 +328,36 @@
 <line class="dim est" x1="16.6" y1="351.54" x2="21.4" y2="351.54"/>
 <line class="dim est" x1="17.8" y1="352.74" x2="20.2" y2="350.34000000000003" stroke-width="0.45"/>
 <text class="tdim est" x="17.4" y="195.57" transform="rotate(-90 17.4 195.57)">~1559.7</text>
-<line class="dim est" x1="57" y1="363.54" x2="235.04" y2="363.54"/>
+<line class="dim est" x1="57" y1="363.54" x2="273.04" y2="363.54"/>
 <line class="dim est" x1="57" y1="361.14" x2="57" y2="365.94"/>
 <line class="dim est" x1="55.8" y1="364.74" x2="58.2" y2="362.34000000000003" stroke-width="0.45"/>
 <line class="dim est" x1="62.4" y1="361.14" x2="62.4" y2="365.94"/>
 <line class="dim est" x1="61.199999999999996" y1="364.74" x2="63.6" y2="362.34000000000003" stroke-width="0.45"/>
 <line class="dim est" x1="229.64" y1="361.14" x2="229.64" y2="365.94"/>
 <line class="dim est" x1="228.44" y1="364.74" x2="230.83999999999997" y2="362.34000000000003" stroke-width="0.45"/>
-<line class="dim est" x1="235.04" y1="361.14" x2="235.04" y2="365.94"/>
-<line class="dim est" x1="233.84" y1="364.74" x2="236.23999999999998" y2="362.34000000000003" stroke-width="0.45"/>
+<line class="dim est" x1="267.64" y1="361.14" x2="267.64" y2="365.94"/>
+<line class="dim est" x1="266.44" y1="364.74" x2="268.84" y2="362.34000000000003" stroke-width="0.45"/>
+<line class="dim est" x1="273.04" y1="361.14" x2="273.04" y2="365.94"/>
+<line class="dim est" x1="271.84000000000003" y1="364.74" x2="274.24" y2="362.34000000000003" stroke-width="0.45"/>
 <text class="tdim s est" x="59.7" y="361.94">~27</text>
 <text class="tdim est" x="146.02" y="361.94">~836.2</text>
-<text class="tdim s est" x="232.34" y="361.94">~27</text>
-<line class="dim est" x1="247.04" y1="255.74" x2="247.04" y2="351.54"/>
-<line class="dim est" x1="244.64" y1="255.74" x2="249.44" y2="255.74"/>
-<line class="dim est" x1="245.84" y1="256.94" x2="248.23999999999998" y2="254.54000000000002" stroke-width="0.45"/>
-<line class="dim est" x1="244.64" y1="261.14" x2="249.44" y2="261.14"/>
-<line class="dim est" x1="245.84" y1="262.34" x2="248.23999999999998" y2="259.94" stroke-width="0.45"/>
-<line class="dim est" x1="244.64" y1="346.14" x2="249.44" y2="346.14"/>
-<line class="dim est" x1="245.84" y1="347.34" x2="248.23999999999998" y2="344.94" stroke-width="0.45"/>
-<line class="dim est" x1="244.64" y1="351.54" x2="249.44" y2="351.54"/>
-<line class="dim est" x1="245.84" y1="352.74" x2="248.23999999999998" y2="350.34000000000003" stroke-width="0.45"/>
-<text class="tdim s est" x="245.44" y="258.44" transform="rotate(-90 245.44 258.44)">~27</text>
-<text class="tdim est" x="245.44" y="303.64" transform="rotate(-90 245.44 303.64)">~425</text>
-<text class="tdim s est" x="245.44" y="348.84" transform="rotate(-90 245.44 348.84)">~27</text>
+<text class="tdim est" x="248.64" y="361.94">~190</text>
+<text class="tdim s est" x="270.34" y="361.94">~27</text>
+<line class="dim est" x1="285.04" y1="255.74" x2="285.04" y2="351.54"/>
+<line class="dim est" x1="282.64" y1="255.74" x2="287.44" y2="255.74"/>
+<line class="dim est" x1="283.84000000000003" y1="256.94" x2="286.24" y2="254.54000000000002" stroke-width="0.45"/>
+<line class="dim est" x1="282.64" y1="261.14" x2="287.44" y2="261.14"/>
+<line class="dim est" x1="283.84000000000003" y1="262.34" x2="286.24" y2="259.94" stroke-width="0.45"/>
+<line class="dim est" x1="282.64" y1="291.14" x2="287.44" y2="291.14"/>
+<line class="dim est" x1="283.84000000000003" y1="292.34" x2="286.24" y2="289.94" stroke-width="0.45"/>
+<line class="dim est" x1="282.64" y1="346.14" x2="287.44" y2="346.14"/>
+<line class="dim est" x1="283.84000000000003" y1="347.34" x2="286.24" y2="344.94" stroke-width="0.45"/>
+<line class="dim est" x1="282.64" y1="351.54" x2="287.44" y2="351.54"/>
+<line class="dim est" x1="283.84000000000003" y1="352.74" x2="286.24" y2="350.34000000000003" stroke-width="0.45"/>
+<text class="tdim s est" x="283.44" y="258.44" transform="rotate(-90 283.44 258.44)">~27</text>
+<text class="tdim est" x="283.44" y="276.14" transform="rotate(-90 283.44 276.14)">~150</text>
+<text class="tdim est" x="283.44" y="318.64" transform="rotate(-90 283.44 318.64)">~275</text>
+<text class="tdim s est" x="283.44" y="348.84" transform="rotate(-90 283.44 348.84)">~27</text>
 <line class="dim in" x1="88" y1="109.36" x2="140.6" y2="109.36"/>
 <line class="dim in" x1="88" y1="106.96" x2="88" y2="111.76"/>
 <line class="dim in" x1="86.8" y1="110.56" x2="89.2" y2="108.16" stroke-width="0.45"/>
@@ -490,18 +496,18 @@
 <line class="dim in est" x1="138" y1="196.16" x2="138" y2="200.96"/>
 <line class="dim in est" x1="136.8" y1="199.76" x2="139.2" y2="197.36" stroke-width="0.45"/>
 <text class="tdim est in" x="132.1" y="196.96">~59</text>
-<line class="dim in est" x1="197.64" y1="242.14" x2="229.64" y2="242.14"/>
-<line class="dim in est" x1="197.64" y1="239.74" x2="197.64" y2="244.54"/>
-<line class="dim in est" x1="196.44" y1="243.33999999999997" x2="198.83999999999997" y2="240.94" stroke-width="0.45"/>
-<line class="dim in est" x1="229.64" y1="239.74" x2="229.64" y2="244.54"/>
-<line class="dim in est" x1="228.44" y1="243.33999999999997" x2="230.83999999999997" y2="240.94" stroke-width="0.45"/>
-<text class="tdim est in" x="213.64" y="240.54">~160</text>
-<line class="dim in est" x1="222.64" y1="235.14" x2="222.64" y2="261.14"/>
-<line class="dim in est" x1="220.24" y1="235.14" x2="225.04" y2="235.14"/>
-<line class="dim in est" x1="221.44" y1="236.33999999999997" x2="223.83999999999997" y2="233.94" stroke-width="0.45"/>
-<line class="dim in est" x1="220.24" y1="261.14" x2="225.04" y2="261.14"/>
-<line class="dim in est" x1="221.44" y1="262.34" x2="223.83999999999997" y2="259.94" stroke-width="0.45"/>
-<text class="tdim est in" x="221.04" y="248.14" transform="rotate(-90 221.04 248.14)">~130</text>
+<line class="dim in est" x1="229.64" y1="299.14" x2="267.64" y2="299.14"/>
+<line class="dim in est" x1="229.64" y1="296.74" x2="229.64" y2="301.54"/>
+<line class="dim in est" x1="228.44" y1="300.34" x2="230.83999999999997" y2="297.94" stroke-width="0.45"/>
+<line class="dim in est" x1="267.64" y1="296.74" x2="267.64" y2="301.54"/>
+<line class="dim in est" x1="266.44" y1="300.34" x2="268.84" y2="297.94" stroke-width="0.45"/>
+<text class="tdim est in" x="248.64" y="297.54">~190</text>
+<line class="dim in est" x1="259.64" y1="291.14" x2="259.64" y2="346.14"/>
+<line class="dim in est" x1="257.24" y1="291.14" x2="262.04" y2="291.14"/>
+<line class="dim in est" x1="258.44" y1="292.34" x2="260.84" y2="289.94" stroke-width="0.45"/>
+<line class="dim in est" x1="257.24" y1="346.14" x2="262.04" y2="346.14"/>
+<line class="dim in est" x1="258.44" y1="347.34" x2="260.84" y2="344.94" stroke-width="0.45"/>
+<text class="tdim est in" x="258.04" y="318.64" transform="rotate(-90 258.04 318.64)">~275</text>
 <line class="dim in est" x1="162.24" y1="204.94" x2="195.04" y2="204.94"/>
 <line class="dim in est" x1="162.24" y1="202.54" x2="162.24" y2="207.34"/>
 <line class="dim in est" x1="161.04000000000002" y1="206.14" x2="163.44" y2="203.74" stroke-width="0.45"/>
@@ -554,10 +560,10 @@
 <text class="tr s" x="174.24" y="235.14">שירותי אורחים</text>
 <text class="ta est" x="174.24" y="241.74">~3.2 מ"ר</text>
 <text class="tr" x="140" y="305">מרפסת גג עם פרגולה</text>
-<text class="ta est" x="140" y="311.6">~37.6 מ"ר</text>
+<text class="ta est" x="140" y="311.6">~40.8 מ"ר</text>
 <text class="tx" x="193.8" y="109">פינת אוכל</text>
 <text class="tx" x="140" y="316">פרגולה (מקווקו)</text>
-<text class="tx" x="213.64" y="251.14">נישה (משוערת)</text>
+<text class="tx" x="248.64" y="318.64">נישה (משוערת)</text>
 <text class="tx" x="132.1" y="203.56">מבואה</text>
 <text class="tx" x="66" y="100">גג בד (מקווקו)</text>
 <g transform="translate(256 27)"><circle r="6" class="na"/><path d="M0 -5 L2.2 3 L0 1.6 L-2.2 3 Z" class="nafill"/><text y="-7.5" class="tna">N</text></g>

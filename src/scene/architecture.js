@@ -124,8 +124,10 @@ function cladding(b, M) {
   clad(b, 'x', 0, +1, -2.08, -0.13, 0, CEILING, M.whiteTile);
   clad(b, 'x', P.L2, -1, -2.08, -0.13, 0, CEILING, M.whiteTile);
   // Terrace: white tiles on the lower part of the walls
-  clad(b, 'x', P.ZT1, -1, P.XT0, P.XT1, 0, 1.25, M.whiteTile);
-  clad(b, 'z', P.XT1, -1, P.ZT0, P.ZT1, 0, 1.25, M.whiteTile);
+  clad(b, 'x', P.ZT1, -1, P.XT0, P.XNE, 0, 1.25, M.whiteTile);
+  clad(b, 'z', P.XT1, -1, P.ZT0, P.ZNS, 0, 1.25, M.whiteTile);
+  clad(b, 'z', P.XNE, -1, P.ZNS, P.ZT1, 0, 1.1, M.whiteTile);
+  clad(b, 'x', P.ZNS, +1, P.XT1, P.XNE, 0, 1.1, M.whiteTile);
   clad(b, 'z', P.XT0, +1, P.ZT0, P.ZT1, 0, 1.1, M.whiteTile);
 }
 

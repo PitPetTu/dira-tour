@@ -43,9 +43,9 @@ const ZF = ZW1;                                 // terrace facade (inner face)
 const ZT0 = ZF + EXT, ZT1 = ZT0 + 4.25;         // terrace depth (est P2 425)
 const XTN = XW1 + INT;                          // terrace niche west side (east of the guest WC)
 const XT0 = XB0, XT1 = XTN + 1.6;               // terrace: west parapet in line with the facade; east end after the niche (est)
-const ZTN = ZT0 - 1.3;                          // terrace niche depth (est, seen in the video, not measured)
+const ZNS = ZT0 + 1.5, XNE = XT1 + 1.9;          // terrace niche on the east side, from ~1.5 m past the facade to the south wall (sketch, est)
 
-export const P = { L2, XE, ZD, XH0, XH1, XT, XS, ZKN, ZKS, ZB0, ZB1, XB0, ZM0, ZM1, XM0, XM1, ZVN, ZN0, ZN1, XN1, ZBA0, ZBA1, XBA0, XBA1, ZW0, ZW1, XW1, ZF, ZT0, ZT1, XT0, XT1, XTN, ZTN };
+export const P = { L2, XE, ZD, XH0, XH1, XT, XS, ZKN, ZKS, ZB0, ZB1, XB0, ZM0, ZM1, XM0, XM1, ZVN, ZN0, ZN1, XN1, ZBA0, ZBA1, XBA0, XBA1, ZW0, ZW1, XW1, ZF, ZT0, ZT1, XT0, XT1, XTN, ZNS, XNE };
 
 // Rooms: interior rectangles [x0, z0, x1, z1]; est = dimensions not yet measured
 export const ROOMS = [
@@ -57,7 +57,7 @@ export const ROOMS = [
   { id: 'mamad',   rects: [[XM0, ZM0, XM1, ZM1], [XM1, ZN0, XN1, ZN1]], floor: 'porcelainWarm', ceiling: true },
   { id: 'bathroom',rects: [[XBA0, ZBA0, XBA1, ZBA1]], floor: 'encaustic', ceiling: true, est: true },
   { id: 'wc',      rects: [[XBA0, ZW0, XW1, ZW1]], floor: 'encaustic', ceiling: true, est: true },
-  { id: 'terrace', rects: [[XT0, ZT0, XT1, ZT1], [XTN, ZTN, XT1, ZT0]], floor: 'grass', ceiling: false, est: true },
+  { id: 'terrace', rects: [[XT0, ZT0, XT1, ZT1], [XT1, ZNS, XNE, ZT1]], floor: 'grass', ceiling: false, est: true },
 ];
 
 // Walls: axis 'x' runs along x at z = at; axis 'z' runs along z at x = at.
@@ -112,17 +112,17 @@ export const WALLS = [
     openings: [{ from: ZM0 + 0.9, to: ZM0 + 1.8, y0: 1.0, y1: 2.0, kind: 'window', id: 'mamadWin', est: true }] },
   { axis: 'x', at: ZM1 + MAMAD / 2, from: XM0 - MAMAD, to: XH0, t: MAMAD },
   // ---- terrace facade (door + WC window) and terrace walls (all estimated)
-  { axis: 'x', at: ZF + EXT / 2, from: XT0 - EXT, to: XTN, t: EXT, ext: true,
+  { axis: 'x', at: ZF + EXT / 2, from: XT0 - EXT, to: XT1 + EXT, t: EXT, ext: true,
     openings: [
       { from: XH0 + 0.05, to: XH1 - 0.05, y0: 0, y1: 2.05, kind: 'door', id: 'terrace', est: true },
       { from: XBA0 + 0.55, to: XBA0 + 1.15, y0: 1.3, y1: 1.95, kind: 'window', id: 'wcWin', est: true },
     ] },
   { axis: 'z', at: XT0 - EXT / 2, from: ZF, to: ZT1 + EXT, t: EXT, ext: true, h: 1.1 },   // parapet with the view
-  { axis: 'x', at: ZT1 + EXT / 2, from: XT0 - EXT, to: XT1 + EXT, t: EXT, ext: true, h: 2.0 },
-  { axis: 'z', at: XT1 + EXT / 2, from: ZTN - EXT, to: ZT1 + EXT, t: EXT, ext: true, h: 2.4 },
-  // ---- terrace niche (east of the storage unit; seen in the video, size estimated)
-  { axis: 'x', at: ZTN - EXT / 2, from: XTN - INT, to: XT1 + EXT, t: EXT, ext: true },
-  { axis: 'z', at: XTN - INT / 2, from: ZTN - EXT, to: ZF + EXT, t: INT, ext: true },
+  { axis: 'x', at: ZT1 + EXT / 2, from: XT0 - EXT, to: XNE + EXT, t: EXT, ext: true, h: 2.0 },
+  { axis: 'z', at: XT1 + EXT / 2, from: ZF, to: ZNS, t: EXT, ext: true, h: 2.4 },
+  // ---- terrace niche on the east side (from the site sketch; size estimated)
+  { axis: 'x', at: ZNS - EXT / 2, from: XT1, to: XNE + EXT, t: EXT, ext: true, h: 1.1 },
+  { axis: 'z', at: XNE + EXT / 2, from: ZNS - EXT, to: ZT1 + EXT, t: EXT, ext: true, h: 1.1 },
   // ---- balcony (estimated)
   { axis: 'z', at: -2.08 - EXT / 2, from: -EXT, to: L2 + INT, t: EXT, ext: true, h: 1.0 },
 ];

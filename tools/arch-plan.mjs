@@ -8,7 +8,7 @@ import { ROOMS, WALLS, DOORS, SOFFITS, roomArea, P, INT, EXT, MAMAD, CEILING, SO
 
 const tour = JSON.parse(readFileSync(new URL('../public/tour.json', import.meta.url)));
 const nameHe = (id) => tour.rooms.find((r) => r.id === id)?.name.he ?? id;
-const { ZVN, ZN0, ZN1, XN1, XTN, ZTN } = P;
+const { ZVN, ZN0, ZN1, XN1, ZNS, XNE } = P;
 const { L2, XE, ZD, XH0, XH1, XT, XS, ZKN, ZKS, ZB0, ZB1, XB0, ZM0, ZM1, XM0, XM1, ZBA0, ZBA1, XBA0, XBA1, ZW0, ZW1, XW1, ZF, ZT0, ZT1, XT0, XT1 } = P;
 
 // ---- sheet geometry (mm): 1 m = 20 mm → 1:50
@@ -175,8 +175,8 @@ chain([XT, XS], 'h', ZKS + EXT + 0.6);
 chain([-0.27, 0, 3.958, L2], 'v', -2.85);
 chain([L2, ZB0 + 0.83, ZB0 + 2.63, ZB1, ZB1 + MAMAD, ZM0 + 0.9, ZM0 + 1.8, ZM1].map((v, i) => (i >= 1 && i <= 2) || (i >= 5 && i <= 6) ? E(v) : v), 'v', XB0 - EXT - 0.6);
 chain([-0.27, ZT1 + EXT], 'v', -3.45, true);
-chain([XT0 - EXT, XT0, XT1, XT1 + EXT], 'h', ZT1 + EXT + 0.6, true);
-chain([ZF, ZT0, ZT1, ZT1 + EXT], 'v', XT1 + EXT + 0.6, true);
+chain([XT0 - EXT, XT0, XT1, XNE, XNE + EXT], 'h', ZT1 + EXT + 0.6, true);
+chain([ZF, ZT0, ZNS, ZT1, ZT1 + EXT], 'v', XNE + EXT + 0.6, true);
 // along the TV wall and the dining back wall (L6 / L7 / L8)
 chain([0, XH0], 'h', L2 - 0.85, false, 'dim in');
 chain([XH0, XH1, XT, XT + 0.67], 'h', ZD - 0.45, false, 'dim in');   // L7 95.2, L8 257 = 190 + oven tower 67
@@ -191,7 +191,7 @@ IN([XB0, XH0 - INT], 'h', ZB1 - 0.1); IN([ZB0, ZB1], 'v', XB0 + 0.35); IN([ZB0, 
 IN([XM0, XM1], 'h', ZM0 + 1.0); IN([ZM0, ZM1], 'v', XM0 + 0.35);
 IN([ZN0, ZN1], 'v', XM1 - 0.25); IN([XM1, XN1], 'h', ZN1 + 0.0);
 IN([XM1 + MAMAD, XH0 - INT], 'h', ZM0 + 0.45, true);
-IN([XTN, XT1], 'h', ZTN + 0.35, true); IN([ZTN, ZT0], 'v', XT1 - 0.35, true);
+IN([XT1, XNE], 'h', ZNS + 0.4, true); IN([ZNS, ZT1], 'v', XNE - 0.4, true);
 IN([XBA0, XBA1], 'h', ZBA0 + 1.95, true); IN([ZBA0, ZBA1], 'v', XBA0 + 0.2, true);
 IN([XBA0, XW1], 'h', ZW0 + 0.45, true); IN([ZW0, ZW1], 'v', XBA0 + 0.2, true);
 IN([XT0, XT1], 'h', ZT1 - 0.4, true); IN([ZT0, ZT1], 'v', XT0 + 0.5, true);
@@ -211,7 +211,7 @@ for (const r of ROOMS) {
 }
 text(XE - 0.6, 3.2, 'פינת אוכל', 'tx');
 text(2.6, 13.55, 'פרגולה (מקווקו)', 'tx');
-text((XTN + XT1) / 2, ZTN + 0.8, 'נישה (משוערת)', 'tx');
+text((XT1 + XNE) / 2, (ZNS + ZT1) / 2, 'נישה (משוערת)', 'tx');
 text((XM1 + MAMAD + XH0 - INT) / 2, ZM0 + 0.7, 'מבואה', 'tx');
 text(-1.1, 2.75, 'גג בד (מקווקו)', 'tx');
 
