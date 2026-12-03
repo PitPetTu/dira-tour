@@ -31,28 +31,33 @@ const ZB0 = L2 + INT;             // bedroom north face (TV-wall line)
 const ZB1 = ZB0 + 2.78;           // bedroom depth R2 278
 const XB0 = XH0 - INT - 3.78;     // bedroom width R1 378 (window wall → door wall)
 const ZM0 = ZB1 + MAMAD, ZM1 = ZM0 + 2.75;      // mamad depth M2 275
-const XM1 = XH0 - MAMAD, XM0 = XM1 - 2.94;      // mamad width M1 294
+const XM0 = XB0, XM1 = XM0 + 2.94;              // mamad: window wall continues the bedroom's (site note), width M1 294
+const ZVN = ZM0 + 0.85;                          // entry nook in front of the mamad door (z ZM0..ZVN)
+const ZN0 = ZVN + 0.12, ZN1 = ZN0 + 1.63;        // wardrobe niche 163 wide (site note)
+const XN1 = XM1 + 0.53;                          // ... and 53 deep (site note)
 const ZBA0 = ZD + INT, ZBA1 = ZBA0 + 2.38;      // bathroom depth (est T2 238)
 const XBA0 = XH1 + INT, XBA1 = XT - INT;        // bathroom width (fits between hallway and kitchen)
 const ZW0 = ZBA1 + INT, ZW1 = ZW0 + 1.98;       // guest WC depth (est W2 198)
 const XW1 = XBA1;                               // guest WC width (est, same line as the bathroom)
 const ZF = ZW1;                                 // terrace facade (inner face)
 const ZT0 = ZF + EXT, ZT1 = ZT0 + 4.25;         // terrace depth (est P2 425)
-const XT0 = -0.83, XT1 = XT0 + 7.2;             // terrace width (est P1 720)
+const XTN = XW1 + INT;                          // terrace niche west side (east of the guest WC)
+const XT0 = XB0, XT1 = XTN + 1.6;               // terrace: west parapet in line with the facade; east end after the niche (est)
+const ZTN = ZT0 - 1.3;                          // terrace niche depth (est, seen in the video, not measured)
 
-export const P = { L2, XE, ZD, XH0, XH1, XT, XS, ZKN, ZKS, ZB0, ZB1, XB0, ZM0, ZM1, XM0, XM1, ZBA0, ZBA1, XBA0, XBA1, ZW0, ZW1, XW1, ZF, ZT0, ZT1, XT0, XT1 };
+export const P = { L2, XE, ZD, XH0, XH1, XT, XS, ZKN, ZKS, ZB0, ZB1, XB0, ZM0, ZM1, XM0, XM1, ZVN, ZN0, ZN1, XN1, ZBA0, ZBA1, XBA0, XBA1, ZW0, ZW1, XW1, ZF, ZT0, ZT1, XT0, XT1, XTN, ZTN };
 
 // Rooms: interior rectangles [x0, z0, x1, z1]; est = dimensions not yet measured
 export const ROOMS = [
   { id: 'living',  rects: [[0, 0, XE, L2], [XH0, L2, XE, ZD]], floor: 'porcelain', ceiling: true },
   { id: 'kitchen', rects: [[XE, ZKN, XS, ZD], [XT, ZD, XS, ZKS]], floor: 'porcelain', ceiling: true },
   { id: 'balcony', rects: [[-2.08, 0, -0.13, L2]], floor: 'balconyTile', ceiling: false, est: true },
-  { id: 'hallway', rects: [[XH0, ZD, XH1, ZF]], floor: 'porcelain', ceiling: true, est: true },
+  { id: 'hallway', rects: [[XH0, ZD, XH1, ZF], [XM1 + MAMAD, ZM0, XH0 - INT, ZVN]], floor: 'porcelain', ceiling: true, est: true },
   { id: 'bedroom', rects: [[XB0, ZB0, XH0 - INT, ZB1]], floor: 'porcelainWarm', ceiling: true },
-  { id: 'mamad',   rects: [[XM0, ZM0, XM1, ZM1]], floor: 'porcelainWarm', ceiling: true },
+  { id: 'mamad',   rects: [[XM0, ZM0, XM1, ZM1], [XM1, ZN0, XN1, ZN1]], floor: 'porcelainWarm', ceiling: true },
   { id: 'bathroom',rects: [[XBA0, ZBA0, XBA1, ZBA1]], floor: 'encaustic', ceiling: true, est: true },
   { id: 'wc',      rects: [[XBA0, ZW0, XW1, ZW1]], floor: 'encaustic', ceiling: true, est: true },
-  { id: 'terrace', rects: [[XT0, ZT0, XT1, ZT1]], floor: 'grass', ceiling: false, est: true },
+  { id: 'terrace', rects: [[XT0, ZT0, XT1, ZT1], [XTN, ZTN, XT1, ZT0]], floor: 'grass', ceiling: false, est: true },
 ];
 
 // Walls: axis 'x' runs along x at z = at; axis 'z' runs along z at x = at.
@@ -70,8 +75,15 @@ export const WALLS = [
   // ---- step wall behind the hutch = bedroom east wall = hallway west wall
   { axis: 'z', at: XH0 - INT / 2, from: L2, to: ZB1, t: INT,
     openings: [{ from: ZB0 + 1.87, to: ZB0 + 2.67, y0: 0, y1: 2.0, kind: 'door', id: 'bedroom', est: true }] },
-  { axis: 'z', at: XH0 - MAMAD / 2, from: ZB1, to: ZM1 + MAMAD, t: MAMAD,
-    openings: [{ from: ZM0 + 0.15, to: ZM0 + 0.95, y0: 0, y1: 2.05, kind: 'door', id: 'mamad', est: true }] },
+  { axis: 'z', at: XH0 - INT / 2, from: ZB1, to: ZM1 + MAMAD, t: INT,                    // hallway wall: opening to the mamad entry nook
+    openings: [{ from: ZM0, to: ZVN, y0: 0, y1: 2.05, kind: 'open', id: 'mamadNook', est: true }] },
+  // ---- mamad east side: steel door, entry nook, wardrobe niche 163×53
+  { axis: 'z', at: XM1 + MAMAD / 2, from: ZB1, to: ZN0, t: MAMAD,
+    openings: [{ from: ZM0 + 0.025, to: ZVN - 0.025, y0: 0, y1: 2.05, kind: 'door', id: 'mamad', est: true }] },
+  { axis: 'x', at: ZVN + 0.06, from: XM1, to: XH0 - INT, t: 0.12 },                         // nook / niche separation
+  { axis: 'z', at: (XN1 + XH0 - INT) / 2, from: ZN0, to: ZM1 + MAMAD, t: XH0 - INT - XN1 }, // niche back
+  { axis: 'z', at: XM1 + MAMAD / 2, from: ZN1, to: ZM1, t: MAMAD },                         // short return south of the niche
+  { axis: 'x', at: (ZN1 + ZM1) / 2, from: XM1, to: XN1, t: ZM1 - ZN1 },
   { axis: 'z', at: XH0 - INT / 2, from: ZM1 + MAMAD, to: ZF, t: INT },
   // ---- back wall of the dining part (orange table) with the hallway opening
   { axis: 'x', at: ZD + INT / 2, from: XH0 - INT, to: XT, t: INT,
@@ -100,14 +112,17 @@ export const WALLS = [
     openings: [{ from: ZM0 + 0.9, to: ZM0 + 1.8, y0: 1.0, y1: 2.0, kind: 'window', id: 'mamadWin', est: true }] },
   { axis: 'x', at: ZM1 + MAMAD / 2, from: XM0 - MAMAD, to: XH0, t: MAMAD },
   // ---- terrace facade (door + WC window) and terrace walls (all estimated)
-  { axis: 'x', at: ZF + EXT / 2, from: XT0 - EXT, to: XT + INT, t: EXT, ext: true,
+  { axis: 'x', at: ZF + EXT / 2, from: XT0 - EXT, to: XTN, t: EXT, ext: true,
     openings: [
       { from: XH0 + 0.05, to: XH1 - 0.05, y0: 0, y1: 2.05, kind: 'door', id: 'terrace', est: true },
       { from: XBA0 + 0.55, to: XBA0 + 1.15, y0: 1.3, y1: 1.95, kind: 'window', id: 'wcWin', est: true },
     ] },
   { axis: 'z', at: XT0 - EXT / 2, from: ZF, to: ZT1 + EXT, t: EXT, ext: true, h: 1.1 },   // parapet with the view
   { axis: 'x', at: ZT1 + EXT / 2, from: XT0 - EXT, to: XT1 + EXT, t: EXT, ext: true, h: 2.0 },
-  { axis: 'z', at: XT1 + EXT / 2, from: ZF, to: ZT1 + EXT, t: EXT, ext: true, h: 2.4 },
+  { axis: 'z', at: XT1 + EXT / 2, from: ZTN - EXT, to: ZT1 + EXT, t: EXT, ext: true, h: 2.4 },
+  // ---- terrace niche (east of the storage unit; seen in the video, size estimated)
+  { axis: 'x', at: ZTN - EXT / 2, from: XTN - INT, to: XT1 + EXT, t: EXT, ext: true },
+  { axis: 'z', at: XTN - INT / 2, from: ZTN - EXT, to: ZF + EXT, t: INT, ext: true },
   // ---- balcony (estimated)
   { axis: 'z', at: -2.08 - EXT / 2, from: -EXT, to: L2 + INT, t: EXT, ext: true, h: 1.0 },
 ];
@@ -116,7 +131,7 @@ export const WALLS = [
 export const DOORS = [
   { id: 'entry',    wall: 'z', at: XE + EXT / 2, from: 0.25, to: 1.022, h: 2.0, hinge: 'from', swing: -1, style: 'entryWhite', t: 0.06 },
   { id: 'bedroom',  wall: 'z', at: XH0 - INT / 2, from: ZB0 + 1.87, to: ZB0 + 2.67, h: 2.0, hinge: 'to', swing: -1, style: 'oak' },
-  { id: 'mamad',    wall: 'z', at: XH0 - MAMAD / 2, from: ZM0 + 0.15, to: ZM0 + 0.95, h: 2.05, hinge: 'from', swing: -1, style: 'steel', t: 0.07 },
+  { id: 'mamad',    wall: 'z', at: XM1 + MAMAD / 2, from: ZM0 + 0.025, to: ZVN - 0.025, h: 2.05, hinge: 'from', swing: -1, style: 'steel', t: 0.07 },
   { id: 'bathroom', wall: 'z', at: XH1 + INT / 2, from: ZBA0 + 0.63, to: ZBA0 + 1.43, h: 2.0, hinge: 'from', swing: +1, style: 'oak' },
   { id: 'wc',       wall: 'z', at: XH1 + INT / 2, from: ZW0 + 0.18, to: ZW0 + 0.88, h: 2.0, hinge: 'from', swing: +1, style: 'frosted' },
   { id: 'terrace',  wall: 'x', at: ZF + EXT / 2, from: XH0 + 0.05, to: XH1 - 0.05, h: 2.05, hinge: 'to', swing: +1, style: 'white' },

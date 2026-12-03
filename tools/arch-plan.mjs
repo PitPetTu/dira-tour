@@ -8,6 +8,7 @@ import { ROOMS, WALLS, DOORS, SOFFITS, roomArea, P, INT, EXT, MAMAD, CEILING, SO
 
 const tour = JSON.parse(readFileSync(new URL('../public/tour.json', import.meta.url)));
 const nameHe = (id) => tour.rooms.find((r) => r.id === id)?.name.he ?? id;
+const { ZVN, ZN0, ZN1, XN1, XTN, ZTN } = P;
 const { L2, XE, ZD, XH0, XH1, XT, XS, ZKN, ZKS, ZB0, ZB1, XB0, ZM0, ZM1, XM0, XM1, ZBA0, ZBA1, XBA0, XBA1, ZW0, ZW1, XW1, ZF, ZT0, ZT1, XT0, XT1 } = P;
 
 // ---- sheet geometry (mm): 1 m = 20 mm → 1:50
@@ -48,13 +49,14 @@ furn(-0.675, ZB0 + 0.04, -0.225, ZB0 + 0.4);                                  //
 furn(XM0 + 0.05, ZM1 - 0.82, XM0 + 2.0, ZM1); furn(XM0 + 0.05, ZM0, XM0 + 1.65, ZM0 + 0.82);  // sofa-beds
 furn(-1.875, 0.375, -1.425, 0.825); circ(-1.1, 0.55, 0.17, 'furn'); circ(-0.62, 0.7, 0.3, 'furn');
 furn(XT1 - 1.98, ZT1 - 1.5, XT1 - 0.82, ZT1 - 0.7);                          // drying rack
+rect(XH1 + 0.15, ZT0 + 0.02, XH1 + 1.65, ZT0 + 0.65, 'fix'); text(XH1 + 0.9, ZT0 + 0.4, 'מחסן', 'tx');
 
 // ---------------------------------------------------------------- built-in wardrobes (solid outline)
 const ward = (x0, z0, x1, z1, n) => { rect(x0, z0, x1, z1, 'fix'); line(x0, z0, x1, z1, 'fix thin'); for (let i = 1; i < n; i++) { const z = z0 + (z1 - z0) * i / n; line(x0, z, x1, z, 'fix thin'); } };
 ward(XH0 - INT - 0.6, ZB0, XH0 - INT, ZB0 + 1.6, 2);
-ward(XM1 - 0.6, ZM0 + 1.12, XM1, ZM1 - 0.02, 4);
+ward(XM1, ZN0, XN1, ZN1, 4);
 text(XH0 - INT - 0.3, ZB0 + 0.85, 'ארון הזזה', 'tx', -90);
-text(XM1 - 0.3, ZM0 + 1.95, 'ארון', 'tx', -90);
+text(XM1 + 0.265, (ZN0 + ZN1) / 2, 'ארון בנישה', 'tx', -90);
 
 // ---------------------------------------------------------------- overhead (dash-dot): soffits, pergola, awning
 for (const [a, b, c, d] of SOFFITS) rect(a, b, c, d, 'over');
@@ -187,6 +189,9 @@ IN([-2.08, -0.13], 'h', 3.4, true); IN([0, L2], 'v', -0.5, true);
 IN([ZD, ZF], 'v', (XH0 + XH1) / 2 + 0.25, true); IN([XH0, XH1], 'h', ZF - 0.35);
 IN([XB0, XH0 - INT], 'h', ZB1 - 0.1); IN([ZB0, ZB1], 'v', XB0 + 0.35); IN([ZB0, ZB0 + 1.87], 'v', XH0 - INT - 0.75);
 IN([XM0, XM1], 'h', ZM0 + 1.0); IN([ZM0, ZM1], 'v', XM0 + 0.35);
+IN([ZN0, ZN1], 'v', XM1 - 0.25); IN([XM1, XN1], 'h', ZN1 + 0.0);
+IN([XM1 + MAMAD, XH0 - INT], 'h', ZM0 + 0.45, true);
+IN([XTN, XT1], 'h', ZTN + 0.35, true); IN([ZTN, ZT0], 'v', XT1 - 0.35, true);
 IN([XBA0, XBA1], 'h', ZBA0 + 1.95, true); IN([ZBA0, ZBA1], 'v', XBA0 + 0.2, true);
 IN([XBA0, XW1], 'h', ZW0 + 0.45, true); IN([ZW0, ZW1], 'v', XBA0 + 0.2, true);
 IN([XT0, XT1], 'h', ZT1 - 0.4, true); IN([ZT0, ZT1], 'v', XT0 + 0.5, true);
@@ -206,6 +211,8 @@ for (const r of ROOMS) {
 }
 text(XE - 0.6, 3.2, 'פינת אוכל', 'tx');
 text(2.6, 13.55, 'פרגולה (מקווקו)', 'tx');
+text((XTN + XT1) / 2, ZTN + 0.8, 'נישה (משוערת)', 'tx');
+text((XM1 + MAMAD + XH0 - INT) / 2, ZM0 + 0.7, 'מבואה', 'tx');
 text(-1.1, 2.75, 'גג בד (מקווקו)', 'tx');
 
 // ---------------------------------------------------------------- north arrow (measured: glazing faces west) + scale bar

@@ -400,7 +400,7 @@ function bedroom() {
 }
 
 function mamad() {
-  const { XM0, XM1, ZM0, ZM1 } = P;
+  const { XM0, XM1, ZM0, ZM1, ZN0, ZN1, XN1 } = P;
   const sofaBed = (cx, cz, ry, len) => {
     const f = at(cx, cz, ry), d = 0.82;
     f.box(len, 0.2, d, M.darkWood, 0, 0.18, 0, { r: 0.01 });
@@ -412,8 +412,8 @@ function mamad() {
   };
   sofaBed(XM0 + 1.03, ZM1 - 0.41, Math.PI, 1.95);
   sofaBed(XM0 + 0.85, ZM0 + 0.41, 0, 1.6);
-  // white 4-door wardrobe on the door wall (seen in the new video)
-  wardrobe(XM1 - 0.6, ZM0 + 1.12, XM1, ZM1 - 0.02, 'w', 4);
+  // white 4-door wardrobe in its 163×53 niche beside the door (site note)
+  wardrobe(XM1 + 0.01, ZN0 + 0.01, XN1 - 0.01, ZN1 - 0.01, 'w', 4);
   // wall TV above the north sofa-bed, round wall light, NBC filter vent above the door
   b.aabb(XM0 + 0.5, 1.3, ZM0, XM0 + 1.5, 1.9, ZM0 + 0.04, M.blackMetal); b.aabb(XM0 + 0.52, 1.32, ZM0 + 0.04, XM0 + 1.48, 1.88, ZM0 + 0.042, M.screenOff, { cast: false });
   b.cyl(0.13, 0.13, 0.05, M.ledPanel, XM0 + 0.5, 2.2, ZM1 - 0.03, { rx: Math.PI / 2, seg: 24, cast: false });
